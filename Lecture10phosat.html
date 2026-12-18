@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lecture 10: Image-Guided Breast Biopsy &amp; Preoperative Localization (10 Interactive 3D Scenes)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #090e1a;
+      color: #f1f5f9;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.88), rgba(9, 14, 26, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+    }
+    .canvas-3d-wrap {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .canvas-3d-wrap:active {
+      cursor: grabbing;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1200px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate { animation: fadeSlide 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#090e1a] text-slate-100 min-h-screen flex flex-col selection:bg-sky-500/30">
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-sm shadow-2xl border border-sky-200/50">
+    <span id="toast-msg">تم بنجاح</span>
+  </div>
+
+  <!-- Fullscreen 3D Modal -->
+  <div id="modal-3d" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 flex-col items-center justify-center">
+    <div class="glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-sky-500/40 flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-2">
+        <h3 id="modal-3d-title" class="text-sm sm:text-base font-extrabold text-sky-300">معاينة 3D بملء الشاشة</h3>
+        <button onclick="close3DModal()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
+          إغلاق ✕
+        </button>
+      </div>
+      <div id="modal-canvas-wrap" class="canvas-3d-wrap relative w-full h-[55vh] sm:h-[62vh] bg-gradient-to-b from-[#060a14] to-[#0f172a]">
+        <canvas id="modal-3d-canvas" class="w-full h-full block"></canvas>
+      </div>
+      <div class="p-3.5 bg-slate-900/90 border-t border-slate-800 space-y-2.5 overflow-y-auto">
+        <div id="modal-3d-buttons" class="flex flex-wrap gap-2"></div>
+        <div id="modal-3d-caption" class="text-xs sm:text-sm text-slate-200 bg-sky-500/10 border border-sky-500/25 rounded-xl p-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#090e1a]/92 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Attribution -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 shadow-lg shadow-sky-500/25 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                المرحلة الثالثة — الفحوصات الشعاعية الخاصة (<span class="ltr">Special Radiological Procedures</span>)
+              </span>
+              <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-lg bg-violet-500/15 text-violet-300 border border-violet-500/35">
+                المحاضر: دكتور مصطفى عادل الحسيني
+              </span>
+              <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                ✨ تم الإعداد بواسطة علي السجاد
+              </span>
+            </div>
+            <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-white leading-snug mt-1">
+              <span class="ltr">Lecture 10: Image-Guided Breast Biopsy &amp; Preoperative Localization</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Download Standalone HTML Button -->
+        <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-l from-emerald-400 to-sky-400 hover:from-emerald-300 hover:to-sky-300 text-slate-950 shadow-lg shadow-sky-500/20 transition active:scale-95 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>تحميل ملف HTML</span>
+        </button>
+      </div>
+
+      <!-- 5 Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist">
+        <button onclick="switchTab('explain')" data-tab="explain" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer bg-sky-400 text-slate-950 shadow-md shadow-sky-500/25">
+          <span>🧊</span><span>الشرح الكامل مع الـ 3D (10 مشاهد)</span>
+        </button>
+        <button onclick="switchTab('simulator')" data-tab="simulator" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:bg-slate-800/80">
+          <span>🎯</span><span>محاكي القرار السريري</span>
+        </button>
+        <button onclick="switchTab('compare')" data-tab="compare" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:bg-slate-800/80">
+          <span>📊</span><span>جدول المقارنة السريع</span>
+        </button>
+        <button onclick="switchTab('flashcards')" data-tab="flashcards" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:bg-slate-800/80">
+          <span>🃏</span><span>بطاقات المراجعة (14)</span>
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:bg-slate-800/80">
+          <span>📝</span><span>اختبار MCQ امتحاني (15)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: الشرح الكامل مع الـ 3D (10 SECTIONS) ==================== -->
+    <section id="tab-explain" class="tab-panel tab-animate space-y-6">
+      <!-- Intro Banner + Progress -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-sky-400 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">كل فقرة بالملزمة إلها مجسم 3D تفاعلي بصفها مباشرةً!</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            اسحب أي مجسم 3D بالماوس أو الإصبع حتى تفرّه 360°، واضغط على الأزرار التفاعلية جوه كل مشهد حتى تشوف الإبر والأجهزة والتكنيك بشكل عملي.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 min-w-[220px]">
+          <span class="text-xs font-bold text-slate-300 whitespace-nowrap">الإنجاز: <strong id="study-progress-text" class="ltr text-sky-300">0/10</strong></span>
+          <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="study-progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Lecture Sections Container (Populated by JS) -->
+      <div id="sections-container" class="space-y-7"></div>
+    </section>
+
+    <!-- ==================== TAB 2: محاكي القرار السريري ==================== -->
+    <section id="tab-simulator" class="tab-panel hidden tab-animate space-y-5">
+      <div class="glass-card rounded-2xl p-5 border-r-4 border-r-amber-400">
+        <h2 class="text-lg font-extrabold text-white">محاكي القرار السريري (Clinical Modality Simulator)</h2>
+        <p class="text-sm text-slate-300 mt-1">اختار مواصفات الآفة اللي گدامك، والمحاكي ينطيك الجهاز الأنسب، قياس الإبرة، خطوة التأكد، والسبب بالعراقي.</p>
+        <div id="sim-choices" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+      <div id="sim-result" class="glass-card rounded-2xl p-5 sm:p-6 border border-sky-500/40 hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 3: جدول المقارنة السريع ==================== -->
+    <section id="tab-compare" class="tab-panel hidden tab-animate space-y-5">
+      <div class="glass-card rounded-2xl p-5 border-r-4 border-r-emerald-400">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">جدول المقارنة السريع (US vs. Stereotactic vs. MRI)</h2>
+            <p class="text-sm text-slate-300 mt-0.5">مقارنة مركزة لكل فروقات المحاضرة بجدول واحد مرتب.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterMatrix('all')" data-filter="all" class="matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 cursor-pointer">الكل</button>
+            <button onclick="filterMatrix('us')" data-filter="us" class="matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">US-Guided</button>
+            <button onclick="filterMatrix('stereo')" data-filter="stereo" class="matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">Stereotactic</button>
+            <button onclick="filterMatrix('mri')" data-filter="mri" class="matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer">MRI-Guided</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-sm text-right border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-slate-900/95 text-sky-300 font-extrabold">
+                <th class="p-3.5 border-b border-slate-800 w-40">المعيار</th>
+                <th class="col-us p-3.5 border-b border-slate-800"><span class="ltr">1. Ultrasound-Guided (US)</span></th>
+                <th class="col-stereo p-3.5 border-b border-slate-800"><span class="ltr">2. Stereotactic (MG)</span></th>
+                <th class="col-mri p-3.5 border-b border-slate-800"><span class="ltr">3. MRI-Guided</span></th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: بطاقات المراجعة (14) ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden tab-animate space-y-5">
+      <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border-r-4 border-r-violet-400">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">بطاقات المراجعة السريعة (14 High-Yield Flashcards)</h2>
+          <p class="text-sm text-slate-300 mt-0.5">اضغط على البطاقة حتى تنقلب وتشوف الجواب بالعراقي وتلميح الامتحان.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+            أعرفها: <span id="fc-known-count" class="ltr">0 / 14</span>
+          </span>
+          <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-violet-500/20 text-violet-300 border border-slate-700 transition cursor-pointer">
+            خربطة 🔀
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+          <div id="flashcard-inner" class="flip-card-inner">
+            <div class="flip-card-face glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-2 border-sky-500/35">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+                <span id="fc-counter" class="ltr px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300">1 / 14</span>
+                <span class="text-sky-400">اضغط لقلب البطاقة ↻</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p id="fc-front" class="ltr text-lg sm:text-2xl font-extrabold text-white leading-snug"></p>
+              </div>
+              <div class="text-center text-xs text-slate-400">سؤال / مصطلح امتحاني</div>
+            </div>
+            <div class="flip-card-face flip-card-back glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-2 border-emerald-500/45 bg-emerald-950/20">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">الجواب بالعراقي</span>
+                <span class="text-slate-400">اضغط للرجوع ↻</span>
+              </div>
+              <div class="text-center my-auto px-2 space-y-2">
+                <p id="fc-back" class="text-base sm:text-lg font-bold text-white leading-relaxed"></p>
+                <p id="fc-tip" class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-3 py-1.5 inline-block"></p>
+              </div>
+              <div class="text-center text-xs text-emerald-400 font-bold">✓ راجعها قبل الامتحان</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="prevCard()" class="py-3 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer">→ السابقة</button>
+          <button onclick="markCardStatus(true)" class="py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">أعرفها ✓</button>
+          <button onclick="markCardStatus(false)" class="py-3 rounded-xl font-bold text-sm bg-amber-600/80 hover:bg-amber-500 text-white transition cursor-pointer">أراجعها لاحقاً ↻</button>
+          <button onclick="nextCard()" class="py-3 rounded-xl font-bold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">التالية ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: اختبار MCQ امتحاني (15) ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden tab-animate space-y-5">
+      <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border-r-4 border-r-rose-500">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">اختبار الامتحان الشامل (15 Bilingual MCQs)</h2>
+          <p class="text-sm text-slate-300 mt-0.5">أسئلة إنكليزية مع الترجمة العربية، تصحيح فوري، وتعليل باللهجة العراقية لكل سؤال.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/35 text-sky-300 text-sm font-extrabold">
+            الدرجة: <span id="quiz-score" class="ltr">0 / 15 (0%)</span>
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            إعادة الاختبار ↻
+          </button>
+        </div>
+      </div>
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/90 bg-[#050810] py-5 px-4 text-center text-xs text-slate-400 space-y-1.5">
+    <p class="font-bold text-slate-200">
+      المرحلة الثالثة — الفحوصات الشعاعية الخاصة (<span class="ltr">Special Radiological Procedures • Lecture 10</span>)
+    </p>
+    <p>
+      المحاضر: <span class="text-violet-300 font-bold">دكتور مصطفى عادل الحسيني</span>
+      <span class="mx-2 text-slate-600">|</span>
+      <span class="text-emerald-300 font-extrabold">تم الإعداد بواسطة علي السجاد</span>
+    </p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: 10 EMBEDDED 3D SCENES + STUDY APP ==================== -->
+  <script>
+    // =========================================================================
+    // 1. ALL 10 LECTURE SECTIONS WITH DEDICATED 3D SCENE CONFIGS
+    // =========================================================================
+    const lectureSections = [
+      {
+        id: 1,
+        badge: "الفقرة 1 • Quick Algorithm",
+        title: "الخوارزمية السريعة — أي جهاز نختار؟ (Quick Algorithm)",
+        body: `
+          <p class="mb-2">قبل لا نبدي بأي خزعة ثدي (<span class="ltr font-semibold">Breast Biopsy</span>)، نمشي على 4 قواعد ذهبية تحدد يا جهاز نستخدم:</p>
+          <ul class="space-y-2 list-disc list-inside">
+            <li><strong>1. إذا الآفة تنشاف بالسونار (<span class="ltr">Ultrasound-visible</span>):</strong> نختار <span class="ltr font-bold text-emerald-300">US-guided core/vacuum</span> — هذا <strong>أول خيار دائماً لأنه سريع وبلا أشعة</strong> (<span class="ltr">first choice: fast, no radiation</span>).</li>
+            <li><strong>2. إذا ما تنشاف بالسونار، وكانت تكلسات أو تشوه معماري (<span class="ltr">calcifications / architectural distortion</span>):</strong> نختار <span class="ltr font-bold text-amber-300">Stereotactic-guided vacuum</span>.</li>
+            <li><strong>3. إذا تنشاف فقط بالرنين (<span class="ltr">Only MRI-visible</span>):</strong> نختار <span class="ltr font-bold text-violet-300">MRI-guided vacuum/core</span>.</li>
+            <li><strong>4. إذا نحتاج استئصال جراحي لآفة غير محسوسة (<span class="ltr">preop excision of non-palpable target</span>):</strong> نسوي <span class="ltr font-semibold">Localization</span> تحت الجهاز الأوضح حسب الأولوية: <span class="ltr font-extrabold text-sky-300">US &gt; stereo &gt; MRI</span>.</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: إذا الكتلة تنشاف بالسونار وبالماموغرام سوية، دائماً نختار Ultrasound-guided لأن سريع وبلا إشعاع!",
+        sceneTitle: "مشهد 3D #1: مبدّل أجهزة التوجيه (Modality Switcher)",
+        legend: [
+          { color: "bg-emerald-400", text: "هدف مرئي بالسونار" },
+          { color: "bg-amber-400", text: "تكلسات ستيريوتاكتك" },
+          { color: "bg-fuchsia-400", text: "بؤرة رنين MRI" },
+          { color: "bg-sky-400", text: "بروب / سلك تحديد" }
+        ],
+        buttons: [
+          { label: "1. US-Visible Mass", mode: 0 },
+          { label: "2. Microcalcs (Stereo)", mode: 1 },
+          { label: "3. MRI-Only Focus", mode: 2 },
+          { label: "4. Preop Localization", mode: 3 }
+        ],
+        captions: [
+          "السونار (US-Guided): أول خيار للكتل المرئية بالسونار — سريع، مريح، وبدون إشعاع.",
+          "الستيريوتاكتك (Stereotactic VABB): للأورام والتكلسات الدقيقة غير المرئية بالسونار مع ضغط الثدي.",
+          "الرنين المغناطيسي (MRI-Guided): للآفات اللي تاخذ صبغة وتنشاف فقط بالرنين داخل كويل الثدي.",
+          "التحديد قبل العملية (Localization): نزرع كليب + سلك أو بذرة تحت الجهاز الأوضح (US > Stereo > MRI)."
+        ]
+      },
+      {
+        id: 2,
+        badge: "الفقرة 2 • Indications",
+        title: "دواعي الخزعة — شوكت نسوي خزعة؟ (Indications for Biopsy)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside">
+            <li><strong>1. كتلة مشبوهة أو تشوه أو <span class="ltr text-rose-300 font-bold">BI-RADS 4–5</span>:</strong> أي آفة مشتبه بيها تحتاج تأكيد نسيجي.</li>
+            <li><strong>2. تكلسات دقيقة جديدة أو متغيرة (<span class="ltr text-amber-300 font-semibold">New/changed microcalcifications</span>):</strong> خصوصاً إذا كانت <span class="ltr font-semibold">segmental / pleomorphic</span>.</li>
+            <li><strong>3. <span class="ltr text-amber-200 font-semibold">Persistent indeterminate BI-RADS 3</span>:</strong> إذا بقت غير محسومة بعد المتابعة أو برغبة المريضة (<span class="ltr">patient preference</span>).</li>
+            <li><strong>4. عقدة إبطية مشبوهة (<span class="ltr text-rose-300 font-semibold">Suspicious axillary node</span>):</strong> بيها تثخن قشرة (<span class="ltr">cortical thickening</span>) أو فقدان السرة (<span class="ltr">loss of hilum</span>).</li>
+            <li><strong>5. بؤرة تاخذ صبغة بالرنين (<span class="ltr text-fuchsia-300 font-semibold">MRI-detected enhancing focus/area</span>):</strong> ما إلها تفسير بالتصوير الاعتيادي.</li>
+            <li><strong>6. تحديد المستقبلات والدرجة (<span class="ltr text-sky-300 font-semibold">Pre-treatment receptor status / grade</span>):</strong> لسرطان معروف قبل لا يبدي العلاج (إذا ما مأخوذة سابقاً).</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: BI-RADS 3 بالعادة متابعة، لكن تصير داعي للخزعة إذا كانت Persistent بعد المتابعة أو بـ Patient preference!",
+        sceneTitle: "مشهد 3D #2: مستكشف دواعي الخزعة الستة (Pathology Explorer)",
+        legend: [
+          { color: "bg-rose-500", text: "كتلة BI-RADS 4-5 / قشرة سميكة" },
+          { color: "bg-amber-400", text: "تكلسات / BI-RADS 3" },
+          { color: "bg-fuchsia-400", text: "صبغة MRI" }
+        ],
+        buttons: [
+          { label: "1. BI-RADS 4–5", mode: 0 },
+          { label: "2. Microcalcs", mode: 1 },
+          { label: "3. BI-RADS 3", mode: 2 },
+          { label: "4. Axillary Node", mode: 3 },
+          { label: "5. MRI Focus", mode: 4 },
+          { label: "6. Receptor/Grade", mode: 5 }
+        ],
+        captions: [
+          "1. كتلة مشبوهة غير منتظمة الحواف (Spiculated BI-RADS 4–5) داخل نسيج الثدي.",
+          "2. تكلسات دقيقة متفرعة على طول القنوات (Segmental / Pleomorphic microcalcifications).",
+          "3. عقدة BI-RADS 3 مستمرة بعد فترة المتابعة (أو برغبة المريضة).",
+          "4. عقدة لمفاوية إبطية متضخمة بتثخن قشرة واضح وفقدان السرة الدهنية (Loss of hilum).",
+          "5. بؤرة تاخذ صبغة بالرنين فقط (MRI-detected enhancing focus) بدون مقابل بالسونار.",
+          "6. أخذ خزعة من سرطان معروف لتحديد المستقبلات (ER/PR/HER2) والدرجة قبل العلاج."
+        ]
+      },
+      {
+        id: 3,
+        badge: "الفقرة 3 • Contraindications",
+        title: "الموانع والاحتياطات (Contraindications — Relative / Absolute)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside">
+            <li><strong>1. اضطراب تخثر غير مصحح أو صفائح كلش نازلة (<span class="ltr text-rose-300 font-semibold">Uncorrected coagulopathy / very low platelets</span>):</strong> خطر نزف ورم دموي كبير.</li>
+            <li><strong>2. التهاب بمكان الدخول (<span class="ltr text-rose-300 font-semibold">Infection at access site</span>):</strong> ممنوع ندخل الإبرة من جلد ملتهب حتى ما ننشر العدوى للداخل.</li>
+            <li><strong>3. عدم قدرة المريضة على التعاون أو النوم على البطن (<span class="ltr text-amber-300 font-semibold">Unable to cooperate / lie prone</span>):</strong> مهم خصوصاً بالستيريوتاكتك والرنين.</li>
+            <li><strong>4. حساسية شديدة للصبغة (<span class="ltr text-violet-300 font-semibold">Severe contrast allergy</span>) بالرنين، والحمل (<span class="ltr">Pregnancy</span>) مع صبغة <span class="ltr">GBCA</span>:</strong> هنا نوازن الفائدة مقابل الخطورة (<span class="ltr">risk/benefit</span>).</li>
+            <li><strong>5. مضادات التخثر (<span class="ltr text-emerald-300 font-bold">Anticoagulation</span>):</strong> نتعامل ويا كل حالة لوحدها (<span class="ltr font-bold">individualize</span>) — غالباً نكمل الإجراء مع الضغط والحذر بالـ <span class="ltr">VABB</span> أو نوقفها رسمياً حسب البروتوكول المحلي (<span class="ltr">formal hold per local protocol</span>).</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: مضادات التخثر (Anticoagulation) ليست مانعاً مطلقاً! الجواب الصحيح بالامتحان هو Individualize.",
+        sceneTitle: "مشهد 3D #3: محاكي الموانع والمخاطر السريرية (Risk Visualizer)",
+        legend: [
+          { color: "bg-rose-500", text: "خطر نزف / التهاب / منع" },
+          { color: "bg-amber-400", text: "احتياط / وضعية" },
+          { color: "bg-emerald-400", text: "ضغط آمن" }
+        ],
+        buttons: [
+          { label: "1. Coagulopathy", mode: 0 },
+          { label: "2. Skin Infection", mode: 1 },
+          { label: "3. Unable Prone", mode: 2 },
+          { label: "4. Contrast/Pregnancy", mode: 3 },
+          { label: "5. Anticoagulation", mode: 4 }
+        ],
+        captions: [
+          "اضطراب التخثر / قلة الصفائح: خطر نزف مستمر وتجمع دموي (Hematoma) يمنع الإجراء لحين التصحيح.",
+          "التهاب بمكان الدخول: احمرار وتورم سطحي يمنع إدخال الإبرة من نفس المنطقة (علامة X حمراء).",
+          "عدم القدرة على النوم على البطن (Prone): يعيق إجراء الستيريوتاكتك والرنين المغناطيسي.",
+          "حساسية الصبغة أو الحمل مع صبغة GBCA بالرنين: يحتاج تقييم دقيق للمنفعة مقابل الخطورة.",
+          "مضادات التخثر (Anticoagulation): نقيّم كل حالة لوحدها (Individualize) مع ضغط جيد وحذر بالـ VABB."
+        ]
+      },
+      {
+        id: 4,
+        badge: "الفقرة 4 • Equipment & Devices",
+        title: "الأدوات والإبر وأجهزة التحديد (Core Equipment, Needles & Localization Devices)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside">
+            <li><strong><span class="ltr text-sky-300 font-bold">Core needle biopsy (CNB)</span>:</strong> غالباً <span class="ltr font-bold">14G automated</span>، ويفضل نستخدم <span class="ltr font-semibold">coaxial system</span> (غمد خارجي ندخل منه أكثر من مرة بوخزة جلد وحدة).</li>
+            <li><strong><span class="ltr text-emerald-300 font-bold">Vacuum-assisted biopsy (VABB)</span>:</strong> قياسها <span class="ltr font-bold">7–12G</span> (أثخن وتشفط نسيج أكثر، تشتغل على <span class="ltr">stereotactic/MRI/US</span>).</li>
+            <li><strong><span class="ltr text-amber-300 font-bold">Localization markers</span>:</strong> كليبات (<span class="ltr">clips</span>) من <span class="ltr">titanium / stainless</span> تنشاف بالـ <span class="ltr">US / MG / MRI</span>.</li>
+            <li><strong><span class="ltr text-violet-300 font-bold">Localization devices</span>:</strong> <span class="ltr">wires</span>، بذور <span class="ltr">I-125 seeds</span>، بذور مغناطيسية (<span class="ltr">Magseed</span>)، عاكسات رادارية (<span class="ltr">SAVI SCOUT</span>)، شرائح <span class="ltr">RFID tags</span>، ومادة مشعة <span class="ltr">radiotracer (ROLL)</span>.</li>
+          </ul>
+        `,
+        examTrap: "قاعدة القياس (Gauge): كل ما صغر الرقم كل ما كبرت الإبرة! يعني 9G VABB أثخن بهواي من 14G CNB.",
+        sceneTitle: "مشهد 3D #4: متحف الإبر وأجهزة التحديد ثلاثي الأبعاد",
+        legend: [
+          { color: "bg-sky-400", text: "14G CNB / Coaxial" },
+          { color: "bg-emerald-400", text: "7–12G VABB / ROLL" },
+          { color: "bg-amber-400", text: "Clips / Wires" },
+          { color: "bg-violet-400", text: "Seeds / Radar" }
+        ],
+        buttons: [
+          { label: "CNB 14G (Fire!)", mode: 0 },
+          { label: "VABB 7–12G", mode: 1 },
+          { label: "Clips", mode: 2 },
+          { label: "Hook Wire", mode: 3 },
+          { label: "I-125 / Magseed", mode: 4 },
+          { label: "SAVI SCOUT / RFID", mode: 5 },
+          { label: "ROLL Radiotracer", mode: 6 }
+        ],
+        captions: [
+          "CNB 14G Automated + Coaxial: إبرة أوتوماتيكية بفتحة عينة داخل غمد خارجي (تتحرك بأخذ العينة).",
+          "VABB 7–12G: إبرة أثخن بفتحة جانبية وشفط مستمر (Vacuum) تسحب كمية نسيج أكبر بدقة عالية.",
+          "Localization Clips (Titanium/Stainless): أشكال مختلفة (شريط، حلقة، جناح) تنشاف بكل الأجهزة.",
+          "Hook-Wire: سلك رفيع يطلع من الجلد وينتهي بخطاف (J-Hook) يثبت داخل الآفة غير المحسوسة.",
+          "I-125 Seed & Magseed: بذرة معدنية صغيرة (مشعة أو مغناطيسية) تنزرع داخل الورم بدون أسلاك.",
+          "SAVI SCOUT (Radar Reflector) & RFID Tag: عاكس راداري أو شريحة دقيقة تبث إشارة للجراح.",
+          "ROLL (Radiotracer): حقن مادة مشعة مباشرة داخل الآفة لتوجيه الجراح بالمسبار الإشعاعي."
+        ]
+      },
+      {
+        id: 5,
+        badge: "الفقرة 5 • 1- US-Guided Biopsy",
+        title: "1- الخزعة بتوجيه السونار — خطوة بخطوة (Ultrasound-Guided Biopsy)",
+        body: `
+          <div class="space-y-2 text-sm">
+            <p><strong>التحضير (<span class="ltr">Preparation</span>):</strong> تأكيد الآفة والـ <span class="ltr">BI-RADS</span>، مراجعة الصور القديمة، فحص الأدوية والحساسية، تعقيم (<span class="ltr">sterile technique</span>)، وتخدير موضعي <span class="ltr font-bold text-sky-300">1% lidocaine ± epinephrine</span>.</p>
+            <p><strong>التقنية (<span class="ltr">Technique</span>):</strong> بروب خطي عالي التردد (<span class="ltr">linear high-frequency probe</span>)، الآفة بالمحور الطولي (<span class="ltr">long axis</span>) بمحاذاة الإبرة بطريقة <span class="ltr font-bold text-emerald-300">in-plane approach</span> حتى نشوف طرف الإبرة (<span class="ltr">needle tip</span>)، نأخذ <span class="ltr font-bold">3–6 cores</span> (أكثر للـ <span class="ltr">heterogeneity</span>)، نزرع <span class="ltr">clip</span> عبر الـ <span class="ltr">coaxial tract</span>، ثم ضغط لطيف <span class="ltr font-bold">10–15 min</span>.</p>
+            <p><strong>التوثيق والتحقق:</strong> نسجل <span class="ltr">approach, gauge, cores, clip type</span>؛ وإذا بيها تكلسات نسوي <span class="ltr">specimen radiography</span> و <span class="ltr">post-biopsy mammogram</span>.</p>
+            <p><strong>المميزات والعيوب:</strong> مريح، سريع، رخيص، مثالي للعقد والكتل الكيسية/الصلبة. عيوبه: <span class="ltr">operator dependent</span> وقد لا يرى التكلسات الدقيقة.</p>
+          </div>
+        `,
+        examTrap: "لوفة امتحان: طريقة الدخول بالسونار هي In-plane approach (مو Out-of-plane) حتى نشوف طول الإبرة وطرفها طول الوقت.",
+        sceneTitle: "مشهد 3D #5: محاكي خزعة السونار خطوة بخطوة",
+        legend: [
+          { color: "bg-sky-400", text: "بروب Linear ومستوى المسح" },
+          { color: "bg-emerald-400", text: "إبرة In-Plane" },
+          { color: "bg-amber-400", text: "Titanium Clip" }
+        ],
+        buttons: [
+          { label: "1. التخدير (Lidocaine)", mode: 0 },
+          { label: "2. محاذاة In-Plane", mode: 1 },
+          { label: "3. أخذ 3–6 Cores + Clip", mode: 2 },
+          { label: "4. ضغط 10–15 دقيقة", mode: 3 }
+        ],
+        captions: [
+          "الخطوة 1 (التحضير): تعقيم كامل وحقن تخدير موضعي 1% lidocaine ± epinephrine حول المسار.",
+          "الخطوة 2 (In-Plane): البروب الخطي يطلق مستوى موجات سماوي، والإبرة تدخل بنفس المستوى حتى يبين طرفها.",
+          "الخطوة 3 (Sampling & Clip): أخذ 3–6 عينات عبر الـ Coaxial tract ثم زرع مشبك التيتانيوم الذهبي.",
+          "الخطوة 4 (الضغط والتحقق): ضغط لطيف 10–15 دقيقة لمنع النزف مع التوثيق الكامل."
+        ]
+      },
+      {
+        id: 6,
+        badge: "الفقرة 6 • 2- Stereotactic Biopsy",
+        title: "2- الخزعة التجسيمية بالماموغرام (Stereotactic / Mammographic Biopsy)",
+        body: `
+          <div class="space-y-2 text-sm">
+            <p><strong>الأفضل لـ:</strong> التكلسات الدقيقة (<span class="ltr font-semibold text-amber-300">microcalcifications</span>) والتشوه المعماري الدقيق (<span class="ltr">subtle architectural distortion</span>) غير المرئي بالسونار.</p>
+            <p><strong>التقنية:</strong> طاولة <span class="ltr">prone/stereotactic</span> أو <span class="ltr">upright add-on</span>؛ توجيه <span class="ltr">2D or tomosynthesis</span>؛ حساب العمق من <span class="ltr font-bold text-sky-300">stereo pairs (±15°)</span>؛ نفضل <span class="ltr font-bold text-emerald-300">VABB (9–12G)</span> للتكلسات؛ نسوي <span class="ltr font-bold">specimen radiography</span> للتأكد من وجود التكلسات بالعينات، <strong>ثم نضع الكليب</strong>؛ وبالأخير <span class="ltr font-bold">post-biopsy 2-view mammogram</span> لتأكيد موقع الكليب.</p>
+            <p><strong>المميزات والعيوب:</strong> ممتاز للتكلسات ودقة تشخيص عالية. عيوبه: وضعية غير مريحة، إشعاع، <strong>وغير مثالي للآفات السطحية جداً أو خلف الحلمة أو قرب جدار الصدر</strong> (<span class="ltr text-rose-300">very superficial / retro-areolar / chest-wall</span>).</p>
+          </div>
+        `,
+        examTrap: "لوفة امتحان: لازم نسوي Specimen radiography للتأكد من التكلسات قبل لا نحط الكليب، وبعدها 2-view mammogram!",
+        sceneTitle: "مشهد 3D #6: جهاز الستيريوتاكتك وحساب العمق (±15°)",
+        legend: [
+          { color: "bg-amber-400", text: "أشعة Stereo (±15°) وتكلسات" },
+          { color: "bg-emerald-400", text: "إبرة VABB 9–12G" },
+          { color: "bg-sky-400", text: "Clip / 2-View MG" }
+        ],
+        buttons: [
+          { label: "1. Stereo Pairs (±15°)", mode: 0 },
+          { label: "2. VABB 9–12G", mode: 1 },
+          { label: "3. Specimen Radiography", mode: 2 },
+          { label: "4. 2-View MG Clip", mode: 3 }
+        ],
+        captions: [
+          "أنبوب الأشعة يتحرك بين -15° و +15° لحساب إحداثيات العمق (X, Y, Z) للتكلسات الدقيقة.",
+          "إبرة VABB (9–12G) تدخل من نافذة لوح الضغط وتسحب التكلسات بكمية نسيج ممتازة.",
+          "أشعة العينات (Specimen Radiography): نصور العينات المسحوبة حتى نتأكد إن التكلسات البيضاء موجودة بداخلها.",
+          "بعد التأكد نزرع الكليب وناخذ Post-biopsy 2-view mammogram لتأكيد مكانه."
+        ]
+      },
+      {
+        id: 7,
+        badge: "الفقرة 7 • 3- MRI-Guided Biopsy",
+        title: "3- الخزعة بتوجيه الرنين المغناطيسي (MRI-Guided Biopsy)",
+        body: `
+          <div class="space-y-2 text-sm">
+            <p><strong>الأفضل لـ:</strong> الآفات المرئية <strong>بالرنين فقط</strong> (<span class="ltr font-semibold text-fuchsia-300">MRI-only: non-mass enhancement, small enhancing foci</span>).</p>
+            <p><strong>التقنية:</strong> المريضة تنام على بطنها على كويل الثدي المخصص (<span class="ltr">prone on dedicated breast coil</span>)؛ <span class="ltr">pre-contrast localizer → dynamic sequence</span>؛ التحديد بـ <span class="ltr font-bold text-sky-300">grid/coordinate targeting</span>؛ تخدير موضعي؛ <span class="ltr">VABB when feasible</span>؛ وضع كليب؛ ثم <span class="ltr font-bold text-emerald-300">limited post-clip T1 sequence</span> للتأكيد.</p>
+            <p><strong>المميزات والعيوب:</strong> أعلى حساسية (<span class="ltr">highest sensitivity</span>) وأساسي لنتائج الـ MRI-only. عيوبه: توفره محدود، وقت أطول، يحتاج صبغة، وتكلفة عالية.</p>
+          </div>
+        `,
+        examTrap: "لوفة امتحان: السيكوينس المستخدم بعد وضع الكليب بالرنين هو Limited post-clip T1 sequence (مو T2 ولا DWI).",
+        sceneTitle: "مشهد 3D #7: كويل الرنين وشبكة الإحداثيات (Grid Targeting)",
+        legend: [
+          { color: "bg-fuchsia-400", text: "بؤرة صبغة MRI-only" },
+          { color: "bg-sky-400", text: "شبكة الإحداثيات Grid" },
+          { color: "bg-emerald-400", text: "MRI-Safe VABB" }
+        ],
+        buttons: [
+          { label: "1. Pre-contrast", mode: 0 },
+          { label: "2. Dynamic Contrast", mode: 1 },
+          { label: "3. Grid + VABB", mode: 2 },
+          { label: "4. Clip + Post-T1", mode: 3 }
+        ],
+        captions: [
+          "الخطوة 1: المريضة على بطنها بكويل الثدي المخصص ونأخذ صور Pre-contrast localizer.",
+          "الخطوة 2: بعد حقن الصبغة (Dynamic sequence) تضيء البؤرة المشبوهة (MRI-only enhancing focus).",
+          "الخطوة 3: نحدد فتحة الشبكة (Grid Coordinate Targeting) وندخل إبرة VABB غير المغناطيسية.",
+          "الخطوة 4: نزرع الكليب وناخذ Limited post-clip T1 sequence للتأكد من مكانه."
+        ]
+      },
+      {
+        id: 8,
+        badge: "الفقرة 8 • 4A- Axillary Node Biopsy",
+        title: "4A- هدف خاص: خزعة العقدة اللمفاوية الإبطية (Axillary Node Biopsy)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside text-sm">
+            <li><strong>التوجيه:</strong> بالسونار (<span class="ltr font-semibold text-sky-300">US-guided</span>).</li>
+            <li><strong>القاعدة الذهبية:</strong> <span class="ltr font-bold text-emerald-300">Target cortex, avoid hilum</span> — نستهدف القشرة الخارجية السميكة ونبتعد عن السرة الوسطية لأن بيها الأوعية الدموية!</li>
+            <li><strong>الإبرة:</strong> <span class="ltr font-bold text-amber-300">14–18G core needle</span>.</li>
+            <li><strong>الكليب:</strong> نضع كليب داخل العقدة إذا كان مخطط للمريضة علاج كيميائي قبل العملية (<span class="ltr font-bold text-violet-300">place clip if neoadjuvant therapy is planned</span>) حتى الجراح يلكاها بعد ما تصغر.</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: بالعقدة الإبطية دائماً Target Cortex, Avoid Hilum، وقياس الإبرة 14–18G core.",
+        sceneTitle: "مشهد 3D #8: تشريح العقدة الإبطية (Cortex vs. Hilum)",
+        legend: [
+          { color: "bg-emerald-400", text: "القشرة Cortex (هدف آمن)" },
+          { color: "bg-rose-500", text: "السرة وأوعية Hilum (تجنب!)" },
+          { color: "bg-amber-400", text: "Neoadjuvant Clip" }
+        ],
+        buttons: [
+          { label: "استهداف القشرة (14–18G)", mode: 0 },
+          { label: "زرع Neoadjuvant Clip", mode: 1 }
+        ],
+        captions: [
+          "مسار آمن: إبرة 14–18G تدخل للقشرة الخضراء السميكة (Cortex) وتبتعد تماماً عن أوعية السرة (Hilum).",
+          "زرع Neoadjuvant Clip داخل القشرة حتى يگدر الجراح يحدد نفس العقدة بعد العلاج الكيميائي."
+        ]
+      },
+      {
+        id: 9,
+        badge: "الفقرة 9 • 4B- Cyst Aspiration",
+        title: "4B- هدف خاص: سحب السائل من الكيس (Cyst Aspiration)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside text-sm">
+            <li><strong>الغرض:</strong> علاجي (لتخفيف الألم والانتفاخ) أو تشخيصي (<span class="ltr font-semibold text-sky-300">therapeutic / diagnostic</span>) تحت توجيه السونار.</li>
+            <li><strong>قاعدة الفحص الخلوي (<span class="ltr">Cytology</span>):</strong> ما نحتاج ندز كل سائل للـ cytology، لكن <strong>ندز السائل للـ <span class="ltr text-rose-300 font-bold">cytology</span> إذا كان دموي أو الكيس يرجع يتجمع</strong> (<span class="ltr font-bold">send cytology if bloody / recurs</span>).</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: شوكت ندز سائل الكيس للـ Cytology؟ فقط إذا كان Bloody أو Recurs!",
+        sceneTitle: "مشهد 3D #9: محاكي سحب سائل الكيس (Cyst Aspiration)",
+        legend: [
+          { color: "bg-sky-400", text: "سائل صافي (حميد)" },
+          { color: "bg-rose-500", text: "سائل دموي (Cytology!)" }
+        ],
+        buttons: [
+          { label: "كيس ممتلئ (صافي)", mode: 0 },
+          { label: "اسحب السائل (Aspirate)", mode: 1 },
+          { label: "سائل دموي (Bloody → Cytology)", mode: 2 }
+        ],
+        captions: [
+          "كيس مملوء بسائل صافي (Clear benign fluid) جاهز للسحب العلاجي تحت السونار.",
+          "أثناء السحب (Aspiration): الكيس ينكمش تدريجياً مع امتلاء السرنجة بالسائل.",
+          "تنبيه: السائل دموي (Bloody) أو متكرر (Recurrent) — لازم نرسله فوراً للـ Cytology!"
+        ]
+      },
+      {
+        id: 10,
+        badge: "الفقرة 10 • 4C- Abscess Drainage",
+        title: "4C- هدف خاص: تصريف الخراج (Abscess Drainage)",
+        body: `
+          <ul class="space-y-2 list-disc list-inside text-sm">
+            <li><strong>الإجراء:</strong> وضع قسطرة تصريف (<span class="ltr font-bold text-sky-300">catheter under US</span>) داخل تجويف الخراج تحت توجيه السونار.</li>
+            <li><strong>العلاج المرافق:</strong> إعطاء مضادات حيوية + إرسال عينة للزرع (<span class="ltr font-bold text-emerald-300">antibiotics + cultures</span>) لمعرفة نوع البكتيريا والمضاد الأنسب.</li>
+          </ul>
+        `,
+        examTrap: "لوفة امتحان: علاج خراج الثدي الكامل بالمحاضرة = Catheter under US + Antibiotics + Cultures.",
+        sceneTitle: "مشهد 3D #10: تصريف الخراج بالقسطرة (Pigtail Catheter)",
+        legend: [
+          { color: "bg-amber-400", text: "تجويف الخراج الصديدي" },
+          { color: "bg-sky-400", text: "قسطرة Pigtail تحت US" },
+          { color: "bg-emerald-400", text: "Antibiotics + Cultures" }
+        ],
+        buttons: [
+          { label: "معاينة الخراج بالسونار", mode: 0 },
+          { label: "إدخال القسطرة والتصريف", mode: 1 }
+        ],
+        captions: [
+          "خراج سميك الجدار مملوء بسائل صديدي (Purulent abscess cavity) محدد تحت بروب السونار.",
+          "إدخال قسطرة التصريف (Pigtail catheter under US) لتفريغ الخراج + إرسال عينة للـ Cultures مع Antibiotics."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. SHARED OFFSCREEN WEBGL RENDERER + 10 INTERACTIVE 3D SCENES
+    // =========================================================================
+    let sharedRenderer = null;
+    const scenesRegistry = {};
+    let modalSceneId = null;
+    let isDraggingModal = false;
+    let modalPrevPtr = { x: 0, y: 0 };
+
+    function createBaseScene() {
+      const sc = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(42, 1.35, 0.1, 100);
+      const amb = new THREE.AmbientLight(0xe0f2fe, 0.8);
+      sc.add(amb);
+      const d1 = new THREE.DirectionalLight(0x38bdf8, 1.05);
+      d1.position.set(5, 7, 6);
+      sc.add(d1);
+      const d2 = new THREE.DirectionalLight(0xa78bfa, 0.65);
+      d2.position.set(-5, -3, -5);
+      sc.add(d2);
+
+      const grid = new THREE.GridHelper(9, 12, 0x1e293b, 0x0f172a);
+      grid.position.y = -2.1;
+      sc.add(grid);
+
+      const root = new THREE.Group();
+      sc.add(root);
+      return { scene: sc, camera: cam, root };
+    }
+
+    function clearGroup(g) {
+      while (g.children.length > 0) g.remove(g.children[0]);
+    }
+
+    function makeBreast(opacity = 0.24, color = 0xf472b6) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(1.9, 32, 22, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.MeshPhongMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })
+      );
+      m.position.y = -1.0;
+      return m;
+    }
+
+    function buildSceneGeometry(id, mode, root) {
+      clearGroup(root);
+      const refs = {};
+
+      // SCENE 1: QUICK ALGORITHM
+      if (id === 1) {
+        root.add(makeBreast(0.24));
+        if (mode === 0) {
+          const mass = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 20), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          mass.position.set(0, -0.2, 0);
+          const probe = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.35), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+          probe.position.set(0, 1.25, 0);
+          const beam = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.9), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }));
+          beam.position.set(0, -0.05, 0);
+          root.add(mass, probe, beam);
+          refs.pulse = beam;
+        } else if (mode === 1) {
+          const pad = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.12, 2.4), new THREE.MeshPhongMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 }));
+          pad.position.y = 0.45;
+          root.add(pad);
+          for (let i = 0; i < 8; i++) {
+            const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.08), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+            c.position.set((i % 3 - 1) * 0.22, -0.2 + Math.sin(i) * 0.15, (Math.floor(i / 3) - 1) * 0.18);
+            root.add(c);
+          }
+        } else if (mode === 2) {
+          const coil = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.16, 14, 36), new THREE.MeshPhongMaterial({ color: 0x64748b }));
+          coil.rotation.x = Math.PI / 2; coil.position.y = -0.3;
+          const focus = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 20), new THREE.MeshPhongMaterial({ color: 0xe879f9, emissive: 0x86198f }));
+          focus.position.set(0.2, -0.1, 0);
+          root.add(coil, focus);
+          refs.pulseObj = focus;
+        } else {
+          const mass = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 18), new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.6 }));
+          mass.position.set(0, -0.2, 0);
+          const clip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 10, 18, Math.PI * 1.5), new THREE.MeshPhongMaterial({ color: 0xfbbf24, emissive: 0x78350f }));
+          clip.position.set(0, -0.2, 0);
+          const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.6, 10), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          wire.rotation.z = -0.6; wire.position.set(0.7, 0.6, 0);
+          root.add(mass, clip, wire);
+        }
+      }
+
+      // SCENE 2: INDICATIONS (6 MODES)
+      else if (id === 2) {
+        if (mode !== 3) root.add(makeBreast(0.22));
+        if (mode === 0) {
+          const mass = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), new THREE.MeshPhongMaterial({ color: 0xe11d48, emissive: 0x4c0519 }));
+          mass.position.y = -0.15;
+          root.add(mass);
+          refs.pulseObj = mass;
+        } else if (mode === 1) {
+          for (let i = 0; i < 12; i++) {
+            const c = new THREE.Mesh(new THREE.TetrahedronGeometry(0.075), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+            c.position.set(-0.6 + i * 0.12, -0.3 + Math.sin(i * 0.9) * 0.2, Math.cos(i) * 0.25);
+            root.add(c);
+          }
+        } else if (mode === 2) {
+          const nod = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 20), new THREE.MeshPhongMaterial({ color: 0xf59e0b, emissive: 0x78350f }));
+          nod.scale.set(1.3, 0.85, 0.9); nod.position.y = -0.15;
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.04, 10, 28), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+          ring.position.y = -0.15;
+          root.add(nod, ring);
+          refs.spinObj = ring;
+        } else if (mode === 3) {
+          const node = new THREE.Mesh(new THREE.SphereGeometry(1.2, 26, 20), new THREE.MeshPhongMaterial({ color: 0xf43f5e, emissive: 0x4c0519 }));
+          node.scale.set(1.35, 0.9, 0.8);
+          root.add(node);
+          refs.pulseObj = node;
+        } else if (mode === 4) {
+          const foc = new THREE.Mesh(new THREE.SphereGeometry(0.45, 22, 22), new THREE.MeshPhongMaterial({ color: 0xe879f9, emissive: 0xa21caf }));
+          foc.position.set(0.2, -0.1, 0.1);
+          root.add(foc);
+          refs.pulseObj = foc;
+        } else {
+          const tumor = new THREE.Mesh(new THREE.DodecahedronGeometry(0.48, 0), new THREE.MeshPhongMaterial({ color: 0xbe123c, emissive: 0x4c0519 }));
+          tumor.position.y = -0.15;
+          const ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.5, 12), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          ndl.rotation.z = Math.PI / 2; ndl.position.set(1.2, -0.15, 0);
+          root.add(tumor, ndl);
+        }
+      }
+
+      // SCENE 3: CONTRAINDICATIONS (5 MODES)
+      else if (id === 3) {
+        if (mode === 0) {
+          const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.6, 16), new THREE.MeshPhongMaterial({ color: 0xef4444, emissive: 0x7f1d1d }));
+          vessel.rotation.z = Math.PI / 2;
+          const hema = new THREE.Mesh(new THREE.SphereGeometry(0.65, 20, 20), new THREE.MeshPhongMaterial({ color: 0x991b1b, transparent: true, opacity: 0.8 }));
+          hema.position.y = -0.35;
+          root.add(vessel, hema);
+          refs.pulseObj = hema;
+        } else if (mode === 1) {
+          root.add(makeBreast(0.35));
+          const inf = new THREE.Mesh(new THREE.SphereGeometry(0.65, 20, 20), new THREE.MeshPhongMaterial({ color: 0xef4444, emissive: 0x991b1b, transparent: true, opacity: 0.7 }));
+          inf.position.set(0, 0.45, 0.7);
+          const x1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+          x1.rotation.z = 0.78; x1.position.set(0, 0.85, 1.15);
+          const x2 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+          x2.rotation.z = -0.78; x2.position.set(0, 0.85, 1.15);
+          root.add(inf, x1, x2);
+        } else if (mode === 2) {
+          const table = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.25, 1.6), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+          const warn = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.95, 3), new THREE.MeshPhongMaterial({ color: 0xf59e0b, emissive: 0x78350f }));
+          warn.position.y = 0.75;
+          root.add(table, warn);
+          refs.wobbleObj = table;
+        } else if (mode === 3) {
+          const magnet = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.28, 16, 36), new THREE.MeshPhongMaterial({ color: 0x6366f1 }));
+          const vial = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.9, 18), new THREE.MeshPhongMaterial({ color: 0xe879f9, emissive: 0x701a75 }));
+          root.add(magnet, vial);
+          refs.spinObj = vial;
+        } else {
+          root.add(makeBreast(0.26));
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.28, 24), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          pad.position.y = 0.95;
+          root.add(pad);
+          refs.bobObj = pad;
+        }
+      }
+
+      // SCENE 4: EQUIPMENT & DEVICES MUSEUM (7 MODES)
+      else if (id === 4) {
+        if (mode === 0) {
+          const sheath = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.2, 16), new THREE.MeshPhongMaterial({ color: 0x94a3b8 }));
+          sheath.rotation.z = Math.PI / 2; sheath.position.x = 0.8;
+          const stylet = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.4, 16), new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x0369a1 }));
+          stylet.rotation.z = Math.PI / 2;
+          root.add(sheath, stylet);
+          refs.fireNeedle = stylet;
+        } else if (mode === 1) {
+          const vabb = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 3.6, 22), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          vabb.rotation.z = Math.PI / 2;
+          const notch = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.22, 0.25), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+          notch.position.set(-0.9, 0.12, 0);
+          root.add(vabb, notch);
+          refs.spinObj = vabb;
+        } else if (mode === 2) {
+          const c1 = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.1, 12, 24, Math.PI * 1.5), new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0x713f12 }));
+          c1.position.x = -1.1;
+          const c2 = new THREE.Mesh(new THREE.TorusKnotGeometry(0.32, 0.07, 40, 8), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+          const c3 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.16, 0.35), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          c3.position.x = 1.1;
+          root.add(c1, c2, c3);
+          refs.spinObj = root;
+        } else if (mode === 3) {
+          const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 3.2, 12), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+          const hook = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.04, 10, 18, Math.PI), new THREE.MeshPhongMaterial({ color: 0xfbbf24 }));
+          hook.position.set(0.32, -1.6, 0); hook.rotation.z = Math.PI;
+          root.add(wire, hook);
+        } else if (mode === 4) {
+          const seed = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.3, 20), new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x4c1d95 }));
+          seed.rotation.z = Math.PI / 2;
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.03, 10, 28), new THREE.MeshBasicMaterial({ color: 0xc084fc }));
+          root.add(seed, ring);
+          refs.pulseObj = ring;
+        } else if (mode === 5) {
+          const scout = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshPhongMaterial({ color: 0xf43f5e, emissive: 0x881337 }));
+          const ant1 = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4, 10), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          ant1.rotation.z = Math.PI / 2;
+          const wave = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.03, 10, 28), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+          root.add(scout, ant1, wave);
+          refs.pulseObj = wave;
+        } else {
+          const syr = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.6, 18), new THREE.MeshPhongMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.6 }));
+          syr.rotation.z = Math.PI / 2; syr.position.x = 1.0;
+          const glow = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 20), new THREE.MeshPhongMaterial({ color: 0x22c55e, emissive: 0x14532d }));
+          glow.position.x = -0.8;
+          root.add(syr, glow);
+          refs.pulseObj = glow;
+        }
+      }
+
+      // SCENE 5: US-GUIDED BIOPSY (4 STEPS)
+      else if (id === 5) {
+        root.add(makeBreast(0.24));
+        const mass = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 1), new THREE.MeshPhongMaterial({ color: 0xf43f5e, emissive: 0x4c0519 }));
+        mass.position.y = -0.2;
+        root.add(mass);
+        if (mode === 0) {
+          const syr = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 12), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          syr.rotation.z = 1.1; syr.position.set(1.1, 0.25, 0);
+          root.add(syr);
+        } else if (mode === 1 || mode === 2) {
+          const probe = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.75, 0.38), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+          probe.position.y = 1.25;
+          const beam = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 2.0), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false }));
+          beam.position.y = -0.05;
+          const ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.8, 12), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          ndl.rotation.z = Math.PI / 2; ndl.position.set(mode === 2 ? 0.9 : 1.5, -0.2, 0);
+          root.add(probe, beam, ndl);
+          if (mode === 2) {
+            const clip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 10, 18, Math.PI * 1.4), new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0x713f12 }));
+            clip.position.y = -0.2;
+            root.add(clip);
+          }
+        } else {
+          const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.25, 24), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          pad.position.y = 0.95;
+          root.add(pad);
+          refs.bobObj = pad;
+        }
+      }
+
+      // SCENE 6: STEREOTACTIC BIOPSY (4 MODES)
+      else if (id === 6) {
+        const det = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.22, 2.8), new THREE.MeshPhongMaterial({ color: 0x1e293b }));
+        det.position.y = -0.9;
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.6, 0.95, 30), new THREE.MeshPhongMaterial({ color: 0xf472b6, transparent: true, opacity: 0.25, depthWrite: false }));
+        br.position.y = -0.3;
+        root.add(det, br);
+
+        if (mode === 0) {
+          const tube = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.45, 0.45), new THREE.MeshPhongMaterial({ color: 0xf59e0b }));
+          tube.position.set(0, 1.7, 0);
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.25, depthWrite: false }));
+          cone.position.set(0, 0.6, 0);
+          const pivot = new THREE.Group();
+          pivot.add(tube, cone);
+          root.add(pivot);
+          refs.swingObj = pivot;
+          for (let i = 0; i < 6; i++) {
+            const c = new THREE.Mesh(new THREE.SphereGeometry(0.065), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+            c.position.set((i - 2.5) * 0.12, -0.3, (i % 2 - 0.5) * 0.16);
+            root.add(c);
+          }
+        } else if (mode === 1) {
+          const vabb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.4, 18), new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x064e3b }));
+          vabb.position.y = 0.75;
+          root.add(vabb);
+          refs.bobObj = vabb;
+        } else if (mode === 2) {
+          const tray = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.1, 1.8), new THREE.MeshPhongMaterial({ color: 0x0f172a }));
+          root.add(tray);
+          for (let i = 0; i < 4; i++) {
+            const core = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.4, 12), new THREE.MeshPhongMaterial({ color: 0xf472b6 }));
+            core.rotation.z = Math.PI / 2; core.position.set(0, 0.12, -0.45 + i * 0.3);
+            const dot = new THREE.Mesh(new THREE.SphereGeometry(0.06), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+            dot.position.set((i - 1.5) * 0.2, 0.18, -0.45 + i * 0.3);
+            root.add(core, dot);
+          }
+        } else {
+          const clip = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 10, 18, Math.PI * 1.4), new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x0284c7 }));
+          clip.position.y = -0.25;
+          root.add(clip);
+          refs.pulseObj = clip;
+        }
+      }
+
+      // SCENE 7: MRI-GUIDED BIOPSY (4 STEPS)
+      else if (id === 7) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.18, 14, 36), new THREE.MeshPhongMaterial({ color: 0x475569 }));
+        ring.rotation.x = Math.PI / 2; ring.position.y = 0.8;
+        const br = new THREE.Mesh(new THREE.SphereGeometry(1.45, 28, 20), new THREE.MeshPhongMaterial({ color: 0xc084fc, transparent: true, opacity: 0.2, depthWrite: false }));
+        br.position.y = -0.3;
+        const grid = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.0, 2.0), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true }));
+        grid.position.set(1.6, -0.2, 0);
+        root.add(ring, br, grid);
+
+        const foc = new THREE.Mesh(
+          new THREE.SphereGeometry(0.32, 20, 20),
+          new THREE.MeshPhongMaterial({ color: mode >= 1 ? 0xe879f9 : 0x6b21a8, emissive: mode >= 1 ? 0xa21caf : 0x1e1b4b, transparent: true, opacity: mode >= 1 ? 0.95 : 0.35 })
+        );
+        foc.position.set(0.15, -0.3, 0.15);
+        root.add(foc);
+        if (mode >= 1) refs.pulseObj = foc;
+
+        if (mode === 2) {
+          const ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 14), new THREE.MeshPhongMaterial({ color: 0x10b981 }));
+          ndl.rotation.z = Math.PI / 2; ndl.position.set(1.4, -0.3, 0.15);
+          root.add(ndl);
+        } else if (mode === 3) {
+          const clip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 10, 18, Math.PI * 1.4), new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x0284c7 }));
+          clip.position.set(0.15, -0.3, 0.15);
+          root.add(clip);
+        }
+      }
+
+      // SCENE 8: AXILLARY NODE BIOPSY
+      else if (id === 8) {
+        const cortex = new THREE.Mesh(new THREE.SphereGeometry(1.4, 28, 22), new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.38, depthWrite: false }));
+        cortex.scale.set(1.3, 0.9, 0.8);
+        const hilum = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 18), new THREE.MeshPhongMaterial({ color: 0xfef08a, emissive: 0x713f12, opacity: 0.85, transparent: true }));
+        hilum.position.set(-0.35, -0.15, 0);
+        const art = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.0, 12), new THREE.MeshPhongMaterial({ color: 0xef4444, emissive: 0x7f1d1d }));
+        art.rotation.z = 1.25; art.position.set(-1.2, -0.45, 0.1);
+        const vein = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.0, 12), new THREE.MeshPhongMaterial({ color: 0x3b82f6, emissive: 0x1e3a8a }));
+        vein.rotation.z = 1.25; vein.position.set(-1.2, -0.45, -0.1);
+        const ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.4, 12), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+        ndl.rotation.z = Math.PI / 2; ndl.position.set(1.55, 0.55, 0);
+        root.add(cortex, hilum, art, vein, ndl);
+        if (mode === 1) {
+          const clip = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 10, 18, Math.PI * 1.4), new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0x854d0e }));
+          clip.position.set(0.85, 0.55, 0);
+          root.add(clip);
+        }
+      }
+
+      // SCENE 9: CYST ASPIRATION
+      else if (id === 9) {
+        root.add(makeBreast(0.2));
+        const cystColor = mode === 2 ? 0xe11d48 : 0x38bdf8;
+        const cystSize = mode === 1 ? 0.25 : 0.72;
+        const cyst = new THREE.Mesh(new THREE.SphereGeometry(cystSize, 26, 20), new THREE.MeshPhongMaterial({ color: cystColor, transparent: true, opacity: 0.72, shininess: 100 }));
+        cyst.position.y = -0.15;
+        const syr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.4, 18), new THREE.MeshPhongMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.55 }));
+        syr.rotation.z = Math.PI / 2; syr.position.set(1.7, -0.15, 0);
+        const ndl = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 10), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+        ndl.rotation.z = Math.PI / 2; ndl.position.set(0.65, -0.15, 0);
+        root.add(cyst, syr, ndl);
+        if (mode === 1) refs.pulseObj = cyst;
+      }
+
+      // SCENE 10: ABSCESS DRAINAGE
+      else if (id === 10) {
+        root.add(makeBreast(0.22));
+        const abs = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 1), new THREE.MeshPhongMaterial({ color: 0xd97706, emissive: 0x78350f, transparent: true, opacity: 0.85 }));
+        abs.position.y = -0.15;
+        const probe = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.65, 0.35), new THREE.MeshPhongMaterial({ color: 0xe2e8f0 }));
+        probe.position.y = 1.25;
+        root.add(abs, probe);
+        if (mode === 1) {
+          const cath = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.4, 14), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          cath.rotation.z = Math.PI / 2; cath.position.set(1.2, -0.15, 0);
+          const coil = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 10, 20, Math.PI * 1.6), new THREE.MeshPhongMaterial({ color: 0x38bdf8 }));
+          coil.position.set(0, -0.15, 0);
+          root.add(cath, coil);
+        }
+      }
+
+      return refs;
+    }
+
+    function initShared3DEngine() {
+      if (typeof THREE === 'undefined') return;
+      try {
+        sharedRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        sharedRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      } catch (e) {
+        return;
+      }
+
+      // IntersectionObserver to render ONLY visible 3D canvases
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          const id = Number(en.target.getAttribute('data-scene-id'));
+          if (scenesRegistry[id]) scenesRegistry[id].isVisible = en.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+
+      lectureSections.forEach(sec => {
+        const canvas = document.getElementById(`canvas-3d-${sec.id}`);
+        if (!canvas) return;
+        const base = createBaseScene();
+        const refs = buildSceneGeometry(sec.id, 0, base.root);
+
+        const entry = {
+          id: sec.id,
+          canvas,
+          ctx: canvas.getContext('2d'),
+          scene: base.scene,
+          camera: base.camera,
+          root: base.root,
+          refs,
+          mode: 0,
+          autoRotate: true,
+          isVisible: false,
+          isDragging: false,
+          prevPtr: { x: 0, y: 0 },
+          spherical: { theta: 0.55, phi: 1.15, radius: 6.2 },
+          targetSpherical: { theta: 0.55, phi: 1.15, radius: 6.2 }
+        };
+        scenesRegistry[sec.id] = entry;
+        observer.observe(canvas);
+
+        // Pointer drag orbit controls on each 2D canvas
+        canvas.addEventListener('pointerdown', (e) => {
+          entry.isDragging = true;
+          entry.prevPtr = { x: e.clientX, y: e.clientY };
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!entry.isDragging) return;
+          const dx = e.clientX - entry.prevPtr.x;
+          const dy = e.clientY - entry.prevPtr.y;
+          entry.prevPtr = { x: e.clientX, y: e.clientY };
+          entry.targetSpherical.theta -= dx * 0.009;
+          entry.targetSpherical.phi = Math.max(0.35, Math.min(2.4, entry.targetSpherical.phi - dy * 0.009));
+        });
+        canvas.addEventListener('pointerup', () => { entry.isDragging = false; });
+        canvas.addEventListener('pointercancel', () => { entry.isDragging = false; });
+      });
+
+      // Modal canvas pointer controls
+      const modalCanvas = document.getElementById('modal-3d-canvas');
+      modalCanvas.addEventListener('pointerdown', (e) => {
+        isDraggingModal = true;
+        modalPrevPtr = { x: e.clientX, y: e.clientY };
+        modalCanvas.setPointerCapture(e.pointerId);
+      });
+      modalCanvas.addEventListener('pointermove', (e) => {
+        if (!isDraggingModal || !modalSceneId) return;
+        const entry = scenesRegistry[modalSceneId];
+        const dx = e.clientX - modalPrevPtr.x;
+        const dy = e.clientY - modalPrevPtr.y;
+        modalPrevPtr = { x: e.clientX, y: e.clientY };
+        entry.targetSpherical.theta -= dx * 0.009;
+        entry.targetSpherical.phi = Math.max(0.35, Math.min(2.4, entry.targetSpherical.phi - dy * 0.009));
+      });
+      modalCanvas.addEventListener('pointerup', () => { isDraggingModal = false; });
+
+      let clock = 0;
+      function renderLoop() {
+        requestAnimationFrame(renderLoop);
+        clock += 0.03;
+
+        Object.values(scenesRegistry).forEach(entry => {
+          const activeInModal = (modalSceneId === entry.id);
+          if (!entry.isVisible && !activeInModal) return;
+
+          if (entry.autoRotate && !entry.isDragging && !isDraggingModal) {
+            entry.targetSpherical.theta += 0.0055;
+          }
+
+          // Smooth orbit interpolation
+          entry.spherical.theta += (entry.targetSpherical.theta - entry.spherical.theta) * 0.12;
+          entry.spherical.phi += (entry.targetSpherical.phi - entry.spherical.phi) * 0.12;
+          entry.spherical.radius += (entry.targetSpherical.radius - entry.spherical.radius) * 0.12;
+
+          entry.camera.position.x = entry.spherical.radius * Math.sin(entry.spherical.phi) * Math.sin(entry.spherical.theta);
+          entry.camera.position.y = entry.spherical.radius * Math.cos(entry.spherical.phi);
+          entry.camera.position.z = entry.spherical.radius * Math.sin(entry.spherical.phi) * Math.cos(entry.spherical.theta);
+          entry.camera.lookAt(0, 0, 0);
+
+          // Per-scene micro-animations
+          const r = entry.refs;
+          if (r.pulse) r.pulse.material.opacity = 0.22 + Math.sin(clock * 3) * 0.12;
+          if (r.pulseObj) { const s = 1 + Math.sin(clock * 3) * 0.1; r.pulseObj.scale.set(s, s, s); }
+          if (r.spinObj) r.spinObj.rotation.y += 0.025;
+          if (r.wobbleObj) r.wobbleObj.rotation.z = Math.sin(clock * 4) * 0.12;
+          if (r.bobObj) r.bobObj.position.y = 0.85 + Math.sin(clock * 3) * 0.12;
+          if (r.fireNeedle) r.fireNeedle.position.x = -0.3 + Math.sin(clock * 3.5) * 0.35;
+          if (r.swingObj) r.swingObj.rotation.z = Math.sin(clock * 1.6) * 0.28; // ±15 deg
+
+          // Render to target canvas (inline or modal)
+          const targetCanvas = activeInModal ? document.getElementById('modal-3d-canvas') : entry.canvas;
+          const targetCtx = activeInModal ? targetCanvas.getContext('2d') : entry.ctx;
+          const w = targetCanvas.clientWidth || 360;
+          const h = targetCanvas.clientHeight || 260;
+
+          if (targetCanvas.width !== w || targetCanvas.height !== h) {
+            targetCanvas.width = w;
+            targetCanvas.height = h;
+          }
+
+          sharedRenderer.setSize(w, h, false);
+          entry.camera.aspect = w / h;
+          entry.camera.updateProjectionMatrix();
+          sharedRenderer.render(entry.scene, entry.camera);
+
+          targetCtx.clearRect(0, 0, w, h);
+          targetCtx.drawImage(sharedRenderer.domElement, 0, 0, w, h);
+        });
+      }
+      renderLoop();
+    }
+
+    function setSceneMode(id, mode) {
+      const entry = scenesRegistry[id];
+      const sec = lectureSections.find(s => s.id === id);
+      if (!entry || !sec) return;
+      entry.mode = mode;
+      entry.refs = buildSceneGeometry(id, mode, entry.root);
+
+      // Update inline caption & buttons
+      const capEl = document.getElementById(`caption-3d-${id}`);
+      if (capEl) capEl.textContent = sec.captions[mode] || "";
+      document.querySelectorAll(`.btn-scene-${id}`).forEach(b => {
+        const active = Number(b.getAttribute('data-mode')) === mode;
+        b.className = active
+          ? `btn-scene-${id} px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-sky-400 text-slate-950 cursor-pointer`
+          : `btn-scene-${id} px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer`;
+      });
+
+      if (modalSceneId === id) {
+        document.getElementById('modal-3d-caption').textContent = sec.captions[mode] || "";
+      }
+    }
+
+    function zoomScene(id, delta) {
+      const entry = scenesRegistry[id];
+      if (!entry) return;
+      entry.targetSpherical.radius = Math.max(3.4, Math.min(10.5, entry.targetSpherical.radius + delta));
+    }
+    function resetScene(id) {
+      const entry = scenesRegistry[id];
+      if (!entry) return;
+      entry.targetSpherical = { theta: 0.55, phi: 1.15, radius: 6.2 };
+    }
+    function toggleRotateScene(id) {
+      const entry = scenesRegistry[id];
+      if (!entry) return;
+      entry.autoRotate = !entry.autoRotate;
+    }
+    function open3DModal(id) {
+      const sec = lectureSections.find(s => s.id === id);
+      const entry = scenesRegistry[id];
+      if (!sec || !entry) return;
+      modalSceneId = id;
+      document.getElementById('modal-3d-title').textContent = sec.sceneTitle;
+      document.getElementById('modal-3d-caption').textContent = sec.captions[entry.mode] || "";
+      document.getElementById('modal-3d-buttons').innerHTML = sec.buttons.map(b =>
+        `<button onclick="setSceneMode(${id}, ${b.mode})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-slate-200 border border-slate-700 cursor-pointer">${b.label}</button>`
+      ).join('');
+      const modal = document.getElementById('modal-3d');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function close3DModal() {
+      modalSceneId = null;
+      const modal = document.getElementById('modal-3d');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 3. RENDER 10 EMBEDDED SECTIONS (TEXT + 3D VIEWPORT SIDE BY SIDE)
+    // =========================================================================
+    const studiedSet = new Set();
+
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      container.innerHTML = lectureSections.map(s => {
+        const done = studiedSet.has(s.id);
+        return `
+          <article class="glass-card rounded-3xl p-4 sm:p-6 transition ${done ? 'ring-1 ring-emerald-500/50' : ''}">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+              <!-- RIGHT COLUMN (RTL): EXPLANATION -->
+              <div class="lg:col-span-7 space-y-3.5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <span class="ltr inline-block px-2.5 py-0.5 text-[11px] font-bold rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-1">${s.badge}</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">${s.title}</h3>
+                  </div>
+                  <button onclick="toggleStudied(${s.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-emerald-500/20'}">
+                    ${done ? 'تمت الدراسة ✓' : 'تحديد كمقروء'}
+                  </button>
+                </div>
+
+                <div class="text-sm leading-relaxed text-slate-200">${s.body}</div>
+
+                <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs sm:text-sm text-rose-200">
+                  <strong class="text-rose-300">⚠️ </strong>${s.examTrap}
+                </div>
+              </div>
+
+              <!-- LEFT COLUMN (RTL): EMBEDDED INTERACTIVE 3D VIEWPORT -->
+              <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-sky-500/30 bg-slate-950/80 flex flex-col">
+                <!-- 3D Top Bar -->
+                <div class="px-3 py-2 bg-slate-900/95 border-b border-slate-800 flex items-center justify-between gap-2">
+                  <span class="text-[11px] sm:text-xs font-extrabold text-sky-300 truncate">${s.sceneTitle}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="zoomScene(${s.id}, -0.8)" title="تقريب" class="w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">+</button>
+                    <button onclick="zoomScene(${s.id}, 0.8)" title="تبعيد" class="w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">-</button>
+                    <button onclick="toggleRotateScene(${s.id})" title="تدوير تلقائي" class="px-1.5 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-sky-300 cursor-pointer">↻</button>
+                    <button onclick="resetScene(${s.id})" title="إعادة" class="px-1.5 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300 cursor-pointer">⌖</button>
+                    <button onclick="open3DModal(${s.id})" title="ملء الشاشة" class="px-1.5 h-6 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-[11px] font-bold text-sky-300 border border-sky-500/30 cursor-pointer">⛶</button>
+                  </div>
+                </div>
+
+                <!-- 2D Canvas rendered from Shared WebGLRenderer -->
+                <div class="canvas-3d-wrap relative w-full h-[230px] sm:h-[250px] bg-gradient-to-b from-[#060a14] to-[#0f172a]">
+                  <canvas id="canvas-3d-${s.id}" data-scene-id="${s.id}" class="w-full h-full block"></canvas>
+                  <!-- Legend Badges -->
+                  <div class="pointer-events-none absolute top-2 right-2 flex flex-wrap gap-1 max-w-[92%]">
+                    ${s.legend.map(l => `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-700/70 text-[10px] font-bold text-slate-200">
+                        <span class="w-2 h-2 rounded-full ${l.color}"></span>${l.text}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Interactive Mode Buttons & Caption -->
+                <div class="p-3 bg-slate-900/90 border-t border-slate-800 space-y-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${s.buttons.map((b, idx) => `
+                      <button onclick="setSceneMode(${s.id}, ${b.mode})" data-mode="${b.mode}" class="btn-scene-${s.id} px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${idx === 0 ? 'bg-sky-400 text-slate-950 font-extrabold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        ${b.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <p id="caption-3d-${s.id}" class="text-[11px] sm:text-xs text-slate-200 bg-sky-500/10 border border-sky-500/20 rounded-lg p-2 leading-relaxed">
+                    ${s.captions[0]}
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleStudied(id) {
+      if (studiedSet.has(id)) studiedSet.delete(id);
+      else studiedSet.add(id);
+      const pct = Math.round((studiedSet.size / lectureSections.length) * 100);
+      document.getElementById('study-progress-bar').style.width = pct + '%';
+      document.getElementById('study-progress-text').textContent = `${studiedSet.size}/${lectureSections.length}`;
+      showToast(studiedSet.has(id) ? "تم تحديد الفقرة كمقروءة ✓" : "تم إلغاء التحديد");
+    }
+
+    // =========================================================================
+    // 4. SIMULATOR, MATRIX, FLASHCARDS (14) & QUIZ (15)
+    // =========================================================================
+    const simProfiles = [
+      { id: "us", icon: "🩺", label: "كتلة صلبة مرئية بالسونار (BI-RADS 4–5)", sub: "Ultrasound-visible mass", modality: "US-Guided Core Needle Biopsy (First Choice)", gauge: "14G Automated CNB (Coaxial) — 3–6 cores", verify: "توثيق + ضغط 10–15 دقيقة.", why: "السونار أول خيار دائماً للآفات المرئية بيه لأن سريع وبلا أشعة." },
+      { id: "stereo", icon: "✨", label: "تكلسات دقيقة غير مرئية بالسونار", sub: "Microcalcifications / Distortion", modality: "Stereotactic-Guided Vacuum Biopsy", gauge: "VABB 9–12G (Stereo pairs ±15°)", verify: "Specimen radiography أولاً ← Clip ← 2-view MG.", why: "التكلسات الدقيقة اختصاص الستيريوتاكتك بـ VABB لأنها تسحب نسيج أكثر." },
+      { id: "mri", icon: "🧲", label: "بؤرة صبغة بالرنين فقط (MRI-Only)", sub: "Non-mass enhancement / small focus", modality: "MRI-Guided Biopsy (Prone Breast Coil)", gauge: "VABB 7–12G + Grid Coordinate Targeting", verify: "Clip ← Limited post-clip T1 sequence.", why: "الآفة ما تبين إلا بالرنين، لذلك نحتاج MRI-guided بأعلى حساسية." },
+      { id: "node", icon: "🫘", label: "عقدة إبطية مشبوهة (تثخن قشرة)", sub: "Suspicious Axillary Node", modality: "US-Guided Axillary Node Biopsy", gauge: "14–18G Core (Target cortex, avoid hilum)", verify: "زرع Clip إذا مخطط Neoadjuvant therapy.", why: "نستهدف القشرة ونبتعد عن السرة حتى ما نصيب الأوعية الدموية." },
+      { id: "cyst", icon: "💧", label: "كيس سائلُه دموي أو متكرر", sub: "Bloody / Recurrent Cyst", modality: "US-Guided Cyst Aspiration", gauge: "إبرة سحب تحت السونار", verify: "إرسال السائل للـ Cytology.", why: "إذا السائل دموي أو يرجع يتجمع لازم ندزه للـ Cytology." },
+      { id: "loc", icon: "📍", label: "آفة غير محسوسة تحتاج استئصال جراحي", sub: "Preoperative Localization", modality: "Localization under best-seen modality (US > Stereo > MRI)", gauge: "Wires, I-125, Magseed, SAVI SCOUT, RFID, ROLL", verify: "تأكيد موقع أداة التحديد قبل العملية.", why: "الأولوية دائماً للجهاز الأوضح: US > Stereo > MRI." }
+    ];
+
+    const matrixRows = [
+      { label: "الهدف الأفضل", us: "الكتل الصلبة والكيسية والعقد الإبطية (أول خيار).", stereo: "التكلسات الدقيقة والتشوه المعماري غير المرئي بالسونار.", mri: "الآفات المرئية بالرنين فقط (Non-mass enhancement, foci)." },
+      { label: "الإبرة والقياس", us: "CNB 14G (Coaxial) أو 14–18G للعقدة؛ أو VABB.", stereo: "VABB 9–12G مفضلة للتكلسات.", mri: "VABB 7–12G قدر الإمكان." },
+      { label: "الإشعاع والصبغة", us: "بلا إشعاع وبلا صبغة.", stereo: "يوجد إشعاع، بلا صبغة.", mri: "بلا إشعاع، يحتاج صبغة GBCA." },
+      { label: "التحقق (Verification)", us: "توثيق + ضغط 10–15 دقيقة.", stereo: "Specimen radiography ← Clip ← 2-view MG.", mri: "Clip ← Limited post-clip T1 sequence." },
+      { label: "المميزات (Pros)", us: "مريح، سريع، رخيص، مثالي للعقد.", stereo: "ممتاز للتكلسات ودقة تشخيص عالية.", mri: "أعلى حساسية، أساسي للـ MRI-only." },
+      { label: "العيوب (Cons)", us: "Operator dependent؛ قد لا يرى التكلسات.", stereo: "وضعية غير مريحة، إشعاع، غير مثالي للـ superficial / retro-areolar / chest-wall.", mri: "توفر محدود، وقت أطول، صبغة، تكلفة عالية." }
+    ];
+
+    const flashcardsData = [
+      { front: "First-choice guidance for US-visible lesion?", back: "US-guided core/vacuum biopsy — أول خيار لأن سريع وبلا أشعة.", tip: "الأولوية: US > Stereo > MRI" },
+      { front: "Local anesthesia for US-guided breast biopsy?", back: "1% lidocaine ± epinephrine مع تعقيم كامل.", tip: "مهم جداً بالامتحان" },
+      { front: "Probe & approach in US-guided biopsy?", back: "Linear high-frequency probe + Long axis + In-plane approach.", tip: "In-plane يخلينا نشوف طرف الإبرة" },
+      { front: "Cores count & compression time in US biopsy?", back: "3–6 cores (أكثر للـ heterogeneity) + ضغط لطيف 10–15 دقيقة.", tip: "أرقام امتحانية ثابتة" },
+      { front: "Typical gauge: CNB vs VABB?", back: "CNB = 14G automated | VABB = 7–12G (وبالستيريوتاكتك 9–12G).", tip: "الرقم الأصغر = إبرة أثخن" },
+      { front: "How is depth calculated in Stereotactic biopsy?", back: "من أزواج الصور المجسمة (Calculate depth from stereo pairs).", tip: "زوايا ±15°" },
+      { front: "Mandatory step BEFORE placing clip in Stereotactic biopsy?", back: "Specimen radiography للتأكد من وجود التكلسات بالعينات.", tip: "بعدها Clip ثم 2-view MG" },
+      { front: "Lesions NOT ideal for Stereotactic biopsy?", back: "Very superficial, retro-areolar, or chest-wall lesions.", tip: "لوفة امتحان متكررة" },
+      { front: "Targeting & post-clip confirmation in MRI-guided biopsy?", back: "Grid/coordinate targeting | Limited post-clip T1 sequence.", tip: "دائماً T1 بعد الكليب" },
+      { front: "Axillary node biopsy: target, avoid & gauge?", back: "Target cortex, avoid hilum; 14–18G core needle.", tip: "السرة بيها أوعية دموية" },
+      { front: "When to place a clip in an axillary lymph node?", back: "إذا كان مخطط للمريضة Neoadjuvant therapy.", tip: "حتى الجراح يلكاها بعد الكيمياوي" },
+      { front: "When to send cyst aspiration fluid for cytology?", back: "إذا كان السائل دموي (Bloody) أو الكيس يرجع (Recurs).", tip: "السائل الصافي ما يحتاج" },
+      { front: "Match: Magseed, SAVI SCOUT, ROLL", back: "Magseed = مغناطيسية | SAVI SCOUT = عاكس راداري | ROLL = مادة مشعة.", tip: "أدوات Preoperative Localization" },
+      { front: "Management of Anticoagulation before biopsy?", back: "Individualize — غالباً نكمل مع الضغط والحذر بالـ VABB أو نوقفها حسب البروتوكول.", tip: "ليست مانعاً مطلقاً" }
+    ];
+
+    const quizData = [
+      { q: "1. What is the first-choice guidance for an ultrasound-visible breast mass?", ar: "ما هو الخيار الأول لتوجيه خزعة كتلة ثدي مرئية بالسونار؟", options: ["Stereotactic VABB", "US-guided core/vacuum biopsy", "MRI-guided biopsy", "CT-guided biopsy"], correct: 1, rationale: "السونار أول خيار دائماً لأنه سريع وبلا أشعة." },
+      { q: "2. Preferred modality priority for preoperative localization of a non-palpable lesion?", ar: "ما الترتيب المفضل لتحديد آفة غير محسوسة قبل العملية؟", options: ["MRI > Stereo > US", "Stereo > US > MRI", "US > Stereo > MRI", "US > MRI > Stereo"], correct: 2, rationale: "القاعدة بالمحاضرة: US > Stereo > MRI." },
+      { q: "3. Which local anesthetic is standard in US-guided breast biopsy?", ar: "ما المخدر الموضعي القياسي بخزعة السونار؟", options: ["1% lidocaine ± epinephrine", "General anesthesia", "Topical cream only", "Spinal block"], correct: 0, rationale: "نستخدم 1% lidocaine ± epinephrine." },
+      { q: "4. How many cores and how long is gentle compression applied in US-guided biopsy?", ar: "كم عينة تُؤخذ وكم مدة الضغط اللطيف بخزعة السونار؟", options: ["1–2 cores; 2 min", "3–6 cores; 10–15 min", "10–12 cores; 30 min", "1 core; no compression"], correct: 1, rationale: "نأخذ 3–6 cores مع ضغط لطيف 10–15 دقيقة." },
+      { q: "5. What is the typical gauge of an automated Core Needle Biopsy (CNB)?", ar: "ما القياس الاعتيادي لإبرة الـ CNB الأوتوماتيكية؟", options: ["7–9G", "14G", "22G", "25G"], correct: 1, rationale: "الـ CNB قياسها غالباً 14G automated." },
+      { q: "6. Which gauge range is preferred for VABB in stereotactic biopsy of microcalcifications?", ar: "أي قياس VABB يفضل بالستيريوتاكتك للتكلسات الدقيقة؟", options: ["9–12G", "18–20G", "21–23G", "25–27G"], correct: 0, rationale: "VABB 9–12G تسحب نسيج أكثر ودقة تشخيص أعلى." },
+      { q: "7. How is lesion depth calculated during stereotactic biopsy?", ar: "كيف يُحسب عمق الآفة بالستيريوتاكتك؟", options: ["From Doppler shift", "From stereo pairs", "From T2 relaxation", "By palpation"], correct: 1, rationale: "نحسب العمق من أزواج الصور المجسمة (stereo pairs)." },
+      { q: "8. What must be performed BEFORE placing the clip in stereotactic biopsy for calcifications?", ar: "ما الإجراء الضروري قبل وضع الكليب بالستيريوتاكتك للتكلسات؟", options: ["Specimen radiography", "Post-clip T1 MRI", "Axillary ultrasound", "Abscess culture"], correct: 0, rationale: "نسوي Specimen radiography للتأكد من وجود التكلسات بالعينات." },
+      { q: "9. How is clip position confirmed after a stereotactic biopsy?", ar: "كيف نتأكد من موقع الكليب بعد خزعة الستيريوتاكتك؟", options: ["Post-biopsy 2-view mammogram", "Dynamic MRI", "Chest X-ray", "Ultrasound only"], correct: 0, rationale: "عن طريق Post-biopsy 2-view mammogram." },
+      { q: "10. Which lesion locations are NOT ideal for stereotactic biopsy?", ar: "أي مواقع غير مثالية للخزعة بالستيريوتاكتك؟", options: ["Mid-breast central", "Very superficial, retro-areolar, or chest-wall", "Deep upper outer quadrant", "Large palpable masses"], correct: 1, rationale: "الستيريوتاكتك غير مثالية للسطحية جداً أو خلف الحلمة أو قرب جدار الصدر." },
+      { q: "11. Which MRI sequence is used after clip placement to confirm its position?", ar: "أي سيكوينس رنين يُستخدم بعد وضع الكليب للتأكد من مكانه؟", options: ["DWI", "Limited post-clip T1 sequence", "STIR", "MR Angiography"], correct: 1, rationale: "نستخدم Limited post-clip T1 sequence." },
+      { q: "12. During US-guided axillary lymph node biopsy, what is the correct target and gauge?", ar: "بخزعة العقدة الإبطية بالسونار، ما الهدف الصحيح وقياس الإبرة؟", options: ["Target hilum, 22G", "Target cortex, avoid hilum; 14–18G core", "Target fat only, 9G", "Target hilum, 14G"], correct: 1, rationale: "نستهدف القشرة ونبتعد عن السرة بإبرة 14–18G core." },
+      { q: "13. When is clip placement indicated in an axillary lymph node biopsy?", ar: "متى يُنصح بوضع كليب بخزعة العقدة الإبطية؟", options: ["Always", "If neoadjuvant therapy is planned", "Only in simple cysts", "Never"], correct: 1, rationale: "إذا كان مخطط للمريضة Neoadjuvant therapy." },
+      { q: "14. When should breast cyst aspiration fluid be sent for cytology?", ar: "متى نرسل سائل الكيس المسحوب للـ Cytology؟", options: ["Always", "If bloody or recurs", "Only if clear yellow", "Never"], correct: 1, rationale: "فقط إذا كان السائل دموي (bloody) أو يرجع يتجمع (recurs)." },
+      { q: "15. Which localization device is a radar reflector?", ar: "أي جهاز تحديد يعمل كعاكس راداري؟", options: ["Magseed", "SAVI SCOUT", "I-125 seed", "ROLL"], correct: 1, rationale: "SAVI SCOUT هو عاكس راداري (Radar reflector)." }
+    ];
+
+    let fcIndex = 0;
+    let fcOrder = flashcardsData.map((_, i) => i);
+    const fcKnown = new Set();
+    const quizAnswers = {};
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2500);
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Lecture10_Breast_Biopsy_3D_AliAlSajjad.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("تم تحميل Lecture10_Breast_Biopsy_3D_AliAlSajjad.html بنجاح ✓");
+      } catch (e) {
+        showToast("تعذر التحميل، حاول مرة ثانية");
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer bg-sky-400 text-slate-950 shadow-md shadow-sky-500/25"
+          : "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer text-slate-300 hover:bg-slate-800/80";
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSimulator() {
+      document.getElementById('sim-choices').innerHTML = simProfiles.map(p => `
+        <button onclick="selectSim('${p.id}')" class="text-right p-4 rounded-xl bg-slate-900/80 hover:bg-sky-500/10 border border-slate-800 hover:border-sky-400/50 transition cursor-pointer">
+          <div class="text-xl mb-1">${p.icon}</div>
+          <div class="text-sm font-extrabold text-white">${p.label}</div>
+          <div class="ltr text-xs text-slate-400 mt-0.5">${p.sub}</div>
+        </button>
+      `).join('');
+    }
+    function selectSim(id) {
+      const p = simProfiles.find(x => x.id === id);
+      const box = document.getElementById('sim-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h3 class="text-lg font-extrabold text-sky-300 mb-3">${p.icon} التوصية السريرية الدقيقة</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-xs text-slate-400 mb-1">الجهاز الموصى به</div><div class="ltr text-sm font-bold text-emerald-300">${p.modality}</div></div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-xs text-slate-400 mb-1">الإبرة / الأداة</div><div class="ltr text-sm font-bold text-sky-300">${p.gauge}</div></div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-xs text-slate-400 mb-1">خطوة التأكيد</div><div class="text-sm font-bold text-amber-300">${p.verify}</div></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sm text-slate-100"><strong class="text-sky-300">السبب:</strong> ${p.why}</div>
+      `;
+    }
+
+    function renderMatrix() {
+      document.getElementById('matrix-tbody').innerHTML = matrixRows.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="p-3.5 font-bold text-sky-300">${r.label}</td>
+          <td class="col-us p-3.5">${r.us}</td>
+          <td class="col-stereo p-3.5">${r.stereo}</td>
+          <td class="col-mri p-3.5">${r.mri}</td>
+        </tr>
+      `).join('');
+    }
+    function filterMatrix(type) {
+      document.querySelectorAll('.matrix-btn').forEach(b => {
+        const active = b.getAttribute('data-filter') === type;
+        b.className = active ? "matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 cursor-pointer" : "matrix-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 cursor-pointer";
+      });
+      ['us', 'stereo', 'mri'].forEach(col => {
+        const show = (type === 'all' || type === col);
+        document.querySelectorAll('.col-' + col).forEach(el => el.classList.toggle('hidden', !show));
+      });
+    }
+
+    function renderFlashcard() {
+      const c = flashcardsData[fcOrder[fcIndex]];
+      document.getElementById('flashcard-inner').classList.remove('is-flipped');
+      document.getElementById('fc-front').textContent = c.front;
+      document.getElementById('fc-back').textContent = c.back;
+      document.getElementById('fc-tip').textContent = "💡 " + c.tip;
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${flashcardsData.length}`;
+      document.getElementById('fc-known-count').textContent = `${fcKnown.size} / ${flashcardsData.length}`;
+    }
+    function flipCard() { document.getElementById('flashcard-inner').classList.toggle('is-flipped'); }
+    function nextCard() { fcIndex = (fcIndex + 1) % fcOrder.length; renderFlashcard(); }
+    function prevCard() { fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length; renderFlashcard(); }
+    function markCardStatus(known) {
+      const idx = fcOrder[fcIndex];
+      if (known) fcKnown.add(idx); else fcKnown.delete(idx);
+      nextCard();
+    }
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+      showToast("تم خلط البطاقات 🔀");
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      quizData.forEach((q, i) => { if (quizAnswers[i] === q.correct) score++; });
+      const pct = Math.round((score / quizData.length) * 100);
+      document.getElementById('quiz-score').textContent = `${score} / ${quizData.length} (${pct}%)`;
+
+      document.getElementById('quiz-container').innerHTML = quizData.map((item, idx) => {
+        const picked = quizAnswers[idx];
+        const answered = picked !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5">
+            <p class="ltr text-sm sm:text-base font-extrabold text-white mb-1">${item.q}</p>
+            <p class="text-xs sm:text-sm text-sky-300/90 mb-3.5">${item.ar}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.options.map((opt, optIdx) => {
+                let cls = "w-full text-left ltr px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer ";
+                if (!answered) cls += "bg-slate-900/80 border-slate-700 hover:border-sky-400 text-slate-200";
+                else if (optIdx === item.correct) cls += "bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold";
+                else if (optIdx === picked) cls += "bg-rose-500/20 border-rose-500 text-rose-200";
+                else cls += "bg-slate-900/40 border-slate-800 opacity-50 text-slate-400";
+                return `<button onclick="answerQuiz(${idx}, ${optIdx})" ${answered ? 'disabled' : ''} class="${cls}"><span class="font-bold mr-1.5">${String.fromCharCode(65 + optIdx)}.</span> ${opt}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${picked === item.correct ? 'bg-emerald-500/15 border border-emerald-500/35 text-emerald-200' : 'bg-rose-500/15 border border-rose-500/35 text-rose-200'}"><strong>${picked === item.correct ? 'إجابة صحيحة ✓:' : 'إجابة خاطئة ✗:'}</strong> ${item.rationale}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    function answerQuiz(qIdx, optIdx) { if (quizAnswers[qIdx] === undefined) { quizAnswers[qIdx] = optIdx; renderQuiz(); } }
+    function resetQuiz() { Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]); renderQuiz(); showToast("تم تصفير الاختبار!"); }
+
+    // Initialize on window load
+    window.onload = function () {
+      renderSections();
+      renderSimulator();
+      renderMatrix();
+      renderFlashcard();
+      renderQuiz();
+      initShared3DEngine();
+    };
+  </script>
+</body>
+</html>
