@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحاضرة 7: Embolism and Infarction — الدكتور كريم الجشعمي | مستودع الملخصات</title>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) with graceful offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (DARK DEFAULT + CRISP LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0d1629;
+      --bg-card: #111d35;
+      --bg-card-elevated: #162544;
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-cyan: #22d3ee;
+      --accent-teal: #14b8a6;
+      --accent-blue: #3b82f6;
+      --accent-rose: #fb7185;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-purple: #a78bfa;
+
+      --term-bg: rgba(34, 211, 238, 0.12);
+      --term-border: rgba(34, 211, 238, 0.32);
+      --term-text: #67e8f9;
+
+      --trap-bg: rgba(251, 113, 133, 0.1);
+      --trap-border: rgba(251, 113, 133, 0.45);
+      --trap-text: #fda4af;
+
+      --mnemonic-bg: rgba(251, 191, 36, 0.1);
+      --mnemonic-border: rgba(251, 191, 36, 0.45);
+      --mnemonic-text: #fde68a;
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.16);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-ar: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f4f7fb;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f8fafc;
+      --bg-subtle: rgba(15, 23, 42, 0.04);
+      --border-color: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent-cyan: #0284c7;
+      --accent-teal: #0d9488;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+      --accent-amber: #d97706;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+
+      --term-bg: rgba(2, 132, 199, 0.09);
+      --term-border: rgba(2, 132, 199, 0.28);
+      --term-text: #0369a1;
+
+      --trap-bg: rgba(225, 29, 72, 0.07);
+      --trap-border: rgba(225, 29, 72, 0.35);
+      --trap-text: #be123c;
+
+      --mnemonic-bg: rgba(217, 119, 6, 0.08);
+      --mnemonic-border: rgba(217, 119, 6, 0.38);
+      --mnemonic-text: #b45309;
+
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-glow: 0 0 20px rgba(2, 132, 199, 0.12);
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en, [dir="ltr"] {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .term {
+      display: inline-block;
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 700;
+      font-size: 0.9em;
+      color: var(--term-text);
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      padding: 1px 8px;
+      border-radius: 7px;
+      margin: 0 2px;
+      line-height: 1.45;
+      vertical-align: baseline;
+    }
+
+    /* ==========================================================================
+       STICKY TOP HEADER (ALWAYS VISIBLE)
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 22, 41, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="light"] .top-header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+      white-space: nowrap;
+    }
+
+    .author-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lecture-meta {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 40px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+
+    /* ==========================================================================
+       HERO BANNER & MAIN NAVIGATION TABS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-elevated) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.14), transparent 45%),
+                  radial-gradient(circle at 88% 85%, rgba(251, 113, 133, 0.11), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 820px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Main Section Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+      background: var(--bg-secondary);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SECTION 1: ILLUSTRATED EXPLANATION CARDS + 3D SVG ILLUSTRATIONS
+       ========================================================================== */
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      scroll-margin-top: 90px;
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .module-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .slide-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .module-text ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-text li {
+      position: relative;
+      padding-right: 18px;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+    }
+
+    .module-text li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--accent-cyan);
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .module-text strong {
+      color: var(--text-primary);
+    }
+
+    .sub-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .callout-trap {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      border-right: 4px solid var(--accent-rose);
+      color: var(--text-primary);
+    }
+
+    .callout-trap .callout-title {
+      color: var(--trap-text);
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .callout-mnemonic {
+      background: var(--mnemonic-bg);
+      border: 1px solid var(--mnemonic-border);
+      border-right: 4px solid var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    .callout-mnemonic .callout-title {
+      color: var(--mnemonic-text);
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .svg-box {
+      background: radial-gradient(circle at 50% 35%, #162442 0%, #0a1224 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [data-theme="light"] .svg-box {
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      font-family: var(--font-en);
+      direction: ltr;
+    }
+
+    /* ==========================================================================
+       SECTION 2: COMPARISONS, ALGORITHMS & HIGH-YIELD NUMBERS
+       ========================================================================== */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    /* Decision Algorithms */
+    .algo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .algo-box {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .algo-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .algo-arrow {
+      text-align: center;
+      color: var(--accent-cyan);
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin: 2px 0 6px;
+    }
+
+    .algo-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .algo-leaf {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .algo-leaf strong {
+      display: block;
+      color: var(--accent-emerald);
+      margin-bottom: 4px;
+    }
+
+    /* High-Yield Numbers Grid */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .num-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .num-val {
+      font-family: var(--font-en);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .num-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SECTION 3: INTERACTIVE 3D FLIP FLASHCARDS
+       ========================================================================== */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .fc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fc-filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-ar);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .fc-filter-btn.active {
+      background: var(--accent-cyan);
+      color: #061325;
+      border-color: var(--accent-cyan);
+    }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard {
+      perspective: 1100px;
+      min-height: 230px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card-elevated));
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.16), var(--bg-card));
+      border-color: var(--accent-cyan);
+      transform: rotateY(180deg);
+    }
+
+    .fc-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .fc-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      margin: 10px 0 6px;
+    }
+
+    .fc-tr {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .fc-ans {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .fc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .fc-master-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-ar);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fc-master-btn.mastered {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       SECTION 4: 40-MCQ INTERACTIVE EXAM ENGINE
+       ========================================================================== */
+    .quiz-dashboard {
+      position: sticky;
+      top: 72px;
+      z-index: 90;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metric-badge {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-primary);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #14b8a6, #34d399);
+      transition: width 0.35s ease;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      font-weight: 900;
+      font-size: 0.86rem;
+      color: var(--accent-cyan);
+      background: var(--term-bg);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-stem {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .q-translation {
+      display: none;
+      background: var(--bg-card-elevated);
+      border: 1px dashed var(--accent-cyan);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .q-translation.show {
+      display: block;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: var(--term-bg);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-emerald);
+      color: var(--text-primary);
+    }
+
+    .opt-btn.wrong {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: var(--accent-rose);
+      color: var(--text-primary);
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      color: var(--accent-cyan);
+      min-width: 22px;
+    }
+
+    .q-explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(20, 184, 166, 0.11);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-right: 4px solid var(--accent-teal);
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .q-explanation.show {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       FOOTER (PERSISTENT IDENTITY)
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 26px 16px;
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-author {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .footer-dua {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        padding: 8px 12px;
+      }
+      .lecture-meta {
+        font-size: 0.8rem;
+        width: 100%;
+      }
+      .tab-btn {
+        font-size: 0.85rem;
+        padding: 10px 6px;
+      }
+      .module-card {
+        padding: 16px;
+      }
+      .algo-branches {
+        grid-template-columns: 1fr;
+      }
+      .quiz-dashboard {
+        top: 108px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER (ALWAYS VISIBLE)
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="repo-badge">📚 مستودع الملخصات</span>
+        <span class="author-tag">تم الإعداد بواسطة علي السجاد</span>
+        <span class="lecture-meta">المحاضرة 7: <span class="en" dir="ltr">Embolism and Infarction</span> — الدكتور كريم الجشعمي</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="downloadBtn" title="تحميل الصفحة كملف HTML مستقل يعمل بدون إنترنت">
+          ⬇️ تحميل ملف HTML
+        </button>
+        <button type="button" class="btn" id="themeToggleBtn" title="تبديل الوضع الليلي / النهاري">☀️ الوضع النهاري</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         HERO BANNER
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-kicker">🩺 Introduction to General (Basic) Pathology — Prof. Dr. Karim Al-Jashamy</span>
+        <h1>المحاضرة السابعة: <span class="en" dir="ltr">Embolism, Infarction, Thrombosis &amp; Atherosclerosis</span></h1>
+        <p class="hero-sub">
+          شرح شامل ومكثّف 100% لكل سطر ورقم وصورة بالملزمة باللهجة العراقية المبسّطة، مدعوم بـ 11 رسم طبي بطابع 3D، جداول مقارنة، بطاقات حفظ، واختبار جامعي من 40 سؤال MCQ مع الترجمة والشرح الفوري.
+        </p>
+        <div class="hero-stats">
+          <span class="stat-pill">📖 9 صفحات مغطاة بالكامل</span>
+          <span class="stat-pill">🎨 11 رسم طبي 3D مدمج</span>
+          <span class="stat-pill">🗂️ 20 بطاقة حفظ Flashcards</span>
+          <span class="stat-pill">📝 40 سؤال MCQ مع الترجمة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4 INTERACTIVE SECTION TABS
+         ====================================================================== -->
+    <nav class="main-tabs" aria-label="أقسام المحاضرة">
+      <button type="button" class="tab-btn active" data-tab="sec-explain">🖼️ الشرح المصوّر</button>
+      <button type="button" class="tab-btn" data-tab="sec-summary">⚡ الزبدة والمقارنات</button>
+      <button type="button" class="tab-btn" data-tab="sec-flashcards">🧠 بطاقات الحفظ (20)</button>
+      <button type="button" class="tab-btn" data-tab="sec-quiz">📝 اختبار شامل (40 MCQ)</button>
+    </nav>
+
+    <!-- ======================================================================
+         SECTION 1: ILLUSTRATED EXPLANATION (11 MODULES)
+         ====================================================================== -->
+    <section id="sec-explain" class="section-panel active">
+      <div class="filter-bar">
+        <input type="text" id="moduleSearch" class="search-input" placeholder="🔍 ابحث عن أي مصطلح إنكليزي أو كلمة عربية داخل الشرح (مثلاً: Saddle, DIC, 100 cc, LAD, Plaque)...">
+        <div class="jump-pills">
+          <a class="jump-pill" href="#m1">1. Embolism</a>
+          <a class="jump-pill" href="#m2">2. Pulmonary Embolism</a>
+          <a class="jump-pill" href="#m3">3. Paradoxical Embolism</a>
+          <a class="jump-pill" href="#m4">4. Fat &amp; Marrow</a>
+          <a class="jump-pill" href="#m5">5. Air Embolism</a>
+          <a class="jump-pill" href="#m6">6. Amniotic Fluid</a>
+          <a class="jump-pill" href="#m7">7. Infarction &amp; Types</a>
+          <a class="jump-pill" href="#m8">8. Hemostasis &amp; NO</a>
+          <a class="jump-pill" href="#m9">9. Arterial vs Venous</a>
+          <a class="jump-pill" href="#m10">10. Atherosclerosis</a>
+          <a class="jump-pill" href="#m11">11. IHD &amp; Ischaemia</a>
+        </div>
+      </div>
+
+      <!-- MODULE 1: OBJECTIVES & EMBOLISM -->
+      <article class="module-card" id="m1">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">1</span>
+            <h2>أهداف المحاضرة وتعريف الجلطة المتحركة <span class="term" dir="ltr">Embolism</span></h2>
+          </div>
+          <span class="slide-tag">الصفحات 1 – 2</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <div class="sub-heading">🎯 أهداف المحاضرة (<span class="en" dir="ltr">The Objectives</span>)</div>
+            <ul>
+              <li>وصف الأسباب والنتائج للـ <span class="term" dir="ltr">Pulmonary &amp; Systemic Embolism</span>.</li>
+              <li>مناقشة الأسباب، الآلية، الشكل، والأعراض لكل من <span class="term" dir="ltr">Fat, Air/Gas &amp; Amniotic Fluid Embolism</span>.</li>
+              <li>مناقشة الأسباب، الأنواع، والشكل للـ <span class="term" dir="ltr">Infarct</span> والعوامل اللي تحكم تطوره.</li>
+            </ul>
+
+            <div class="sub-heading">🩸 شنو هو الـ <span class="en" dir="ltr">Embolus</span>؟</div>
+            <ul>
+              <li>هو كتلة منفصلة داخل الوعاء الدموي <span class="term" dir="ltr">Detached intravascular solid, liquid, or gaseous mass</span> ينقلها الدم لمكان بعيد عن نقطة منشأها.</li>
+              <li>تقريباً كل الـ <span class="term" dir="ltr">Emboli</span> هي جزء من خثرة انفصلت، لذلك نسميها <span class="term" dir="ltr">Thromboembolism</span>.</li>
+              <li>من تطب وتسد وعاء دموي (انسداد جزئي أو كلي <span class="term" dir="ltr">partial or complete vascular occlusion</span>)، النتيجة الرئيسية هي موت النسيج اللي وراها <span class="term" dir="ltr">Ischemic necrosis (Infarction)</span>.</li>
+              <li>النتائج السريرية تعتمد على المكان اللي توكف بيه: يا إما <span class="term" dir="ltr">Pulmonary circulation</span> أو <span class="term" dir="ltr">Systemic circulation</span>.</li>
+            </ul>
+
+            <div class="sub-heading">💎 الأنواع النادرة من الـ <span class="en" dir="ltr">Emboli</span> (الـ 6 نقاط):</div>
+            <ul>
+              <li><span class="term" dir="ltr">Fat droplets</span> (قطرات دهن) | <span class="term" dir="ltr">Air bubbles</span> (فقاعات هواء).</li>
+              <li><span class="term" dir="ltr">Atherosclerotic debris (cholesterol emboli)</span> (بقايا تصلب الشرايين).</li>
+              <li><span class="term" dir="ltr">Tumor fragments</span> (قطع أورام) | <span class="term" dir="ltr">Bone marrow</span> (نخاع عظم) | <span class="term" dir="ltr">Foreign bodies</span> (أجسام غريبة).</li>
+            </ul>
+
+            <div class="callout callout-mnemonic">
+              <span class="callout-title">💡 ربط للحفظ (Mnemonic) للأنواع النادرة: <span class="en" dir="ltr">FAT-BAC</span></span>
+              <strong>F</strong>at droplets &amp; <strong>F</strong>oreign bodies — <strong>A</strong>ir bubbles — <strong>T</strong>umor fragments — <strong>B</strong>one marrow — <strong>A</strong>therosclerotic (<strong>C</strong>holesterol) debris.
+            </div>
+          </div>
+
+          <!-- 3D SVG 1: Embolism Cutaway Vessel -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Embolism and Distal Occlusion">
+              <defs>
+                <linearGradient id="vWall1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f43f5e"></stop>
+                  <stop offset="45%" stop-color="#9f1239"></stop>
+                  <stop offset="100%" stop-color="#4c0519"></stop>
+                </linearGradient>
+                <linearGradient id="vLumen1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#450a0a"></stop>
+                  <stop offset="50%" stop-color="#7f1d1d"></stop>
+                  <stop offset="100%" stop-color="#2a0404"></stop>
+                </linearGradient>
+                <radialGradient id="clot3d1" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fda4af"></stop>
+                  <stop offset="45%" stop-color="#be123c"></stop>
+                  <stop offset="100%" stop-color="#4c0519"></stop>
+                </radialGradient>
+                <radialGradient id="ischemicGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.75"></stop>
+                  <stop offset="100%" stop-color="#1e293b" stop-opacity="0.1"></stop>
+                </radialGradient>
+                <filter id="ds1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.55"></feDropShadow>
+                </filter>
+              </defs>
+              <!-- Ischemic downstream tissue zone -->
+              <ellipse cx="345" cy="145" rx="65" ry="78" fill="url(#ischemicGlow)"></ellipse>
+              <!-- Main vessel outer wall -->
+              <path d="M 15 95 L 220 95 L 330 48 L 350 78 L 245 128 L 355 182 L 338 214 L 215 162 L 15 162 Z" fill="url(#vWall1)" filter="url(#ds1)"></path>
+              <!-- Vessel lumen cutaway -->
+              <path d="M 15 107 L 222 107 L 334 59 L 344 74 L 235 128 L 348 186 L 338 202 L 217 150 L 15 150 Z" fill="url(#vLumen1)"></path>
+              <!-- Specular highlight on upper wall -->
+              <path d="M 20 100 L 218 100 L 326 54" stroke="#fda4af" stroke-width="2.5" stroke-opacity="0.55" fill="none" stroke-linecap="round"></path>
+              <!-- Traveling embolus -->
+              <g filter="url(#ds1)">
+                <ellipse cx="115" cy="128" rx="22" ry="14" fill="url(#clot3d1)"></ellipse>
+                <ellipse cx="108" cy="123" rx="8" ry="4" fill="#fff" fill-opacity="0.35"></ellipse>
+              </g>
+              <!-- Flow arrow -->
+              <path d="M 148 128 L 200 128" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6 4"></path>
+              <polygon points="200,122 214,128 200,134" fill="#22d3ee"></polygon>
+              <!-- Impacted embolus blocking lower branch -->
+              <g filter="url(#ds1)">
+                <ellipse cx="288" cy="166" rx="20" ry="13" transform="rotate(26 288 166)" fill="url(#clot3d1)"></ellipse>
+                <ellipse cx="282" cy="160" rx="7" ry="3.5" transform="rotate(26 282 160)" fill="#fff" fill-opacity="0.35"></ellipse>
+              </g>
+              <!-- Labels -->
+              <text x="68" y="80" fill="#67e8f9" font-family="Inter,sans-serif" font-size="11" font-weight="700">Detached Embolus</text>
+              <line x1="115" y1="86" x2="115" y2="112" stroke="#67e8f9" stroke-width="1.2"></line>
+              <text x="275" y="242" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="700">Vascular Occlusion → Infarction</text>
+              <line x1="310" y1="228" x2="295" y2="184" stroke="#fda4af" stroke-width="1.2"></line>
+              <text x="308" y="40" fill="#34d399" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Patent Branch</text>
+            </svg>
+            <span class="svg-caption">Fig 1. Thromboembolism &amp; Distal Ischemic Necrosis (Infarction)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 2: PULMONARY EMBOLISM (PE) -->
+      <article class="module-card" id="m2">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">2</span>
+            <h2>الجلطة الرئوية <span class="term" dir="ltr">Pulmonary Embolism (PE)</span></h2>
+          </div>
+          <span class="slide-tag">الصفحات 2 – 3</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li>أكثر من <strong>95%</strong> من حالات الـ <span class="term" dir="ltr">PE</span> مصدرها جلطة الأوردة العميقة بالساق <span class="term" dir="ltr">Leg Deep Vein Thrombosis (DVTs)</span>.</li>
+              <li>الـ <span class="term" dir="ltr">DVTs</span> تصير بمعدل <strong>2 إلى 3 أضعاف</strong> أكثر من الـ <span class="term" dir="ltr">PEs</span>.</li>
+              <li><strong>المسار:</strong> تتفتت الخثرة من الـ <span class="term" dir="ltr">DVT</span> ← تصعد بأوردة أكبر فأكبر ← تدخل <span class="term" dir="ltr">Right side of the heart</span> ← تنضرب بالشريان الرئوي <span class="term" dir="ltr">Pulmonary arterial vasculature</span>.</li>
+              <li><strong>حسب الحجم:</strong> يا إما تسد الـ <span class="term" dir="ltr">Main pulmonary artery</span>، أو تقعد على التفرع مثل السرج <span class="term" dir="ltr">Saddle embolus</span>، أو تعبر للفروع الأصغر.</li>
+            </ul>
+
+            <div class="sub-heading">⚠️ العواقب حسب حجم الانسداد:</div>
+            <ul>
+              <li><strong>انسداد ≥ 60% من الدورة الرئوية:</strong> يسبب موت مفاجئ <span class="term" dir="ltr">Sudden death</span>، فشل القلب الأيمن <span class="term" dir="ltr">Right heart failure (Cor pulmonale)</span>، أو انهيار وعائي <span class="term" dir="ltr">Cardiovascular collapse</span>.</li>
+              <li><strong>انسداد الشرايين المتوسطة <span class="term" dir="ltr">Medium-sized arteries</span>:</strong> يسبب نزيف رئوي <span class="term" dir="ltr">Pulmonary hemorrhage</span>، بس عادةً <strong>ما يسبب احتشاء (Infarction)</strong> لأن الرئة عدها <span class="term" dir="ltr">Dual blood supply</span> (تغذية دموية مزدوجة).</li>
+              <li><strong>انسداد الفروع الطرفية الصغيرة <span class="term" dir="ltr">Small end-arteriolar branches</span>:</strong> عادةً يسبب نزيف أو احتشاء <span class="term" dir="ltr">Hemorrhage or infarction</span>.</li>
+              <li><strong>جلطات متعددة بمرور الوقت <span class="term" dir="ltr">Multiple emboli over time</span>:</strong> تسبب <span class="term" dir="ltr">Pulmonary hypertension</span> وفشل البطين الأيمن <span class="term" dir="ltr">Right ventricular failure</span>.</li>
+            </ul>
+
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان (Exam Trap):</span>
+              انتبه! الشرايين <strong>المتوسطة</strong> بالرئة تسوي <span class="term" dir="ltr">Hemorrhage</span> بس <strong>مو Infarction</strong> (بسبب الـ Dual blood supply)، أما الفروع <strong>الصغيرة الطرفية (End-arteriolar)</strong> فهي اللي تسوي <span class="term" dir="ltr">Hemorrhage OR Infarction</span>!
+            </div>
+          </div>
+
+          <!-- 3D SVG 2: Saddle Embolus -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Saddle Embolus in Pulmonary Artery Bifurcation">
+              <defs>
+                <linearGradient id="paWall" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"></stop>
+                  <stop offset="50%" stop-color="#0369a1"></stop>
+                  <stop offset="100%" stop-color="#0c4a6e"></stop>
+                </linearGradient>
+                <linearGradient id="paLumen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#082f49"></stop>
+                  <stop offset="100%" stop-color="#02182b"></stop>
+                </linearGradient>
+                <radialGradient id="saddleGrad" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fb7185"></stop>
+                  <stop offset="55%" stop-color="#9f1239"></stop>
+                  <stop offset="100%" stop-color="#4c0519"></stop>
+                </radialGradient>
+                <filter id="ds2"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <!-- Y-shaped Pulmonary Artery -->
+              <path d="M 175 245 L 175 135 L 70 65 L 98 30 L 210 105 L 322 30 L 350 65 L 245 135 L 245 245 Z" fill="url(#paWall)" filter="url(#ds2)"></path>
+              <path d="M 188 245 L 188 128 L 83 58 L 99 42 L 210 116 L 321 42 L 337 58 L 232 128 L 232 245 Z" fill="url(#paLumen)"></path>
+              <!-- Saddle Embolus straddling bifurcation -->
+              <path d="M 122 86 Q 210 155 298 86 Q 312 72 292 60 Q 210 115 128 60 Q 108 72 122 86 Z" fill="url(#saddleGrad)" filter="url(#ds2)"></path>
+              <path d="M 140 76 Q 210 125 280 76" stroke="#fda4af" stroke-width="2.5" stroke-opacity="0.55" fill="none" stroke-linecap="round"></path>
+              <!-- Labels -->
+              <text x="145" y="25" fill="#fda4af" font-family="Inter,sans-serif" font-size="12" font-weight="800">Saddle Embolus (≥60% = Sudden Death)</text>
+              <line x1="210" y1="32" x2="210" y2="95" stroke="#fda4af" stroke-width="1.3" stroke-dasharray="3 2"></line>
+              <text x="20" y="105" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Right PA</text>
+              <text x="348" y="105" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Left PA</text>
+              <text x="145" y="232" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11" font-weight="700">Main Pulmonary Artery</text>
+              <text x="258" y="210" fill="#fde68a" font-family="Inter,sans-serif" font-size="10" font-weight="700">&gt;95% from Leg DVT</text>
+            </svg>
+            <span class="svg-caption">Fig 2. Saddle Embolus Straddling Pulmonary Artery Bifurcation</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3: PARADOXICAL EMBOLISM -->
+      <article class="module-card" id="m3">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">3</span>
+            <h2>الجلطة المتناقضة <span class="term" dir="ltr">Paradoxical Embolism</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 2</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li>تعني انتقال الـ <span class="term" dir="ltr">Embolus</span> من الجانب الوريدي <span class="term" dir="ltr">Venous side</span> إلى الجانب الشرياني <span class="term" dir="ltr">Arterial side</span> أو بالعكس (عبر فتحة بين الأذينين أو البطينين).</li>
+              <li><strong>المسار بالرسم:</strong> تدخل الـ <span class="term" dir="ltr">Right atrium</span> ← تعبر للـ <span class="term" dir="ltr">Left atrium</span> ← تنزل للـ <span class="term" dir="ltr">Left ventricle</span> ← تنضخ بالـ <span class="term" dir="ltr">Aorta</span> (وتتجاوز الـ <span class="term" dir="ltr">Pulmonary artery</span> المتضيق).</li>
+              <li><strong>60% إلى 80%</strong> تكون صامتة سريرياً <span class="term" dir="ltr">Clinically silent</span> لأنها صغيرة؛ وبمرور الوقت يصيرلها <span class="term" dir="ltr">Organization</span> وتندمج بجدار الوعاء الدموي، وأحياناً تكون شبكة ليفية رقيقة <span class="term" dir="ltr">Delicate, bridging fibrous web</span>.</li>
+            </ul>
+
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان (مهمة جداً بملزمة د. كريم):</span>
+              بملزمة الدكتور مكتوب حرفياً تحت عنوان <span class="term" dir="ltr">Paradoxical Embolism</span> إن نسبة <strong>60% إلى 80%</strong> تكون <span class="term" dir="ltr">clinically silent</span> وتتحول لـ <span class="term" dir="ltr">bridging fibrous web</span> (بالكتب العالمية هاي النسبة تخص الـ PE بشكل عام، بس بالامتحان احفظها مثل ما موجودة بسلايد الدكتور بالضبط!).
+            </div>
+          </div>
+
+          <!-- 3D SVG 3: Paradoxical Embolism Heart -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Paradoxical Embolism Crossing Heart Septum">
+              <defs>
+                <radialGradient id="heartBody" cx="45%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#f43f5e"></stop>
+                  <stop offset="65%" stop-color="#9f1239"></stop>
+                  <stop offset="100%" stop-color="#4c0519"></stop>
+                </radialGradient>
+                <linearGradient id="aortaG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fb7185"></stop>
+                  <stop offset="100%" stop-color="#be123c"></stop>
+                </linearGradient>
+                <filter id="ds3"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <!-- Aorta Arch -->
+              <path d="M 190 90 C 190 20, 265 20, 265 85" stroke="url(#aortaG)" stroke-width="24" fill="none" stroke-linecap="round" filter="url(#ds3)"></path>
+              <!-- Heart silhouette -->
+              <path d="M 135 90 C 95 100, 95 170, 145 210 C 195 248, 255 245, 290 195 C 325 145, 315 85, 260 80 L 135 90 Z" fill="url(#heartBody)" filter="url(#ds3)"></path>
+              <!-- Chambers -->
+              <ellipse cx="155" cy="128" rx="34" ry="26" fill="#1e3a8a" fill-opacity="0.85"></ellipse>
+              <ellipse cx="255" cy="128" rx="34" ry="26" fill="#7f1d1d" fill-opacity="0.9"></ellipse>
+              <ellipse cx="248" cy="185" rx="36" ry="30" fill="#7f1d1d" fill-opacity="0.9"></ellipse>
+              <!-- Septal Defect Bridge -->
+              <rect x="186" y="120" width="38" height="16" rx="6" fill="#0f172a"></rect>
+              <!-- Embolus Path 1 -> 2 -> 3 -> Aorta -->
+              <path d="M 125 160 Q 150 130 205 128 Q 255 128 255 182 Q 240 205 212 135 L 212 40" stroke="#fde047" stroke-width="3.5" fill="none" stroke-dasharray="5 3"></path>
+              <!-- Embolus spheres -->
+              <circle cx="152" cy="132" r="7" fill="#fbbf24" stroke="#fff" stroke-width="1.5"></circle>
+              <circle cx="252" cy="130" r="7" fill="#fbbf24" stroke="#fff" stroke-width="1.5"></circle>
+              <circle cx="222" cy="36" r="8" fill="#fbbf24" stroke="#fff" stroke-width="1.5"></circle>
+              <!-- Labels -->
+              <text x="20" y="132" fill="#93c5fd" font-family="Inter,sans-serif" font-size="11" font-weight="700">Right Atrium (1)</text>
+              <text x="305" y="132" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="700">Left Atrium (3)</text>
+              <text x="302" y="192" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="700">Left Ventricle</text>
+              <text x="278" y="38" fill="#fde047" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Aorta (Systemic)</text>
+              <text x="160" y="108" fill="#67e8f9" font-family="Inter,sans-serif" font-size="10" font-weight="700">Shunt (2)</text>
+            </svg>
+            <span class="svg-caption">Fig 3. Paradoxical Embolism: Venous (RA) → Septal Shunt → Arterial (LA → LV → Aorta)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 4: FAT & BONE MARROW EMBOLISM -->
+      <article class="module-card" id="m4">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">4</span>
+            <h2>الجلطة الدهنية ونخاع العظم <span class="term" dir="ltr">Fat &amp; Bone Marrow Embolism</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 3</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li><strong>الآلية:</strong> من يتأذى نخاع العظم أو النسيج الدهني، تدخل خلايا ودهون للدورة الدموية بعد تمزق الأوعية <span class="term" dir="ltr">Rupture of marrow vascular sinusoids or venules</span>.</li>
+              <li><strong>الأسباب:</strong> كسور العظام الطويلة <span class="term" dir="ltr">Fractures of long bones (fatty marrow)</span>، إصابات الأنسجة الرخوة <span class="term" dir="ltr">Soft tissue trauma</span>، والحروق <span class="term" dir="ltr">Burns</span>.</li>
+              <li><strong>النسب المهمة:</strong> تصير عند <strong>90%</strong> من الناس اللي عدهم إصابات هيكلية شديدة <span class="term" dir="ltr">Severe skeletal injuries</span>، لكن <strong>أقل من 10% (&lt;10%)</strong> فقط تظهر عليهم أعراض سريرية!</li>
+              <li><strong>تحت المجهر:</strong> نلكي قطرات دهنية مجهرية <span class="term" dir="ltr">Microscopic fat globules</span> (مع أو بدون خلايا نخاع مكونة للدم <span class="term" dir="ltr">Hematopoietic marrow elements</span>) محشورة بأوعية الرئة <span class="term" dir="ltr">Pulmonary vasculature</span>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان:</span>
+              فرّق بين الرقمين: <strong>90%</strong> يصير عدهم <span class="term" dir="ltr">Fat embolism</span> بعد الكسور الشديدة، بس فقط <strong>&lt;10%</strong> عدهم <span class="term" dir="ltr">Clinical findings</span>!
+            </div>
+          </div>
+
+          <!-- 3D SVG 4: Fat & Bone Marrow Embolism -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Fractured Long Bone Releasing Fat Globules">
+              <defs>
+                <linearGradient id="boneG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f8fafc"></stop>
+                  <stop offset="50%" stop-color="#cbd5e1"></stop>
+                  <stop offset="100%" stop-color="#94a3b8"></stop>
+                </linearGradient>
+                <radialGradient id="fatBlob" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fef08a"></stop>
+                  <stop offset="55%" stop-color="#eab308"></stop>
+                  <stop offset="100%" stop-color="#a16207"></stop>
+                </radialGradient>
+                <filter id="ds4"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <!-- Fractured Long Bone -->
+              <path d="M 45 45 L 145 45 L 145 125 L 115 110 L 85 130 L 45 112 Z" fill="url(#boneG)" filter="url(#ds4)"></path>
+              <path d="M 45 142 L 85 158 L 115 138 L 145 152 L 145 225 L 45 225 Z" fill="url(#boneG)" filter="url(#ds4)"></path>
+              <!-- Marrow Cavity -->
+              <rect x="70" y="55" width="50" height="58" rx="8" fill="#ca8a04"></rect>
+              <rect x="70" y="155" width="50" height="60" rx="8" fill="#ca8a04"></rect>
+              <!-- Ruptured Venule / Sinusoid leading to lung vessel -->
+              <path d="M 135 134 L 385 134" stroke="#1e40af" stroke-width="34" stroke-linecap="round" filter="url(#ds4)"></path>
+              <path d="M 135 134 L 385 134" stroke="#0f172a" stroke-width="22" stroke-linecap="round"></path>
+              <!-- Fat Globules + Hematopoietic Cells -->
+              <circle cx="170" cy="134" r="9" fill="url(#fatBlob)"></circle>
+              <circle cx="215" cy="129" r="11" fill="url(#fatBlob)"></circle>
+              <circle cx="265" cy="136" r="10" fill="url(#fatBlob)"></circle>
+              <circle cx="320" cy="132" r="12" fill="url(#fatBlob)"></circle>
+              <!-- Marrow cells (purple dots) -->
+              <circle cx="195" cy="138" r="4" fill="#c084fc"></circle>
+              <circle cx="242" cy="130" r="4.5" fill="#c084fc"></circle>
+              <circle cx="295" cy="138" r="4" fill="#c084fc"></circle>
+              <!-- Labels -->
+              <text x="20" y="32" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11" font-weight="700">Long Bone Fracture</text>
+              <text x="180" y="95" fill="#fde047" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Fat Globules + Marrow Elements</text>
+              <text x="175" y="180" fill="#93c5fd" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Ruptured Sinusoids → Pulmonary Vessels</text>
+              <text x="205" y="205" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="800">90% Occur | &lt;10% Clinical</text>
+            </svg>
+            <span class="svg-caption">Fig 4. Fat &amp; Bone Marrow Embolism After Long Bone Fracture</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 5: AIR EMBOLISM -->
+      <article class="module-card" id="m5">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">5</span>
+            <h2>الجلطة الهوائية <span class="term" dir="ltr">Air Embolism</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 4</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li>فقاعات الغاز بالدم تتجمع سوية <span class="term" dir="ltr">Coalesce</span> وتكوّن كتل رغوية <span class="term" dir="ltr">Frothy masses</span> تسد مجرى الدم وتسبب <span class="term" dir="ltr">Distal ischemic injury</span>.</li>
+              <li><strong>أمثلة سريرية:</strong> الشرايين التاجية بعمليات <span class="term" dir="ltr">Cardiac bypass surgery</span>؛ والدورة الدماغية بعمليات <span class="term" dir="ltr">Neurosurgery</span> (فقاعات هواء بأوردة سطح الدماغ)، وممكن تطلع بالـ <span class="term" dir="ltr">CT scan</span> بالـ <span class="term" dir="ltr">Descending aorta</span>.</li>
+              <li><strong>بالدورة الرئوية <span class="term" dir="ltr">Pulmonary circulation</span>:</strong> نحتاج <strong>أكثر من 100 cc</strong> من الهواء حتى يصير تأثير سريري <span class="term" dir="ltr">&gt;100 cc required for clinical effect</span>.</li>
+              <li><strong>شلون يدخل الهواء؟</strong> أثناء عمليات الولادة <span class="term" dir="ltr">Obstetric procedures</span>، عمليات الناظور <span class="term" dir="ltr">Laparoscopic procedures</span>، أو إصابات جدار الصدر <span class="term" dir="ltr">Chest wall injury</span>.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 5: Air Embolism -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Air Embolism Frothy Bubbles">
+              <defs>
+                <linearGradient id="airVess" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ef4444"></stop>
+                  <stop offset="50%" stop-color="#991b1b"></stop>
+                  <stop offset="100%" stop-color="#450a0a"></stop>
+                </linearGradient>
+                <radialGradient id="bubble3d" cx="30%" cy="28%" r="68%">
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="45%" stop-color="#bae6fd" stop-opacity="0.85"></stop>
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.55"></stop>
+                </radialGradient>
+                <filter id="ds5"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <!-- Vessel tube -->
+              <rect x="25" y="90" width="370" height="80" rx="38" fill="url(#airVess)" filter="url(#ds5)"></rect>
+              <rect x="35" y="102" width="350" height="56" rx="28" fill="#2a0606"></rect>
+              <!-- Coalescing Frothy Air Bubbles -->
+              <circle cx="110" cy="130" r="14" fill="url(#bubble3d)"></circle>
+              <circle cx="140" cy="122" r="18" fill="url(#bubble3d)"></circle>
+              <circle cx="165" cy="138" r="16" fill="url(#bubble3d)"></circle>
+              <circle cx="198" cy="130" r="24" fill="url(#bubble3d)"></circle>
+              <circle cx="232" cy="126" r="22" fill="url(#bubble3d)"></circle>
+              <circle cx="262" cy="134" r="19" fill="url(#bubble3d)"></circle>
+              <circle cx="290" cy="128" r="14" fill="url(#bubble3d)"></circle>
+              <!-- Labels -->
+              <text x="95" y="65" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="800">Coalescing Frothy Air Bubbles</text>
+              <text x="92" y="205" fill="#fde047" font-family="Inter,sans-serif" font-size="12" font-weight="800">&gt;100 cc Air → Clinical Effect in PE</text>
+              <text x="68" y="228" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">Obstetric • Laparoscopic • Chest Wall Injury • Neurosurgery</text>
+            </svg>
+            <span class="svg-caption">Fig 5. Intravascular Frothy Air Mass Obstructing Blood Flow</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 6: AMNIOTIC FLUID EMBOLISM (AFE) -->
+      <article class="module-card" id="m6">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">6</span>
+            <h2>جلطة السائل الأمنيوسي <span class="term" dir="ltr">Amniotic Fluid Embolism (AFE)</span></h2>
+          </div>
+          <span class="slide-tag">الصفحات 4 – 5</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li>مضاعفة خطيرة تصير أثناء الولادة أو بعدها مباشرة <span class="term" dir="ltr">Labor &amp; immediate postpartum period</span>.</li>
+              <li><strong>الأرقام الذهبية:</strong> نسبة حدوثها <strong>1 في 40,000 ولادة</strong>، نسبة الوفاة توصل إلى <strong>80%</strong>، وهي <strong>خامس أهم سبب</strong> لوفيات الأمهات بالعالم <span class="term" dir="ltr">5th most common cause of maternal mortality worldwide</span>.</li>
+              <li><strong>السبب:</strong> دخول السائل الأمنيوسي أو أنسجة الجنين لدورة الأم عبر تمزق أغشية المشيمة <span class="term" dir="ltr">Tear in placental membranes</span> أو تمزق أوردة الرحم <span class="term" dir="ltr">Rupture of uterine veins</span>.</li>
+            </ul>
+            <div class="sub-heading">🔬 الشكل المجهري (<span class="en" dir="ltr">Morphology</span>) بأوعية رئة الأم:</div>
+            <ul>
+              <li>نلكي 4 شغلات: (1) <span class="term" dir="ltr">Squamous cells</span> من جلد الجنين، (2) <span class="term" dir="ltr">Lanugo hair</span> (شعر الجنين الناعم)، (3) <span class="term" dir="ltr">Fat from vernix caseosa</span>، (4) <span class="term" dir="ltr">Mucin</span> من الجهاز التنفسي أو الهضمي للجنين.</li>
+            </ul>
+            <div class="sub-heading">🩺 الأعراض السريرية (<span class="en" dir="ltr">Clinical Features</span>):</div>
+            <ul>
+              <li>بداية مفاجئة: <span class="term" dir="ltr">Severe dyspnoea, cyanosis, and shock</span> ← بعدها أعراض عصبية <span class="term" dir="ltr">Neurologic impairment</span> (صداع ← تشنجات <span class="term" dir="ltr">Seizures</span> ← غيبوبة <span class="term" dir="ltr">Coma</span>).</li>
+              <li>إذا نجت المريضة يصير عدها: <span class="term" dir="ltr">Pulmonary edema</span> + <span class="term" dir="ltr">Disseminated Intravascular Coagulation (DIC)</span> بسبب تحرر مواد مخثرة <span class="term" dir="ltr">Thrombogenic substances</span> من السائل الأمنيوسي.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 6: Amniotic Fluid Embolism -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Maternal Pulmonary Microvessel with Amniotic Debris">
+              <defs>
+                <radialGradient id="afeRing" cx="50%" cy="50%" r="50%">
+                  <stop offset="68%" stop-color="#1e1b4b"></stop>
+                  <stop offset="85%" stop-color="#f472b6"></stop>
+                  <stop offset="100%" stop-color="#831843"></stop>
+                </radialGradient>
+                <filter id="ds6"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <!-- Magnified Pulmonary Microvessel Cross-section -->
+              <circle cx="210" cy="130" r="95" fill="url(#afeRing)" filter="url(#ds6)"></circle>
+              <circle cx="210" cy="130" r="68" fill="#1e1b4b"></circle>
+              <!-- Fetal Squamous Cells (wavy pink ribbons) -->
+              <path d="M 160 120 Q 190 95 225 115 T 262 128" stroke="#fbcfe8" stroke-width="6" fill="none" stroke-linecap="round"></path>
+              <path d="M 162 142 Q 200 125 235 148 T 258 140" stroke="#f9a8d4" stroke-width="5" fill="none" stroke-linecap="round"></path>
+              <!-- Lanugo Hair -->
+              <path d="M 178 96 Q 210 130 188 168" stroke="#fde047" stroke-width="2.2" fill="none"></path>
+              <!-- Vernix Fat Globules -->
+              <circle cx="235" cy="105" r="8" fill="#facc15"></circle>
+              <circle cx="195" cy="158" r="7" fill="#facc15"></circle>
+              <!-- Mucin (blueish strands) -->
+              <path d="M 175 130 Q 210 148 248 122" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-dasharray="6 3"></path>
+              <!-- Labels -->
+              <text x="12" y="45" fill="#fbcfe8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Fetal Squamous Cells</text>
+              <text x="12" y="75" fill="#fde047" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Lanugo Hair</text>
+              <text x="295" y="50" fill="#facc15" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Vernix Fat</text>
+              <text x="295" y="80" fill="#38bdf8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Fetal Mucin</text>
+              <text x="72" y="248" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="800">1:40,000 Deliveries • 80% Mortality • Risk of DIC</text>
+            </svg>
+            <span class="svg-caption">Fig 6. Amniotic Fluid Debris in Maternal Pulmonary Microvasculature</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 7: INFARCTION -->
+      <article class="module-card" id="m7">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">7</span>
+            <h2>الاحتشاء <span class="term" dir="ltr">Infarction</span> — الأسباب، الأنواع، والشكل</h2>
+          </div>
+          <span class="slide-tag">الصفحات 5 – 6</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li><strong>التعريف:</strong> منطقة موت نسيجي <span class="term" dir="ltr">Ischaemic necrosis</span> بسبب انسداد التغذية الشريانية أو إعاقة التصريف الوريدي. <strong>99%</strong> سببها <span class="term" dir="ltr">Thromboembolism</span> وتقريباً كلها بسبب <span class="term" dir="ltr">Arterial occlusion</span>.</li>
+            </ul>
+            <div class="sub-heading">📋 الأسباب الثمانية للـ <span class="en" dir="ltr">Infarction</span>:</div>
+            <ul>
+              <li>1. <span class="term" dir="ltr">Thrombosis and/or embolism</span> (99%) | 2. توسع اللويحة بنزف داخلها <span class="term" dir="ltr">Expansion of atheroma due to haemorrhage</span>.</li>
+              <li>3. تشنج وعائي موضعي <span class="term" dir="ltr">Local vasospasm</span> | 4. ضغط خارجي مثل ورم <span class="term" dir="ltr">Extrinsic compression (tumor)</span>.</li>
+              <li>5. التواء الأوعية <span class="term" dir="ltr">Twisting of vessels</span> (مثل <span class="term" dir="ltr">Testicular torsion</span> أو <span class="term" dir="ltr">Volvulus</span>).</li>
+              <li>6. ضغط بالوذمة أو كيس فتق <span class="term" dir="ltr">Compression by edema or hernia sac</span> | 7. تمزق رضي <span class="term" dir="ltr">Traumatic rupture</span>.</li>
+              <li>8. ضغط خارجي أو التواء يخنق الوريد <span class="term" dir="ltr">Embarrassment of venous flow</span> (لأن الأوردة تنضغط أسهل من الشرايين).</li>
+            </ul>
+
+            <div class="sub-heading">🎨 أنواع الـ <span class="en" dir="ltr">Infarct</span>:</div>
+            <ul>
+              <li><strong>حسب اللون:</strong> أبيض <span class="term" dir="ltr">Anaemic (White/Pale)</span> أو أحمر <span class="term" dir="ltr">Haemorrhagic (Red)</span>.</li>
+              <li><strong>حسب العدوى البكتيرية:</strong> نظيف <span class="term" dir="ltr">Bland infarct</span> أو متعفن <span class="term" dir="ltr">Septic infarct</span>.</li>
+              <li><strong>White Infarct:</strong> بانسداد شرياني بالأعضاء الصلبة <span class="term" dir="ltr">Solid organs</span> (القلب، الكلية، الطحال). بالبداية يكون أحمر (دم من الأوعية المحيطة)، بعدين يصير شاحب خلال <strong>24–48 ساعة</strong>. مثال: <span class="term" dir="ltr">Anterior MI</span> بانسداد <span class="term" dir="ltr">Proximal LAD</span> (يعطي Q waves و T inversion بالـ I, V2, V3, V4).</li>
+              <li><strong>Red Infarct:</strong> يصير بـ 4 حالات: (1) <span class="term" dir="ltr">Venous occlusion</span> (مثل ovarian torsion)، (2) <span class="term" dir="ltr">Loose tissues</span> (الرئة)، (3) <span class="term" dir="ltr">Double circulation</span> (الرئة والأمعاء الدقيقة)، (4) <span class="term" dir="ltr">Previously congested tissue</span> (التواء).</li>
+              <li><strong>Septic Infarct:</strong> عدوى بكتيرية بالمنطقة الميتة: يا إما بكتيريا موجودة مسبقاً (مثل التهاب رئة بكتيري) أو <span class="term" dir="ltr">Bacteremic seeding</span>، وتكوّن خراجات <span class="term" dir="ltr">Abscesses (cavitary lesions)</span>.</li>
+              <li><strong>الشكل العياني <span class="term" dir="ltr">Gross Morphology</span>:</strong> كل الـ Infarcts شكلها وتدي <span class="term" dir="ltr">Wedge-shaped</span>: القمة <span class="term" dir="ltr">Apex</span> باتجاه الانسداد، والقاعدة <span class="term" dir="ltr">Base</span> على السطح الخارجي. بعد ساعات تكون حدودها غير واضحة وأغمق وأصلب؛ وخلال <strong>24 ساعة</strong> تتوضح الحدود ويشتد اللون.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 7: Wedge-Shaped White vs Red Infarct -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Wedge-Shaped White and Red Infarcts">
+              <defs>
+                <radialGradient id="spleenG" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#9f1239"></stop>
+                  <stop offset="100%" stop-color="#4c0519"></stop>
+                </radialGradient>
+                <radialGradient id="lungG" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#64748b"></stop>
+                  <stop offset="100%" stop-color="#334155"></stop>
+                </radialGradient>
+                <filter id="ds7"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <!-- Left: Solid Organ (Spleen) White Wedge Infarct -->
+              <ellipse cx="108" cy="132" rx="82" ry="62" fill="url(#spleenG)" filter="url(#ds7)"></ellipse>
+              <polygon points="108,135 55,78 158,76" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"></polygon>
+              <circle cx="108" cy="135" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"></circle>
+              <text x="36" y="42" fill="#fde68a" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">White Infarct (Solid)</text>
+              <text x="58" y="60" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5">Heart • Kidney • Spleen</text>
+              <text x="78" y="216" fill="#67e8f9" font-family="Inter,sans-serif" font-size="10" font-weight="700">Pale in 24–48 hrs</text>
+
+              <!-- Right: Loose Organ (Lung) Red Wedge Infarct -->
+              <path d="M 245 78 Q 315 55 375 95 Q 395 155 355 190 L 245 190 Z" fill="url(#lungG)" filter="url(#ds7)"></path>
+              <polygon points="290,132 342,76 382,126" fill="#991b1b" stroke="#fb7185" stroke-width="1.5"></polygon>
+              <circle cx="290" cy="132" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"></circle>
+              <text x="242" y="42" fill="#fda4af" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Red Infarct (Loose/Dual)</text>
+              <text x="250" y="60" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5">Lung • Intestine • Torsion</text>
+              <text x="235" y="216" fill="#fda4af" font-family="Inter,sans-serif" font-size="10" font-weight="700">Apex = Occlusion | Base = Surface</text>
+            </svg>
+            <span class="svg-caption">Fig 7. Wedge-Shaped Gross Morphology: White (Solid) vs Red (Loose/Dual Supply)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 8: NORMAL HEMOSTASIS, NO & THROMBOSIS -->
+      <article class="module-card" id="m8">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">8</span>
+            <h2>التوازن الدموي والتخثر المرضي <span class="term" dir="ltr">Hemostasis, Nitric Oxide &amp; Thrombosis</span></h2>
+          </div>
+          <span class="slide-tag">الصفحات 6 و 9</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li><strong><span class="term" dir="ltr">Normal Hemostasis</span>:</strong> يحافظ على الدم سائل بالأوعية السليمة، ويسمح بتكوين خثرة سريعة بمكان الجرح الوعائي.</li>
+              <li><strong><span class="term" dir="ltr">Thrombosis</span>:</strong> هو الوجه المرضي للـ Hemostasis؛ تكوين خثرة <span class="term" dir="ltr">Thrombus</span> داخل أوعية دموية سليمة <span class="term" dir="ltr">Intact blood vessels</span>.</li>
+              <li><strong>اثنينهم يشتركون بـ 3 مكونات:</strong> (1) جدار الوعاء <span class="term" dir="ltr">Vascular wall (Endothelium)</span>، (2) الصفيحات <span class="term" dir="ltr">Platelets</span>، (3) نظام التخثر <span class="term" dir="ltr">Coagulation cascade</span>.</li>
+              <li><strong>دور <span class="term" dir="ltr">Nitric Oxide (NO)</span> من البطانة السليمة:</strong>
+                <br>• على الـ <span class="term" dir="ltr">Inflammatory cells</span>: يزيد <span class="term" dir="ltr">↑ Apoptosis</span>، يقلل <span class="term" dir="ltr">↓ Cytokines</span>، ويقلل <span class="term" dir="ltr">↓ Adhesion of macrophages</span>.
+                <br>• على الـ <span class="term" dir="ltr">Platelets</span>: يقلل <span class="term" dir="ltr">↓ Aggregation</span>، يقلل <span class="term" dir="ltr">↓ Release of mediators</span>، ويقلل <span class="term" dir="ltr">↓ Adhesion</span>.
+              </li>
+              <li><strong>الخثرة بسبب أذية البطانة <span class="term" dir="ltr">Endothelial injury</span> تصير بـ 3 أماكن:</strong> (1) حجرات القلب بعد <span class="term" dir="ltr">MI</span>، (2) فوق لويحات تصلب الشرايين المتقرحة <span class="term" dir="ltr">Ulcerated plaques</span>، (3) مواقع الإصابة أو الالتهاب الوعائي <span class="term" dir="ltr">Vasculitis</span>.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 8: Endothelium & Nitric Oxide -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Endothelial Nitric Oxide Inhibiting Platelets and Inflammatory Cells">
+              <defs>
+                <linearGradient id="lumenBg8" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b0764" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#881337" stop-opacity="0.45"></stop>
+                </linearGradient>
+                <linearGradient id="endoCell" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fda4af"></stop>
+                  <stop offset="100%" stop-color="#e11d48"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="10" y="10" width="400" height="170" rx="14" fill="url(#lumenBg8)"></rect>
+              <!-- Endothelial cells row -->
+              <g>
+                <rect x="18" y="175" width="72" height="24" rx="7" fill="url(#endoCell)"></rect>
+                <rect x="94" y="175" width="72" height="24" rx="7" fill="url(#endoCell)"></rect>
+                <rect x="170" y="175" width="72" height="24" rx="7" fill="url(#endoCell)"></rect>
+                <rect x="246" y="175" width="72" height="24" rx="7" fill="url(#endoCell)"></rect>
+                <rect x="322" y="175" width="72" height="24" rx="7" fill="url(#endoCell)"></rect>
+              </g>
+              <!-- Smooth muscle layer -->
+              <rect x="18" y="206" width="376" height="32" rx="10" fill="#c2410c" fill-opacity="0.75"></rect>
+              <text x="155" y="226" fill="#fed7aa" font-family="Inter,sans-serif" font-size="11" font-weight="700">Smooth Muscle Cells</text>
+              <!-- Inflammatory Cell -->
+              <circle cx="105" cy="82" r="28" fill="#cbd5e1" stroke="#64748b" stroke-width="2"></circle>
+              <path d="M 96 66 Q 118 82 96 98 Q 108 82 96 66 Z" fill="#581c87"></path>
+              <text x="58" y="42" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">Inflammatory Cell</text>
+              <text x="20" y="128" fill="#fde68a" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">↑Apoptosis • ↓Cytokines</text>
+              <!-- Platelet -->
+              <polygon points="315,58 323,74 340,70 328,84 338,98 320,91 312,106 306,90 290,94 301,80 292,66 308,73" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.5"></polygon>
+              <text x="292" y="42" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">Platelets</text>
+              <text x="252" y="128" fill="#67e8f9" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">↓Aggregation • ↓Adhesion</text>
+              <!-- Nitric Oxide Arrows -->
+              <text x="172" y="164" fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="900">Nitric Oxide (NO)</text>
+              <line x1="195" y1="150" x2="132" y2="104" stroke="#34d399" stroke-width="2.5"></line>
+              <line x1="225" y1="150" x2="290" y2="104" stroke="#34d399" stroke-width="2.5"></line>
+            </svg>
+            <span class="svg-caption">Fig 8. Endothelial Nitric Oxide (NO) Anti-Thrombotic &amp; Anti-Inflammatory Role</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 9: ARTERIAL VS VENOUS THROMBOSIS -->
+      <article class="module-card" id="m9">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">9</span>
+            <h2>الخثرات الشريانية مقابل الوريدية <span class="term" dir="ltr">Arterial vs Venous Thrombosis</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 7</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <div class="sub-heading">🔴 الخثرات الشريانية (<span class="en" dir="ltr">Arterial Thrombi</span>)</div>
+            <ul>
+              <li>غالباً سادّة <span class="term" dir="ltr">Frequently occlusive</span>. أشهر المواقع بالترتيب التنازلي: <strong>1. <span class="term" dir="ltr">Coronary</span> ← 2. <span class="term" dir="ltr">Cerebral</span> ← 3. <span class="term" dir="ltr">Femoral</span></strong>.</li>
+              <li>تتكون من شبكة هشة من <span class="term" dir="ltr">Platelets, fibrin, red cells &amp; degenerating leukocytes</span>، وتصير عادةً فوق <span class="term" dir="ltr">Ruptured atherosclerotic plaque</span> أو التهاب/رض.</li>
+            </ul>
+            <div class="sub-heading">🔵 الخثرات الوريدية (<span class="en" dir="ltr">Venous Thrombosis / Phlebothrombosis</span>)</div>
+            <ul>
+              <li>دائماً تقريباً سادّة وتكوّن قالب طويل <span class="term" dir="ltr">Long cast of lumen</span>؛ بيها RBCs أكثر وصفيحات أقل فتسمى <span class="term" dir="ltr">Red or stasis thrombi</span>.</li>
+              <li><strong>90%</strong> بأوردة الأطراف السفلية (وممكن بالـ upper extremities, periprostatic plexus, ovarian &amp; periuterine veins). تسبب احتقان ووذمة وممكن تسوي PE قاتلة.</li>
+              <li><strong>الوريدية السطحية <span class="term" dir="ltr">Superficial</span>:</strong> بالـ <span class="term" dir="ltr">Saphenous veins</span> مع الدوالي <span class="term" dir="ltr">Varicosities</span>؛ تسوي ألم وتورم و<strong>نادراً ما تطير كـ Embolus</strong>، بس تهيئ الجلد للعدوى و <span class="term" dir="ltr">Varicose ulcers</span>.</li>
+              <li><strong>الوريدية العميقة <span class="term" dir="ltr">DVT</span>:</strong> بالأوردة الكبيرة عند أو فوق الركبة (<span class="term" dir="ltr">Popliteal, Femoral, Iliac</span>) ← <strong>خطيرة جداً</strong> لأنها غالباً تطير للرئة. ممكن يعوضها <span class="term" dir="ltr">Collateral channels</span>؛ <strong>~50% بدون أعراض</strong> وتنكشف بس بعد ما تصير PE! وترتبط بالـ <span class="term" dir="ltr">Hypercoagulable states</span>.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 9: Arterial vs Venous Thrombi -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Arterial vs Venous Thrombus Comparison">
+              <defs>
+                <linearGradient id="artTube" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f43f5e"></stop><stop offset="100%" stop-color="#881337"></stop>
+                </linearGradient>
+                <linearGradient id="venTube" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6"></stop><stop offset="100%" stop-color="#1e3a8a"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Arterial Thrombus (Top) -->
+              <text x="20" y="30" fill="#fda4af" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Arterial Thrombus (Coronary &gt; Cerebral &gt; Femoral)</text>
+              <rect x="20" y="42" width="380" height="62" rx="28" fill="url(#artTube)"></rect>
+              <rect x="30" y="54" width="360" height="38" rx="18" fill="#2a0606"></rect>
+              <!-- Yellow plaque + pale friable clot -->
+              <path d="M 130 92 Q 200 66 270 92 Z" fill="#eab308"></path>
+              <ellipse cx="205" cy="70" rx="55" ry="15" fill="#fecdd3" stroke="#be123c" stroke-width="2"></ellipse>
+              <text x="155" y="74" fill="#881337" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Friable Clot + Plaque</text>
+
+              <!-- Venous Stasis Thrombus (Bottom) -->
+              <text x="20" y="148" fill="#93c5fd" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Venous DVT (90% Lower Limb • 50% Asymptomatic)</text>
+              <rect x="20" y="160" width="380" height="62" rx="28" fill="url(#venTube)"></rect>
+              <rect x="30" y="172" width="360" height="38" rx="18" fill="#081b3b"></rect>
+              <!-- Long red stasis cast -->
+              <rect x="70" y="175" width="275" height="32" rx="16" fill="#991b1b" stroke="#f87171" stroke-width="1.5"></rect>
+              <text x="128" y="195" fill="#fef2f2" font-family="Inter,sans-serif" font-size="10" font-weight="800">Long Red Stasis Cast (RBC-Rich)</text>
+              <text x="58" y="246" fill="#fde68a" font-family="Inter,sans-serif" font-size="10" font-weight="700">Popliteal • Femoral • Iliac (High PE Risk) vs Saphenous (Rare PE)</text>
+            </svg>
+            <span class="svg-caption">Fig 9. Arterial Plaque-Associated Thrombus vs Venous Red Stasis Cast</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 10: ATHEROSCLEROSIS -->
+      <article class="module-card" id="m10">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">10</span>
+            <h2>تصلب الشرايين <span class="term" dir="ltr">Atherosclerosis (ASVD)</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 8</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li>هو <strong>السبب الرئيسي للـ Arterial thrombosis</strong>؛ ويرتبط بفقدان سلامة البطانة واضطراب جريان الدم.</li>
+              <li>التهاب مزمن بجدار الشريان مع تراكم الـ <span class="term" dir="ltr">Macrophages</span> والدهون (كوليسترول)، يحفزه الـ <span class="term" dir="ltr">LDL</span> (ينقل كوليسترول وترايكليسرايد) مع عدم كفاية إزالتها بواسطة <span class="term" dir="ltr">HDL</span>.</li>
+              <li>يُسمى <span class="term" dir="ltr">Hardening or furring of arteries</span> ويصيب الشرايين الكبيرة والـ <span class="term" dir="ltr">Aorta</span>.</li>
+            </ul>
+            <div class="sub-heading">🧱 المكونات الثلاثة للـ <span class="en" dir="ltr">Atheromatous Plaque</span>:</div>
+            <ul>
+              <li><strong>1. <span class="term" dir="ltr">Atheroma ("lump of gruel")</span>:</strong> كتلة طرية صفراء متقشرة بمركز اللويحة، مكونة من <span class="term" dir="ltr">Macrophages</span> أقرب للتجويف <span class="term" dir="ltr">Nearest the lumen</span>.</li>
+              <li><strong>2. <span class="term" dir="ltr">Underlying areas of cholesterol crystals</span></strong> (بلورات كوليسترول تحتها).</li>
+              <li><strong>3. <span class="term" dir="ltr">Calcification at the outer base</span></strong> (تكلس بالقاعدة الخارجية للآفات المتقدمة).</li>
+            </ul>
+            <div class="sub-heading">⏳ التسلسل الزمني (<span class="en" dir="ltr">Atherosclerosis Timeline</span>):</div>
+            <ul>
+              <li><span class="term" dir="ltr">Endothelial dysfunction</span> ← <strong>العقد الأول:</strong> <span class="term" dir="ltr">Foam cells → Fatty streak</span> ← <strong>العقد الثالث:</strong> <span class="term" dir="ltr">Intermediate lesion → Atheroma</span> (النمو أساساً بتراكم الدهون) ← <strong>العقد الرابع:</strong> <span class="term" dir="ltr">Fibrous plaque</span> (عضلات ملساء وكولاجين) ← <span class="term" dir="ltr">Complicated lesion / Rupture</span> (تخثر ونزف <span class="term" dir="ltr">Thrombosis, hematoma</span>).</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 10: Atherosclerosis Timeline -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Atherosclerosis Progression Timeline">
+              <defs>
+                <linearGradient id="athWall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dc2626"></stop><stop offset="100%" stop-color="#7f1d1d"></stop>
+                </linearGradient>
+                <linearGradient id="plaqueY" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fef08a"></stop><stop offset="100%" stop-color="#ca8a04"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Artery longitudinal cutaway -->
+              <rect x="18" y="65" width="384" height="110" rx="16" fill="url(#athWall)"></rect>
+              <rect x="18" y="80" width="384" height="80" fill="#2a0606"></rect>
+              <!-- Progressive plaque growth from left to right -->
+              <path d="M 80 160 Q 150 154 210 135 Q 290 112 340 100 Q 375 94 395 118 L 395 160 Z" fill="url(#plaqueY)"></path>
+              <!-- Calcification base -->
+              <path d="M 285 160 Q 335 148 390 152 L 390 160 Z" fill="#cbd5e1"></path>
+              <!-- Rupture & Clot -->
+              <circle cx="352" cy="96" r="10" fill="#be123c" stroke="#fda4af" stroke-width="2"></circle>
+              <!-- Stage Labels -->
+              <text x="24" y="52" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">1. Foam</text>
+              <text x="86" y="52" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">2. Streak</text>
+              <text x="160" y="52" fill="#fde047" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">3. Atheroma</text>
+              <text x="242" y="52" fill="#67e8f9" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">4. Fibrous</text>
+              <text x="318" y="52" fill="#fda4af" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">5. Rupture</text>
+              <!-- Decade bars -->
+              <rect x="18" y="195" width="120" height="22" rx="6" fill="#0369a1"></rect>
+              <text x="36" y="210" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">1st Decade (Lipid)</text>
+              <rect x="144" y="195" width="120" height="22" rx="6" fill="#0d9488"></rect>
+              <text x="162" y="210" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">3rd Decade (Lipid)</text>
+              <rect x="270" y="195" width="132" height="22" rx="6" fill="#be123c"></rect>
+              <text x="278" y="210" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">4th Decade (Clot/Ca²⁺)</text>
+              <text x="58" y="242" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" font-weight="700">3 Parts: Atheroma (Macrophages) • Cholesterol Crystals • Outer Calcification</text>
+            </svg>
+            <span class="svg-caption">Fig 10. Atherosclerosis Progression Timeline &amp; Plaque Architecture</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 11: IHD, ISCHAEMIA & INFARCTION SUMMARY -->
+      <article class="module-card" id="m11">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">11</span>
+            <h2>أمراض القلب الإقفارية ونقص التروية <span class="term" dir="ltr">IHD, Ischaemia &amp; Vulnerability</span></h2>
+          </div>
+          <span class="slide-tag">الصفحة 9</span>
+        </div>
+        <div class="module-grid">
+          <div class="module-text">
+            <ul>
+              <li><strong><span class="term" dir="ltr">Myocardial Infarction (IHD)</span>:</strong> تمزق اللويحة يسد الشريان التاجي ويموّت عضلة القلب (تكوين ندبة <span class="term" dir="ltr">Scar</span>).</li>
+              <li>يهيئ لتكوين خثرات جدارية داخل القلب <span class="term" dir="ltr">Cardiac mural thrombi</span> لسببين: (1) تقلص عضلي مضطرب <span class="term" dir="ltr">Dyskinetic myocardial contraction</span>، (2) أذية البطانة المجاورة <span class="term" dir="ltr">Damage to adjacent endocardium</span>.</li>
+              <li><strong><span class="term" dir="ltr">Ischaemia</span>:</strong> نتيجة ضعف التروية الوعائية مما يحرم النسيج من المغذيات وخاصةً الأوكسجين. ممكن تكون قابلة للعكس <span class="term" dir="ltr">Reversible</span> اعتماداً على عاملين:
+                <br>1. <strong>مدة نقص التروية</strong> <span class="term" dir="ltr">Duration of ischaemic period</span> (الفترات القصيرة ممكن ترجع).
+                <br>2. <strong>الاحتياج الأيضي للنسيج</strong> <span class="term" dir="ltr">Metabolic demands</span> — أكثر خلايا حساسية هي <strong>خلايا عضلة القلب <span class="term" dir="ltr">Cardiac myocytes</span></strong> و<strong>خلايا الدماغ <span class="term" dir="ltr">Cerebral neurons</span></strong>.
+              </li>
+              <li><strong>القاعدة الذهبية:</strong> <span class="term" dir="ltr">Infarction</span> هو موت إقفاري للنسيج داخل الجسم الحي؛ و<strong>فقط</strong> موت النسيج بسبب قلة الإمداد الدموي يُسمى Infarction.</li>
+            </ul>
+          </div>
+
+          <!-- 3D SVG 11: IHD & Vulnerability -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Myocardial Infarction and Vulnerable Tissues">
+              <defs>
+                <radialGradient id="miHeart" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f43f5e"></stop><stop offset="100%" stop-color="#7f1d1d"></stop>
+                </radialGradient>
+                <radialGradient id="scarG" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#334155"></stop><stop offset="100%" stop-color="#0f172a"></stop>
+                </radialGradient>
+              </defs>
+              <!-- Stylized Heart with Anterior MI -->
+              <path d="M 110 70 C 65 70, 55 130, 95 178 C 130 218, 175 215, 200 170 C 228 122, 210 65, 165 65 C 145 65, 130 78, 110 70 Z" fill="url(#miHeart)"></path>
+              <!-- LAD Artery + Clot -->
+              <path d="M 138 72 L 152 145" stroke="#fde047" stroke-width="5" stroke-linecap="round"></path>
+              <circle cx="144" cy="102" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"></circle>
+              <!-- Necrotic Scar -->
+              <ellipse cx="155" cy="155" rx="26" ry="20" fill="url(#scarG)" stroke="#94a3b8" stroke-width="1.5"></ellipse>
+              <text x="20" y="45" fill="#fde047" font-family="Inter,sans-serif" font-size="11" font-weight="800">Proximal LAD Occlusion</text>
+              <text x="15" y="232" fill="#fda4af" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Scar + Mural Thrombus Risk</text>
+
+              <!-- Right panel: Most Vulnerable Cells -->
+              <rect x="242" y="45" width="162" height="175" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"></rect>
+              <text x="258" y="72" fill="#67e8f9" font-family="Inter,sans-serif" font-size="11" font-weight="800">Most Vulnerable Cells</text>
+              <rect x="256" y="90" width="134" height="44" rx="10" fill="#be123c" fill-opacity="0.35" stroke="#fb7185"></rect>
+              <text x="272" y="116" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="700">❤️ Cardiac Myocytes</text>
+              <rect x="256" y="148" width="134" height="44" rx="10" fill="#7c3aed" fill-opacity="0.35" stroke="#a78bfa"></rect>
+              <text x="268" y="174" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="700">🧠 Cerebral Neurons</text>
+            </svg>
+            <span class="svg-caption">Fig 11. Myocardial Infarction (LAD) &amp; Highest Metabolic Vulnerability</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: COMPARISONS, ALGORITHMS & HIGH-YIELD NUMBERS
+         ====================================================================== -->
+    <section id="sec-summary" class="section-panel">
+      <!-- Table 1: PE Severity -->
+      <div class="summary-card">
+        <h2>📊 1. مقارنة شدة الـ <span class="en" dir="ltr">Pulmonary Embolism (PE)</span> حسب الحجم</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>حجم الوعاء / نسبة الانسداد</th>
+                <th>النتيجة المرضية والسريرية</th>
+                <th>ملاحظة امتحانية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>≥ 60% من الدورة الرئوية</strong> (<span class="term" dir="ltr">Saddle / Main PA</span>)</td>
+                <td><span class="term" dir="ltr">Sudden death</span>، <span class="term" dir="ltr">Cor pulmonale</span>، <span class="term" dir="ltr">Cardiovascular collapse</span></td>
+                <td>الأخطر والأكثر فتكاً فوراً</td>
+              </tr>
+              <tr>
+                <td><strong>الشرايين المتوسطة</strong> <span class="term" dir="ltr">Medium-sized arteries</span></td>
+                <td><span class="term" dir="ltr">Pulmonary hemorrhage</span> بدون احتشاء عادةً</td>
+                <td>بسبب الـ <span class="term" dir="ltr">Dual blood supply</span> للرئة</td>
+              </tr>
+              <tr>
+                <td><strong>الفروع الطرفية الصغيرة</strong> <span class="term" dir="ltr">Small end-arteriolar</span></td>
+                <td><span class="term" dir="ltr">Hemorrhage OR Infarction</span></td>
+                <td>لأن ماكو تروية بديلة كافية بالطرف</td>
+              </tr>
+              <tr>
+                <td><strong>جلطات متعددة بمرور الوقت</strong> <span class="term" dir="ltr">Multiple emboli</span></td>
+                <td><span class="term" dir="ltr">Pulmonary hypertension</span> + <span class="term" dir="ltr">Right ventricular failure</span></td>
+                <td>تطور مزمن وتدريجي</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Fat vs Air vs Amniotic -->
+      <div class="summary-card">
+        <h2>⚖️ 2. مقارنة <span class="en" dir="ltr">Fat vs Air vs Amniotic Fluid Embolism</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th><span class="en" dir="ltr">Fat &amp; Marrow Embolism</span></th>
+                <th><span class="en" dir="ltr">Air Embolism</span></th>
+                <th><span class="en" dir="ltr">Amniotic Fluid Embolism</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الأسباب الرئيسية</strong></td>
+                <td>كسور العظام الطويلة، رضوض الأنسجة الرخوة، الحروق</td>
+                <td>عمليات القلب، الدماغ، الولادة، الناظور، إصابة الصدر</td>
+                <td>الولادة أو بعدها مباشرة (تمزق أغشية المشيمة / أوردة الرحم)</td>
+              </tr>
+              <tr>
+                <td><strong>الأرقام المميزة</strong></td>
+                <td>90% حدوث بالكسور الشديدة؛ &lt;10% أعراض</td>
+                <td>&gt;100 cc بالدورة الرئوية لتأثير سريري</td>
+                <td>1:40,000 ولادة؛ وفيات 80% (خامس سبب عالمياً)</td>
+              </tr>
+              <tr>
+                <td><strong>الشكل / الموجودات</strong></td>
+                <td>قطرات دهن + عناصر نخاع بالرئة</td>
+                <td>كتل رغوية <span class="term" dir="ltr">Frothy masses</span>؛ فقاعات بالدماغ أو الأبهر</td>
+                <td><span class="term" dir="ltr">Squamous cells, Lanugo hair, Vernix fat, Mucin</span></td>
+              </tr>
+              <tr>
+                <td><strong>المضاعفة المميزة</strong></td>
+                <td>انسداد أوعية الرئة</td>
+                <td><span class="term" dir="ltr">Distal ischemic injury</span></td>
+                <td><span class="term" dir="ltr">Dyspnoea, Cyanosis, Shock, Seizures, Coma, Pulmonary edema, DIC</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3: White vs Red vs Septic Infarct -->
+      <div class="summary-card">
+        <h2>🎨 3. مقارنة <span class="en" dir="ltr">White vs Red vs Septic Infarct</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>الأعضاء والأمثلة</th>
+                <th>الآلية والسمة المميزة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>White (Pale / Anaemic)</strong></td>
+                <td>الأعضاء الصلبة: القلب، الكلية، الطحال</td>
+                <td>انسداد شرياني؛ يبدأ أحمر ثم يصبح شاحب خلال <strong>24–48 ساعة</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Red (Haemorrhagic)</strong></td>
+                <td>الرئة، الأمعاء الدقيقة، التواء المبيض/الخصية</td>
+                <td>انسداد وريدي، أنسجة رخوة، تروية مزدوجة، أو نسيج محتقن مسبقاً.</td>
+              </tr>
+              <tr>
+                <td><strong>Septic Infarct</strong></td>
+                <td>رئة مصابة بالتهاب بكتيري أو <span class="term" dir="ltr">Bacteremic seeding</span></td>
+                <td>عدوى بكتيرية بمنطقة الاحتشاء تكوّن خراجات <span class="term" dir="ltr">Abscesses (cavitary lesions)</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 4: Arterial vs Venous & Superficial vs Deep -->
+      <div class="summary-card">
+        <h2>🩸 4. مقارنة <span class="en" dir="ltr">Arterial vs Venous</span> و <span class="en" dir="ltr">Superficial vs DVT</span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المقارنة</th>
+                <th>الموقع الأشهر</th>
+                <th>الشكل والتركيب</th>
+                <th>خطر الـ Embolism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arterial Thrombi</strong></td>
+                <td>Coronary &gt; Cerebral &gt; Femoral</td>
+                <td>شبكة هشة فوق لويحة متمزقة (Platelets, fibrin, RBCs, WBCs)</td>
+                <td>تنتقل للدورة الجهازية (Systemic)</td>
+              </tr>
+              <tr>
+                <td><strong>Venous (Phlebothrombosis)</strong></td>
+                <td>90% أوردة الأطراف السفلية</td>
+                <td>قالب طويل <span class="term" dir="ltr">Long cast</span>، غنية بالـ RBCs (<span class="term" dir="ltr">Red/Stasis</span>)</td>
+                <td>تنتقل للرئة وتسبب PE قاتلة</td>
+              </tr>
+              <tr>
+                <td><strong>Superficial Venous</strong></td>
+                <td><span class="term" dir="ltr">Saphenous veins</span> مع الدوالي</td>
+                <td>احتقان وتورم موضعي، <span class="term" dir="ltr">Varicose ulcers</span></td>
+                <td><strong>نادراً ما تطير (Rarely embolize)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Deep Venous (DVT)</strong></td>
+                <td>عند/فوق الركبة: Popliteal, Femoral, Iliac</td>
+                <td>50% بدون أعراض؛ تعوضها <span class="term" dir="ltr">Collateral channels</span></td>
+                <td><strong>عالي جداً ← PE و Pulmonary infarction</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visual Decision Algorithms -->
+      <div class="summary-card">
+        <h2>🧭 5. مخططات القرار السريري (<span class="en" dir="ltr">Decision Algorithms</span>)</h2>
+        <div class="algo-grid">
+          <div class="algo-box">
+            <div class="algo-node">تصنيف الـ <span class="en" dir="ltr">Infarct</span> (شكلها دائماً Wedge-shaped)</div>
+            <div class="algo-arrow">⬇️</div>
+            <div class="algo-branches">
+              <div class="algo-leaf">
+                <strong>عضو صلب + انسداد شرياني</strong>
+                القلب / الكلية / الطحال ← <strong>White Infarct</strong> (يشحب خلال 24–48 ساعة).
+              </div>
+              <div class="algo-leaf">
+                <strong>نسيج رخو / تروية مزدوجة / وريد</strong>
+                الرئة / الأمعاء / التواء ← <strong>Red Infarct</strong> (نزفي).
+              </div>
+            </div>
+            <div class="algo-arrow">⬇️ هل توجد بكتيريا؟</div>
+            <div class="algo-node">لا = <span class="en" dir="ltr">Bland Infarct</span> &nbsp;|&nbsp; نعم = <span class="en" dir="ltr">Septic Infarct (Abscesses)</span></div>
+          </div>
+
+          <div class="algo-box">
+            <div class="algo-node">ضيق نفس مفاجئ (<span class="en" dir="ltr">Acute Dyspnea</span>) — أي Embolism؟</div>
+            <div class="algo-arrow">⬇️</div>
+            <div class="algo-branches">
+              <div class="algo-leaf">
+                <strong>بعد كسر عظم طويل / حروق</strong>
+                ← <strong>Fat Embolism</strong> (90% حدوث، &lt;10% أعراض).
+              </div>
+              <div class="algo-leaf">
+                <strong>أثناء الولادة + DIC + تشنجات</strong>
+                ← <strong>Amniotic Fluid Embolism</strong> (وفيات 80%).
+              </div>
+              <div class="algo-leaf">
+                <strong>بعد ناظور / جراحة قلب / دماغ</strong>
+                ← <strong>Air Embolism</strong> (&gt;100 cc بالرئة).
+              </div>
+              <div class="algo-leaf">
+                <strong>مريض راقد / DVT بالساق</strong>
+                ← <strong>Thromboembolic PE</strong> (&gt;95% من الساق).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Yield Numbers Cheat Sheet -->
+      <div class="summary-card">
+        <h2>🔢 6. زبدة الأرقام والنسب بالمحاضرة (<span class="en" dir="ltr">High-Yield Numbers</span>)</h2>
+        <div class="numbers-grid">
+          <div class="num-card"><div class="num-val">&gt;95%</div><div class="num-desc">نسبة الـ PE اللي مصدرها DVT بالساق.</div></div>
+          <div class="num-card"><div class="num-val">2 – 3×</div><div class="num-desc">الـ DVTs تصير أكثر من الـ PEs بمرتين إلى 3 مرات.</div></div>
+          <div class="num-card"><div class="num-val">60% – 80%</div><div class="num-desc">نسبة الـ Emboli الصامتة سريرياً (تتحول لـ bridging fibrous web).</div></div>
+          <div class="num-card"><div class="num-val">≥ 60%</div><div class="num-desc">انسداد الدورة الرئوية ← موت مفاجئ أو Cor pulmonale.</div></div>
+          <div class="num-card"><div class="num-val">90% / &lt;10%</div><div class="num-desc">الـ Fat embolism بكسور العظام (90% حدوث، &lt;10% أعراض).</div></div>
+          <div class="num-card"><div class="num-val">&gt;100 cc</div><div class="num-desc">كمية الهواء اللازمة بالدورة الرئوية لإحداث تأثير سريري.</div></div>
+          <div class="num-card"><div class="num-val">1 : 40,000</div><div class="num-desc">معدل حدوث Amniotic Fluid Embolism بالولادات.</div></div>
+          <div class="num-card"><div class="num-val">80% (5th)</div><div class="num-desc">وفيات AFE تصل 80% (خامس سبب لوفيات الأمهات عالمياً).</div></div>
+          <div class="num-card"><div class="num-val">99%</div><div class="num-desc">نسبة الـ Infarcts اللي سببها Thromboembolism.</div></div>
+          <div class="num-card"><div class="num-val">24 – 48 hrs</div><div class="num-desc">الوقت اللي يصير بيه الـ White Infarct شاحب بوضوح.</div></div>
+          <div class="num-card"><div class="num-val">90%</div><div class="num-desc">نسبة الـ Venous thrombi بأوردة الأطراف السفلية.</div></div>
+          <div class="num-card"><div class="num-val">~50%</div><div class="num-desc">نسبة الـ DVTs اللي تكون بدون أعراض (Asymptomatic).</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: 20 INTERACTIVE 3D FLIP FLASHCARDS
+         ====================================================================== -->
+    <section id="sec-flashcards" class="section-panel">
+      <div class="fc-controls">
+        <div class="fc-filters" id="fcFilters">
+          <button type="button" class="fc-filter-btn active" data-cat="all">الكل (20)</button>
+          <button type="button" class="fc-filter-btn" data-cat="embolism">Embolism</button>
+          <button type="button" class="fc-filter-btn" data-cat="infarction">Infarction</button>
+          <button type="button" class="fc-filter-btn" data-cat="thrombosis">Thrombosis &amp; ASVD</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="metric-badge" id="fcMasteredCount">✅ حفظتها: 0 / 20</span>
+          <button type="button" class="btn btn-sm" id="fcShuffleBtn">🔀 خلط البطاقات</button>
+        </div>
+      </div>
+      <div class="fc-grid" id="fcGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: 40-MCQ COMPREHENSIVE EXAM
+         ====================================================================== -->
+    <section id="sec-quiz" class="section-panel">
+      <div class="quiz-dashboard">
+        <div class="quiz-stats-row">
+          <div class="quiz-metrics">
+            <span class="metric-badge" id="quizScoreBadge">🏆 الدرجة: 0 / 40</span>
+            <span class="metric-badge" id="quizAnsweredBadge">📌 المحلولة: 0 / 40</span>
+            <span class="metric-badge" id="quizWrongBadge">❌ الأخطاء: 0</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="reviewWrongBtn">🔍 مراجعة الأخطاء فقط</button>
+            <button type="button" class="btn btn-sm" id="resetQuizBtn">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PERSISTENT FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="repo-badge">📚 مستودع الملخصات</span>
+      <div class="footer-author">علي السجاد</div>
+      <div class="footer-dua">والله ولي التوفيق .. نسألكم الدعاء</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT (TABS, THEME, SEARCH, FLASHCARDS, 40 MCQS, DOWNLOAD)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. THEME TOGGLE (DARK DEFAULT / LIGHT MODE)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggleBtn');
+
+      function updateThemeBtn() {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        updateThemeBtn();
+      });
+      updateThemeBtn();
+
+      /* ----------------------------------------------------------------------
+         2. MAIN TAB NAVIGATION
+         ---------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.section-panel');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          panels.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. SECTION 1 LIVE SEARCH FILTER
+         ---------------------------------------------------------------------- */
+      const searchInput = document.getElementById('moduleSearch');
+      const moduleCards = document.querySelectorAll('.module-card');
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        moduleCards.forEach(function (card) {
+          const text = card.textContent.toLowerCase();
+          card.style.display = (!q || text.includes(q)) ? '' : 'none';
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. SECTION 3: 20 INTERACTIVE FLASHCARDS
+         ---------------------------------------------------------------------- */
+      const flashcardsData = [
+        { id: 1, cat: 'embolism', en: 'Embolus', tr: 'الصمّة / الجلطة المتحركة', ans: 'كتلة صلبة أو سائلة أو غازية منفصلة داخل الوعاء الدموي، ينقلها الدم لمكان بعيد عن منشأها وتسبب انسداداً.' },
+        { id: 2, cat: 'embolism', en: 'Origin of >95% of Pulmonary Emboli (PE)', tr: 'مصدر أكثر من 95% من الجلطات الرئوية', ans: 'تجي من جلطة الأوردة العميقة بالساق (Leg DVTs)، والـ DVTs تصير أكثر بـ 2–3 مرات من الـ PE.' },
+        { id: 3, cat: 'embolism', en: 'Saddle Embolus', tr: 'الجلطة السرجية', ans: 'خثرة كبيرة تقعد على تفرع الشريان الرئوي (Pulmonary artery bifurcation) وممكن تسد ≥60% وتسبب موت مفاجئ.' },
+        { id: 4, cat: 'embolism', en: 'Paradoxical Embolism', tr: 'الجلطة المتناقضة', ans: 'انتقال الجلطة من الجانب الوريدي إلى الشرياني (أو بالعكس) عبر فتحة بالقلب (RA → LA → LV → Aorta).' },
+        { id: 5, cat: 'embolism', en: 'Medium-sized PA Obstruction', tr: 'انسداد الشرايين الرئوية المتوسطة', ans: 'يسبب نزيف رئوي (Pulmonary hemorrhage) بس عادةً ما يسبب Infarction بسبب الـ Dual blood supply للرئة.' },
+        { id: 6, cat: 'embolism', en: 'Fat Embolism: 90% vs <10%', tr: 'نسب الجلطة الدهنية بعد الكسور', ans: 'تصير بـ 90% من إصابات العظام الشديدة، لكن أقل من 10% فقط تظهر عليهم أعراض سريرية.' },
+        { id: 7, cat: 'embolism', en: 'Air Embolism Threshold in PE', tr: 'كمية الهواء المؤثرة بالدورة الرئوية', ans: 'أكثر من 100 cc من الهواء تكوّن كتل رغوية (Frothy masses) وتسوي تأثير سريري.' },
+        { id: 8, cat: 'embolism', en: 'Amniotic Fluid Embolism (AFE) Stats', tr: 'إحصائيات جلطة السائل الأمنيوسي', ans: '1 لكل 40,000 ولادة، نسبة الوفاة توصل 80%، وخامس أهم سبب لوفيات الأمهات بالعالم.' },
+        { id: 9, cat: 'embolism', en: '4 Microscopic Findings in AFE', tr: 'الموجودات المجهرية الأربعة في AFE', ans: '1) Squamous cells، 2) Lanugo hair، 3) Fat from vernix caseosa، 4) Mucin بأوعية رئة الأم.' },
+        { id: 10, cat: 'embolism', en: 'Major Complication in AFE Survivors', tr: 'المضاعفة الكبرى للناجيات من AFE', ans: 'Pulmonary edema + DIC (تخثر منتشر داخل الأوعية) بسبب تحرر مواد مخثرة من السائل الأمنيوسي.' },
+        { id: 11, cat: 'infarction', en: 'Infarction (99% Cause)', tr: 'الاحتشاء وسببه الرئيسي', ans: 'موت نسيجي إقفاري بسبب انسداد شرياني أو إعاقة وريدية؛ 99% سببه Thromboembolism.' },
+        { id: 12, cat: 'infarction', en: 'White (Pale/Anaemic) Infarct', tr: 'الاحتشاء الأبيض (الشاحب)', ans: 'يصير بانسداد شرياني بالأعضاء الصلبة (قلب، كلية، طحال) ويصير شاحب خلال 24–48 ساعة.' },
+        { id: 13, cat: 'infarction', en: 'Red (Haemorrhagic) Infarct Settings', tr: 'حالات الاحتشاء الأحمر (النزفي)', ans: '1) انسداد وريدي (torsion)، 2) نسيج رخو (رئة)، 3) تروية مزدوجة (رئة/أمعاء)، 4) نسيج محتقن مسبقاً.' },
+        { id: 14, cat: 'infarction', en: 'Wedge-Shaped Infarct Orientation', tr: 'اتجاه الشكل الوتدي للاحتشاء', ans: 'القمة (Apex) باتجاه مكان الانسداد الوعائي، والقاعدة (Base) على السطح الخارجي للعضو.' },
+        { id: 15, cat: 'infarction', en: 'Septic Infarct', tr: 'الاحتشاء المتعفن (الإنتاني)', ans: 'عدوى بكتيرية بمنطقة الاحتشاء (موجودة مسبقاً أو Bacteremic seeding) وتكوّن خراجات (Cavitary abscesses).' },
+        { id: 16, cat: 'thrombosis', en: 'Nitric Oxide (NO) Role', tr: 'دور أوكسيد النيتريك من البطانة', ans: 'يثبط الصفيحات (↓aggregation, ↓adhesion, ↓mediators) ويثبط الالتهاب (↑apoptosis, ↓cytokines, ↓macrophage adhesion).' },
+        { id: 17, cat: 'thrombosis', en: 'Arterial Thrombi Top 3 Sites', tr: 'أشهر 3 مواقع للخثرة الشريانية', ans: 'بالترتيب التنازلي: 1) Coronary، 2) Cerebral، 3) Femoral arteries.' },
+        { id: 18, cat: 'thrombosis', en: 'Superficial vs Deep Venous (DVT)', tr: 'الفرق بين السطحية والعميقة بالساق', ans: 'السطحية (Saphenous) نادراً ما تطير وتسوي Varicose ulcers؛ العميقة (فوق الركبة) 50% صامتة وتطير للرئة.' },
+        { id: 19, cat: 'thrombosis', en: '3 Components of Atheromatous Plaque', tr: 'المكونات الثلاثة للويحة التصلب', ans: '1) Atheroma (macrophages قرب التجويف)، 2) Cholesterol crystals تحتها، 3) Calcification بالقاعدة الخارجية.' },
+        { id: 20, cat: 'thrombosis', en: 'Most Vulnerable Cells to Ischaemia', tr: 'أكثر الخلايا حساسية لنقص التروية', ans: 'خلايا عضلة القلب (Cardiac myocytes) وخلايا الدماغ (Cerebral neurons) لارتفاع احتياجها الأيضي.' }
+      ];
+
+      let currentFcCat = 'all';
+      let fcOrder = flashcardsData.slice();
+      const masteredSet = new Set();
+      const fcGrid = document.getElementById('fcGrid');
+      const fcMasteredCount = document.getElementById('fcMasteredCount');
+
+      function renderFlashcards() {
+        const list = currentFcCat === 'all'
+          ? fcOrder
+          : fcOrder.filter(function (c) { return c.cat === currentFcCat; });
+
+        fcGrid.innerHTML = '';
+        list.forEach(function (card) {
+          const isMastered = masteredSet.has(card.id);
+          const el = document.createElement('div');
+          el.className = 'flashcard';
+          el.setAttribute('tabindex', '0');
+          el.innerHTML =
+            '<div class="flashcard-inner">' +
+              '<div class="fc-face fc-front">' +
+                '<div class="fc-cat">' + card.cat.toUpperCase() + ' #' + card.id + '</div>' +
+                '<div>' +
+                  '<div class="fc-en">' + card.en + '</div>' +
+                  '<div class="fc-tr">' + card.tr + '</div>' +
+                '</div>' +
+                '<div class="fc-footer">' +
+                  '<span>👆 اضغط لقلب البطاقة</span>' +
+                  '<button type="button" class="fc-master-btn ' + (isMastered ? 'mastered' : '') + '" data-id="' + card.id + '">' +
+                    (isMastered ? '✅ محفوظة' : 'حفظتها') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="fc-face fc-back">' +
+                '<div class="fc-cat">الإجابة والشرح بالعراقي</div>' +
+                '<div class="fc-ans">' + card.ans + '</div>' +
+                '<div class="fc-footer">' +
+                  '<span>🔄 اضغط للرجوع</span>' +
+                  '<button type="button" class="fc-master-btn ' + (isMastered ? 'mastered' : '') + '" data-id="' + card.id + '">' +
+                    (isMastered ? '✅ محفوظة' : 'حفظتها') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          el.addEventListener('click', function (e) {
+            if (e.target.classList.contains('fc-master-btn')) {
+              e.stopPropagation();
+              const id = Number(e.target.getAttribute('data-id'));
+              if (masteredSet.has(id)) masteredSet.delete(id);
+              else masteredSet.add(id);
+              fcMasteredCount.textContent = '✅ حفظتها: ' + masteredSet.size + ' / ' + flashcardsData.length;
+              renderFlashcards();
+              return;
+            }
+            el.classList.toggle('flipped');
+          });
+
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              el.classList.toggle('flipped');
+            }
+          });
+
+          fcGrid.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll('.fc-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.fc-filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentFcCat = btn.getAttribute('data-cat');
+          renderFlashcards();
+        });
+      });
+
+      document.getElementById('fcShuffleBtn').addEventListener('click', function () {
+        for (let i = fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = fcOrder[i];
+          fcOrder[i] = fcOrder[j];
+          fcOrder[j] = tmp;
+        }
+        renderFlashcards();
+      });
+
+      renderFlashcards();
+
+      /* ----------------------------------------------------------------------
+         5. SECTION 4: EXACTLY 40 ACADEMIC MCQS WITH TRANSLATION & IRAQI EXPLANATION
+         ---------------------------------------------------------------------- */
+      const mcqs = [
+        {
+          q: 'Which of the following best defines an embolus?',
+          tr: 'أي مما يلي يعرّف الـ Embolus بأدق صورة؟',
+          opts: ['A fixed intravascular clot at the site of injury', 'A detached intravascular solid, liquid, or gaseous mass carried by blood to a distant site', 'Extravascular accumulation of blood in loose tissue', 'A calcified plaque confined to the aorta'],
+          trOpts: ['خثرة ثابتة بمكان الإصابة', 'كتلة صلبة أو سائلة أو غازية منفصلة داخل الوعاء ينقلها الدم لمكان بعيد', 'تجمع دم خارج الوعاء بنسيج رخو', 'لويحة متكلسة بالأبهر'],
+          ans: 1,
+          exp: 'التعريف الحرفي بالملزمة: الـ Embolus هو كتلة منفصلة داخل الوعاء (صلبة أو سائلة أو غازية) ينقلها الدم لمكان بعيد عن منشأها.'
+        },
+        {
+          q: 'Almost all emboli represent a dislodged portion of a thrombus, hence the term:',
+          tr: 'تقريباً كل الـ Emboli تمثل جزءاً منفصلاً من خثرة، ولذلك تُسمى:',
+          opts: ['Phlebothrombosis', 'Thromboembolism', 'Atheroembolism', 'Septic embolism'],
+          trOpts: ['خثار وريدي', 'انصمام خثاري (Thromboembolism)', 'انصمام عصيدي', 'انصمام إنتاني'],
+          ans: 1,
+          exp: 'لأن أغلب الـ Emboli مصدرها خثرة (Thrombus) انفصلت، نسميها Thromboembolism.'
+        },
+        {
+          q: 'Which of the following is NOT listed among the rare forms of emboli in the lecture?',
+          tr: 'أي مما يلي لم يُذكر ضمن الأنواع النادرة من الـ Emboli بالمحاضرة؟',
+          opts: ['Atherosclerotic debris (cholesterol emboli)', 'Tumor fragments', 'Bone marrow', 'Dislodged leg DVT thrombus'],
+          trOpts: ['بقايا تصلب الشرايين (كوليسترول)', 'قطع أورام', 'نخاع العظم', 'خثرة منفصلة من DVT الساق'],
+          ans: 3,
+          exp: 'خثرة الـ DVT هي المصدر الأشهر والأكثر شيوعاً (مو نادر)، أما الباقي فهي ضمن الـ 6 أنواع النادرة.'
+        },
+        {
+          q: 'More than 95% of pulmonary emboli (PE) originate from:',
+          tr: 'أكثر من 95% من الجلطات الرئوية (PE) تنشأ من:',
+          opts: ['Superficial saphenous veins', 'Leg deep vein thrombosis (DVTs)', 'Left atrial mural thrombi', 'Upper extremity veins'],
+          trOpts: ['الأوردة الصافنة السطحية', 'جلطة الأوردة العميقة بالساق (DVTs)', 'خثرات الأذين الأيسر', 'أوردة الطرف العلوي'],
+          ans: 1,
+          exp: 'رقم ثابت ومهم: أكثر من 95% من الـ PE مصدرها Leg DVTs.'
+        },
+        {
+          q: 'Compared to pulmonary emboli (PEs), deep vein thromboses (DVTs) occur approximately:',
+          tr: 'مقارنةً بالجلطات الرئوية (PEs)، فإن جلطة الأوردة العميقة (DVTs) تحدث تقريباً:',
+          opts: ['Half as frequently', 'At the exact same frequency', 'Two to three times more frequently', 'Ten times more frequently'],
+          trOpts: ['بنصف المعدل', 'بنفس المعدل تماماً', 'بمعدل 2 إلى 3 أضعاف أكثر', 'بمعدل 10 أضعاف أكثر'],
+          ans: 2,
+          exp: 'بالملزمة: DVTs occur roughly two to three times more frequently than PEs.'
+        },
+        {
+          q: 'A large embolus straddling the pulmonary artery bifurcation is specifically called a:',
+          tr: 'الجلطة الكبيرة التي تستقر على تفرع الشريان الرئوي تُسمى تحديداً:',
+          opts: ['Paradoxical embolus', 'Saddle embolus', 'Mural thrombus', 'Bland embolus'],
+          trOpts: ['جلطة متناقضة', 'جلطة سرجية (Saddle embolus)', 'خثرة جدارية', 'جلطة نظيفة'],
+          ans: 1,
+          exp: 'من تقعد الجلطة على تفرع الشريان الرئوي مثل السرج نسميها Saddle embolus.'
+        },
+        {
+          q: 'An embolus that passes from the venous side of the circulation to the arterial side (or vice versa) is known as:',
+          tr: 'الجلطة التي تعبر من الجانب الوريدي للدورة الدموية إلى الجانب الشرياني (أو بالعكس) تُعرف بـ:',
+          opts: ['Saddle embolism', 'Retrograde embolism', 'Paradoxical embolism', 'Systemic thromboembolism'],
+          trOpts: ['جلطة سرجية', 'جلطة راجعة', 'جلطة متناقضة (Paradoxical embolism)', 'انصمام جهازي'],
+          ans: 2,
+          exp: 'هذا هو التعريف الدقيق للـ Paradoxical embolism (تعبر غالباً عبر فتحة بين الأذينين).'
+        },
+        {
+          q: 'According to the lecture notes, what percentage of small emboli are clinically silent and may later form delicate bridging fibrous webs?',
+          tr: 'حسب الملزمة، ما نسبة الجلطات الصغيرة التي تكون صامتة سريرياً وقد تكوّن لاحقاً شبكات ليفية رقيقة؟',
+          opts: ['10% to 20%', '30% to 40%', '60% to 80%', '95% to 99%'],
+          trOpts: ['10% إلى 20%', '30% إلى 40%', '60% إلى 80%', '95% إلى 99%'],
+          ans: 2,
+          exp: 'بالسلايد رقم 2: 60% إلى 80% تكون clinically silent لأنها صغيرة وتتحول لاحقاً لـ delicate, bridging fibrous web.'
+        },
+        {
+          q: 'Sudden death, right heart failure (cor pulmonale), or cardiovascular collapse occurs when emboli obstruct at least what percentage of the pulmonary circulation?',
+          tr: 'الموت المفاجئ أو فشل القلب الأيمن (cor pulmonale) أو الانهيار الوعائي يحدث عندما تسد الجلطات على الأقل أي نسبة من الدورة الرئوية؟',
+          opts: ['20% or more', '40% or more', '60% or more', '90% or more'],
+          trOpts: ['20% فأكثر', '40% فأكثر', '60% فأكثر', '90% فأكثر'],
+          ans: 2,
+          exp: 'انسداد 60% أو أكثر من الدورة الرئوية يسبب موت مفاجئ أو Cor pulmonale أو Cardiovascular collapse.'
+        },
+        {
+          q: 'Embolic obstruction of medium-sized pulmonary arteries usually causes pulmonary hemorrhage WITHOUT infarction primarily because:',
+          tr: 'انسداد الشرايين الرئوية المتوسطة يسبب عادةً نزيفاً رئوياً بدون احتشاء بشكل أساسي بسبب:',
+          opts: ['The lung has low metabolic demand', 'The lung has a dual blood supply', 'Platelets rapidly lyse the clot', 'Alveolar air prevents necrosis'],
+          trOpts: ['الرئة احتياجها الأيضي قليل', 'الرئة تمتلك تغذية دموية مزدوجة (Dual blood supply)', 'الصفيحات تذيب الخثرة بسرعة', 'هواء الحويصلات يمنع النخر'],
+          ans: 1,
+          exp: 'الرئة عدها Dual blood supply (الشريان الرئوي والشريان القصبي)، لذلك انسداد الشرايين المتوسطة يسوي نزيف بدون احتشاء عادةً.'
+        },
+        {
+          q: 'Embolic obstruction of small end-arteriolar pulmonary branches usually results in:',
+          tr: 'انسداد الفروع الرئوية الطرفية الصغيرة (end-arteriolar) يؤدي عادةً إلى:',
+          opts: ['No pathologic change', 'Hemorrhage or infarction', 'Septic abscess formation', 'Aortic dissection'],
+          trOpts: ['لا يوجد تغير مرضي', 'نزيف أو احتشاء (Hemorrhage or infarction)', 'تكوّن خراج إنتاني', 'تسلخ الأبهر'],
+          ans: 1,
+          exp: 'بالفروع الطرفية الصغيرة ماكو تعويض كافي، فينتج عنها Hemorrhage or infarction.'
+        },
+        {
+          q: 'Multiple recurrent pulmonary emboli over time may eventually lead to:',
+          tr: 'تكرر الجلطات الرئوية المتعددة بمرور الوقت قد يؤدي بالنهاية إلى:',
+          opts: ['Left ventricular hypertrophy', 'Pulmonary hypertension and right ventricular failure', 'Systemic hypotension only', 'Varicose ulcers'],
+          trOpts: ['تضخم البطين الأيسر', 'ارتفاع ضغط الشريان الرئوي وفشل البطين الأيمن', 'هبوط ضغط جهازي فقط', 'قرح الدوالي'],
+          ans: 1,
+          exp: 'تراكم الجلطات المتعددة يرفع الضغط الرئوي (Pulmonary hypertension) ويتعب البطين الأيمن فيصير Right ventricular failure.'
+        },
+        {
+          q: 'Fat embolism enters the circulation following long bone fractures primarily through:',
+          tr: 'تدخل الجلطة الدهنية للدورة الدموية بعد كسور العظام الطويلة بشكل أساسي عبر:',
+          opts: ['Lymphatic ducts only', 'Rupture of marrow vascular sinusoids or venules', 'Direct arterial puncture', 'Bronchial capillaries'],
+          trOpts: ['القنوات اللمفاوية فقط', 'تمزق الجيوب الوعائية أو الأوردة الصغيرة للنخاع', 'ثقب شرياني مباشر', 'الشعيرات القصبية'],
+          ans: 1,
+          exp: 'الآلية بالملزمة: rupture of the marrow vascular sinusoids or venules.'
+        },
+        {
+          q: 'A 28-year-old man sustains bilateral femur fractures in a road traffic accident. Fat embolism occurs in approximately ___ of such severe skeletal injuries, but ___ develop clinical findings:',
+          tr: 'شاب عمره 28 سنة تعرض لكسر عظمي الفخذ بحادث سير. الجلطة الدهنية تحدث بنسبة ___ من هكذا إصابات شديدة، لكن ___ فقط تظهر عليهم أعراض:',
+          opts: ['50% ; 25%', '90% ; <10%', '60% ; 40%', '10% ; <1%'],
+          trOpts: ['50% ؛ 25%', '90% ؛ أقل من 10%', '60% ؛ 40%', '10% ؛ أقل من 1%'],
+          ans: 1,
+          exp: '90% من أصحاب الإصابات الهيكلية الشديدة يصير عدهم Fat embolism، لكن أقل من 10% فقط عدهم أعراض سريرية.'
+        },
+        {
+          q: 'Besides long bone fractures, fat embolism can also occur in:',
+          tr: 'بجانب كسور العظام الطويلة، يمكن أن تحدث الجلطة الدهنية أيضاً في:',
+          opts: ['Soft tissue trauma and burns', 'Bacterial pneumonia only', 'Ovarian torsion', 'Atherosclerotic plaque rupture'],
+          trOpts: ['إصابات الأنسجة الرخوة والحروق', 'التهاب الرئة البكتيري فقط', 'التواء المبيض', 'تمزق لويحة التصلب'],
+          ans: 0,
+          exp: 'بالملزمة: after fractures of long bones (fatty marrow), or in soft tissue trauma and burns.'
+        },
+        {
+          q: 'In the pulmonary circulation, what minimum volume of air is generally required for air embolism to produce a clinical effect?',
+          tr: 'في الدورة الرئوية، ما هو أقل حجم من الهواء مطلوب عادةً لإحداث تأثير سريري في الجلطة الهوائية؟',
+          opts: ['More than 10 cc', 'More than 50 cc', 'More than 100 cc', 'More than 500 cc'],
+          trOpts: ['أكثر من 10 cc', 'أكثر من 50 cc', 'أكثر من 100 cc', 'أكثر من 500 cc'],
+          ans: 2,
+          exp: 'رقم مهم جداً للامتحان: more than 100 cc of air is required to have clinical effect.'
+        },
+        {
+          q: 'How do gas bubbles in air embolism cause distal ischemic injury?',
+          tr: 'كيف تسبب فقاعات الغاز في الجلطة الهوائية أذية إقفارية بعيدة؟',
+          opts: ['By triggering immediate DIC', 'By coalescing to form frothy masses that obstruct vascular flow', 'By dissolving endothelial cells', 'By causing calcified plaques'],
+          trOpts: ['بتحفيز DIC فوراً', 'بالتجمع لتكوين كتل رغوية (frothy masses) تسد جريان الدم', 'بإذابة خلايا البطانة', 'بتكوين لويحات متكلسة'],
+          ans: 1,
+          exp: 'الفقاعات تتجمع (coalesce) وتكوّن كتل رغوية (frothy masses) تسد المجرى الدموي.'
+        },
+        {
+          q: 'Air embolism can be introduced into the venous/pulmonary circulation during all of the following EXCEPT:',
+          tr: 'يمكن أن يدخل الهواء للدورة الدموية في كل الحالات التالية ما عدا:',
+          opts: ['Obstetric procedures', 'Laparoscopic procedures', 'Chest wall injury', 'Superficial saphenous varicosities'],
+          trOpts: ['إجراءات الولادة', 'عمليات الناظور', 'إصابات جدار الصدر', 'دوالي الوريد الصافن السطحي'],
+          ans: 3,
+          exp: 'الدوالي السطحية تسوي خثرة سطحية، أما الباقي (obstetric, laparoscopic, chest wall injury) فهي أسباب دخول الهواء.'
+        },
+        {
+          q: 'What is the approximate incidence and mortality rate of amniotic fluid embolism (AFE)?',
+          tr: 'ما هو معدل الحدوث ونسبة الوفاة التقريبية في جلطة السائل الأمنيوسي (AFE)؟',
+          opts: ['1 in 4,000 deliveries; 20% mortality', '1 in 40,000 deliveries; up to 80% mortality', '1 in 400,000 deliveries; 10% mortality', '1 in 1,000 deliveries; 50% mortality'],
+          trOpts: ['1 في 4,000 ولادة؛ وفيات 20%', '1 في 40,000 ولادة؛ وفيات تصل 80%', '1 في 400,000 ولادة؛ وفيات 10%', '1 في 1,000 ولادة؛ وفيات 50%'],
+          ans: 1,
+          exp: 'نسبة الحدوث 1 في 40,000 ولادة، والوفيات توصل 80%، وهي خامس سبب لوفيات الأمهات بالعالم.'
+        },
+        {
+          q: 'A 32-year-old woman in labor suddenly develops severe dyspnoea, cyanosis, shock, and seizures. Which microscopic finding in her pulmonary microvasculature confirms the diagnosis?',
+          tr: 'امرأة بعمر 32 سنة أثناء الولادة أصيبت فجأة بضيق نفس شديد وازرقاق وصدمة وتشنجات. أي موجود مجهري بأوعية رئتها يؤكد التشخيص؟',
+          opts: ['Cholesterol clefts and calcium', 'Fetal squamous cells, lanugo hair, vernix fat, and mucin', 'Hematopoietic bone marrow cells', 'Gram-positive cocci in abscesses'],
+          trOpts: ['بلورات كوليسترول وكالسيوم', 'خلايا حرشفية جنينية، شعر لانوكو، دهن الفيرنكس، وميوسين', 'خلايا نخاع عظم مكونة للدم', 'بكتيريا مكورة موجبة الغرام بخراجات'],
+          ans: 1,
+          exp: 'هذا السيناريو الكلاسيكي للـ AFE، وتشخيصه المجهري بوجود squamous cells, lanugo hair, fat from vernix caseosa, mucin.'
+        },
+        {
+          q: 'If a patient survives the initial acute phase of amniotic fluid embolism, she commonly develops pulmonary edema and:',
+          tr: 'إذا نجت المريضة من المرحلة الحادة الأولى لجلطة السائل الأمنيوسي، فإنها غالباً تصاب بوذمة رئوية و:',
+          opts: ['Disseminated intravascular coagulation (DIC)', 'Varicose ulcers', 'Atherosclerosis', 'Testicular torsion'],
+          trOpts: ['تخثر منتشر داخل الأوعية (DIC)', 'قرح الدوالي', 'تصلب الشرايين', 'التواء الخصية'],
+          ans: 0,
+          exp: 'بسبب تحرر مواد مخثرة (thrombogenic substances) من السائل الأمنيوسي، يصير عدها DIC بالإضافة للـ pulmonary edema.'
+        },
+        {
+          q: 'What percentage of all infarcts are caused by thromboembolism?',
+          tr: 'ما نسبة كل حالات الاحتشاء (Infarcts) التي يسببها الـ Thromboembolism؟',
+          opts: ['50%', '80%', '95%', '99%'],
+          trOpts: ['50%', '80%', '95%', '99%'],
+          ans: 3,
+          exp: '99% من حالات الـ Infarcts سببها Thrombosis and/or embolism، وتقريباً كلها بانسداد شرياني.'
+        },
+        {
+          q: 'External pressure and torsion preferentially embarrass venous flow rather than arterial flow because:',
+          tr: 'الضغط الخارجي والالتواء يعيقان الجريان الوريدي قبل الشرياني لأن:',
+          opts: ['Veins have thicker muscular walls', 'Veins are more readily compressed than arteries', 'Veins carry oxygenated blood', 'Arteries lack endothelial cells'],
+          trOpts: ['الأوردة جدرانها العضلية أسمك', 'الأوردة تنضغط بسهولة أكبر من الشرايين', 'الأوردة تحمل دماً مؤكسجاً', 'الشرايين تفتقر للبطانة'],
+          ans: 1,
+          exp: 'بالسبب رقم 8 بالملزمة: since the veins are more readily compressed than arteries.'
+        },
+        {
+          q: 'White (pale or anaemic) infarcts are classically encountered with arterial occlusion in:',
+          tr: 'الاحتشاء الأبيض (الشاحب) يحدث كلاسيكياً مع الانسداد الشرياني في:',
+          opts: ['Loose tissues like the lung', 'Solid organs such as heart, kidney, and spleen', 'Tissues with dual blood supply', 'Ovarian torsion'],
+          trOpts: ['الأنسجة الرخوة مثل الرئة', 'الأعضاء الصلبة مثل القلب والكلية والطحال', 'الأنسجة ذات التروية المزدوجة', 'التواء المبيض'],
+          ans: 1,
+          exp: 'الـ White infarct يصير بالأعضاء الصلبة (Solid organs): القلب، الكلية، والطحال.'
+        },
+        {
+          q: 'An arterial infarct in a solid organ initially appears hemorrhagic, then becomes pale within:',
+          tr: 'الاحتشاء الشرياني بالعضو الصلب يبدو بالبداية نزفياً، ثم يصبح شاحباً خلال:',
+          opts: ['1 to 2 hours', '6 to 12 hours', '24 to 48 hours', '7 to 14 days'],
+          trOpts: ['1 إلى 2 ساعة', '6 إلى 12 ساعة', '24 إلى 48 ساعة', '7 إلى 14 يوم'],
+          ans: 2,
+          exp: 'بالملزمة: arterial infarct in solid organ will soon become pale (24 to 48 hours).'
+        },
+        {
+          q: 'Occlusion of the proximal left anterior descending (LAD) coronary artery produces an anterior MI with significant Q waves and T wave inversions in which ECG leads?',
+          tr: 'انسداد الجزء القريب من شريان LAD يسبب احتشاء أمامي مع موجات Q وانقلاب T في أي أقطاب تخطيط قلب؟',
+          opts: ['II, III, and aVF', 'I, V2, V3, and V4', 'aVR and V1 only', 'V5 and V6 only'],
+          trOpts: ['II, III, aVF', 'I, V2, V3, V4', 'aVR و V1 فقط', 'V5 و V6 فقط'],
+          ans: 1,
+          exp: 'موجودة بصورة تخطيط القلب بالصفحة 5: Significant Q waves and T wave inversions in leads I, V2, V3 and V4.'
+        },
+        {
+          q: 'Which of the following settings is NOT associated with a Red (Haemorrhagic) infarct?',
+          tr: 'أي من الحالات التالية لا ترتبط بالاحتشاء الأحمر (النزفي)؟',
+          opts: ['Venous occlusion (e.g., ovarian torsion)', 'Loose tissues (e.g., lung)', 'Double circulation (e.g., small intestine)', 'Arterial occlusion in the spleen'],
+          trOpts: ['انسداد وريدي (التواء المبيض)', 'أنسجة رخوة (الرئة)', 'تروية مزدوجة (الأمعاء الدقيقة)', 'انسداد شرياني بالطحال'],
+          ans: 3,
+          exp: 'الطحال عضو صلب فيصير بيه White infarct، أما الباقي فهي حالات الـ Red infarct.'
+        },
+        {
+          q: 'A septic infarct containing cavitary abscesses can develop via:',
+          tr: 'الاحتشاء المتعفن (Septic infarct) المحتوي على خراجات متكهفة يمكن أن ينشأ عبر:',
+          opts: ['Organisms already present in tissue (e.g., bacterial pneumonia) or bacteremic seeding', 'Pure local vasospasm without bacteria', 'Sterile fat globules', 'HDL deficiency'],
+          trOpts: ['بكتيريا موجودة مسبقاً بالنسيج (مثل التهاب الرئة البكتيري) أو زرع بكتيري بالدم', 'تشنج وعائي نقي بدون بكتيريا', 'قطرات دهن معقمة', 'نقص HDL'],
+          ans: 0,
+          exp: 'الطريقتين بالملزمة: بكتيريا موجودة قبل الاحتشاء أو Bacteremic seeding لحواف الاحتشاء.'
+        },
+        {
+          q: 'Grossly, all infarcts tend to be wedge-shaped with the:',
+          tr: 'عيانياً، كل حالات الاحتشاء تميل لأن تكون وتدية الشكل (wedge-shaped) بحيث يكون:',
+          opts: ['Apex at the external surface and base at the occluded vessel', 'Apex pointing toward the focus of vascular occlusion and base at the external aspect of the organ', 'Shape completely circular in all organs', 'Demarcation sharpest within the first 10 minutes'],
+          trOpts: ['القمة على السطح الخارجي والقاعدة عند الوعاء المسدود', 'القمة باتجاه مكان الانسداد الوعائي والقاعدة على السطح الخارجي للعضو', 'الشكل دائري تماماً بكل الأعضاء', 'الحدود بأوضح شكل خلال أول 10 دقائق'],
+          ans: 1,
+          exp: 'احفظها مثل المثلث: القمة (Apex) يم الانسداد، والقاعدة (Base) على السطح الخارجي للعضو.'
+        },
+        {
+          q: 'During the gross evolution of an infarct, after the first few hours vs during the next 24 hours:',
+          tr: 'في التطور العياني للاحتشاء، بعد الساعات الأولى مقارنةً بالـ 24 ساعة التالية:',
+          opts: ['Initially sharply defined, then fades after 24 hours', 'Initially poorly defined/darker/firmer, then better demarcated with more intense color changes in 24 hours', 'Always liquefied within 2 hours', 'No gross changes occur until 1 week'],
+          trOpts: ['بالبداية حاد الحدود ثم يبهت بعد 24 ساعة', 'بالبداية غير واضح الحدود وأغمق وأصلب، ثم تتوضح الحدود ويشتد اللون خلال 24 ساعة', 'يتميع دائماً خلال ساعتين', 'لا تغيرات عيانية قبل أسبوع'],
+          ans: 1,
+          exp: 'نصاً من الصفحة 6: بعد ساعات قليلة poorly defined, slightly darker and firmer، وخلال 24 ساعة تصير better defined.'
+        },
+        {
+          q: 'Thrombosis is defined as the pathologic counterpart of hemostasis, involving blood clot formation within:',
+          tr: 'يُعرّف التخثر (Thrombosis) بأنه النظير المرضي للـ Hemostasis، ويتضمن تكوين خثرة داخل:',
+          opts: ['Extravascular tissue spaces', 'Intact blood vessels', 'Lymphatic nodes', 'Alveolar spaces'],
+          trOpts: ['المساحات النسيجية خارج الأوعية', 'الأوعية الدموية السليمة (Intact blood vessels)', 'العقد اللمفاوية', 'الحويصلات الهوائية'],
+          ans: 1,
+          exp: 'الفرق الأساسي: الـ Thrombosis هو تكون خثرة داخل أوعية دموية سليمة (Intact blood vessels).'
+        },
+        {
+          q: 'According to the diagram in the lecture, endothelial Nitric Oxide (NO) exerts which effect on platelets?',
+          tr: 'حسب المخطط بالمحاضرة، أوكسيد النيتريك (NO) من البطانة يمارس أي تأثير على الصفيحات الدموية؟',
+          opts: ['Increases aggregation and adhesion', 'Decreases aggregation, decreases release of mediators, and decreases adhesion', 'Increases cytokine release', 'Triggers fibrin polymerization'],
+          trOpts: ['يزيد التجمع والالتصاق', 'يقلل التجمع، يقلل تحرر الوسائط، ويقلل الالتصاق', 'يزيد تحرر السايتوكاينات', 'يحفز بلمرة الفايبرين'],
+          ans: 1,
+          exp: 'الـ NO مضاد للتخثر: يقلل aggregation, release of mediators, adhesion للصفيحات، ويزيد apoptosis للخلايا الالتهابية.'
+        },
+        {
+          q: 'The three most common sites for arterial thrombi, in DECREASING order of frequency, are:',
+          tr: 'أكثر 3 مواقع شيوعاً للخثرات الشريانية، بترتيب تنازلي حسب التكرار، هي:',
+          opts: ['Femoral, cerebral, coronary', 'Coronary, cerebral, femoral', 'Cerebral, pulmonary, renal', 'Aorta, saphenous, iliac'],
+          trOpts: ['فخذي، دماغي، تاجي', 'تاجي، دماغي، فخذي (Coronary, cerebral, femoral)', 'دماغي، رئوي، كلوي', 'أبهر، صافن، حرقفي'],
+          ans: 1,
+          exp: 'الترتيب التنازلي مهم جداً: Coronary > Cerebral > Femoral.'
+        },
+        {
+          q: 'Venous thrombi (phlebothrombosis) are called "red or stasis thrombi" because they:',
+          tr: 'الخثرات الوريدية تُسمى "خثرات حمراء أو ركودية" لأنها:',
+          opts: ['Contain more enmeshed red blood cells and relatively few platelets', 'Occur only in arterial bifurcations', 'Are composed exclusively of fibrin', 'Contain bacterial colonies'],
+          trOpts: ['تحتوي كريات دم حمراء أكثر وصفيحات أقل نسبياً', 'تحدث فقط بتفرعات الشرايين', 'مكونة من الفايبرين حصراً', 'تحتوي مستعمرات بكتيرية'],
+          ans: 0,
+          exp: 'بسبب بطء الجريان الوريدي (stasis)، تنحصر RBCs أكثر مع صفيحات أقل فتكون حمراء (Red/Stasis thrombi).'
+        },
+        {
+          q: 'Which statement accurately distinguishes superficial venous thrombosis from deep venous thrombosis (DVT)?',
+          tr: 'أي عبارة تميّز بدقة بين الخثار الوريدي السطحي والخثار الوريدي العميق (DVT)؟',
+          opts: ['Superficial thrombi frequently embolize to the lungs', 'Superficial thrombi occur in saphenous veins with varicosities, rarely embolize, and predispose to varicose ulcers', 'DVTs are always symptomatic and never offset by collaterals', 'DVTs occur exclusively below the ankle'],
+          trOpts: ['السطحية غالباً تطير للرئة', 'السطحية تصير بالوريد الصافن مع الدوالي، نادراً ما تطير، وتهيئ لقرح الدوالي', 'الـ DVT دائماً بأعراض ولا تعوضها أوعية جانبية', 'الـ DVT تصير تحت الكاحل فقط'],
+          ans: 1,
+          exp: 'السطحية بالـ Saphenous veins نادراً ما تسوي PE، بينما الـ DVT (عند أو فوق الركبة) هي الخطيرة و50% بدون أعراض.'
+        },
+        {
+          q: 'Approximately what percentage of deep venous thromboses (DVTs) are asymptomatic and recognized only in retrospect after embolization?',
+          tr: 'تقريباً ما نسبة حالات الـ DVT التي تكون بدون أعراض وتُكتشف فقط بأثر رجعي بعد حدوث الجلطة الرئوية؟',
+          opts: ['10%', '25%', '50%', '90%'],
+          trOpts: ['10%', '25%', '50%', '90%'],
+          ans: 2,
+          exp: 'رقم مهم بالصفحة 7: DVTs are asymptomatic in approximately 50% of cases.'
+        },
+        {
+          q: 'Atherosclerosis is promoted by which lipoprotein without adequate removal by which functional lipoprotein?',
+          tr: 'يتحفز تصلب الشرايين بواسطة أي بروتين دهني مع عدم كفاية إزالته بواسطة أي بروتين دهني وظيفي؟',
+          opts: ['Promoted by HDL; removed by LDL', 'Promoted by LDL; removed by functional HDL', 'Promoted by albumin; removed by fibrinogen', 'Promoted by mucin; removed by nitric oxide'],
+          trOpts: ['يحفزه HDL ويزيله LDL', 'يحفزه LDL ويزيله HDL الوظيفي', 'يحفزه الألبومين ويزيله الفايبرينوجين', 'يحفزه الميوسين ويزيله NO'],
+          ans: 1,
+          exp: 'الـ LDL هو اللي يراكم الكوليسترول والدهون بالماكروفيج، والـ HDL هو اللي ينظفها.'
+        },
+        {
+          q: 'In an atheromatous plaque, the "atheroma" (lump of gruel) nearest the lumen is composed primarily of:',
+          tr: 'في لويحة تصلب الشرايين، الـ Atheroma الأقرب لتجويف الشريان تتكون أساساً من:',
+          opts: ['Calcified bone trabeculae', 'Macrophages (soft, flaky yellowish material)', 'Red blood cell casts', 'Smooth muscle only'],
+          trOpts: ['عظم متكلس', 'خلايا بلعمية Macrophages (مادة صفراء طرية متقشرة)', 'قوالب كريات حمراء', 'عضلات ملساء فقط'],
+          ans: 1,
+          exp: 'المكون الأول للويحة هو الـ Atheroma (macrophages nearest the lumen)، وتحتها cholesterol crystals، وبالقاعدة الخارجية calcification.'
+        },
+        {
+          q: 'In the atherosclerosis timeline, fibrous plaque (smooth muscle and collagen) and complicated lesion/rupture (thrombosis, hematoma) typically occur from the:',
+          tr: 'في التسلسل الزمني لتصلب الشرايين، اللويحة الليفية والآفة المعقدة/التمزق (التخثر والنزف) تحدث عادةً بدءاً من:',
+          opts: ['First decade', 'Second decade', 'Third decade', 'Fourth decade'],
+          trOpts: ['العقد الأول', 'العقد الثاني', 'العقد الثالث', 'العقد الرابع'],
+          ans: 3,
+          exp: 'العقد الأول والثالث: نمو بالدهون (Foam cells → Fatty streak → Atheroma). العقد الرابع: Fibrous plaque و Rupture/Thrombosis.'
+        },
+        {
+          q: 'Which two cell types are the MOST vulnerable to ischaemia due to their high metabolic demands?',
+          tr: 'أي نوعين من الخلايا هما الأكثر حساسية لنقص التروية بسبب ارتفاع احتياجهما الأيضي؟',
+          opts: ['Fibroblasts and adipocytes', 'Cardiac myocytes and cerebral neurons', 'Squamous epithelial cells and chondrocytes', 'Smooth muscle cells and osteocytes'],
+          trOpts: ['الأرومات الليفية والخلايا الدهنية', 'خلايا عضلة القلب وخلايا الدماغ العصبية', 'الخلايا الحرشفية والغضروفية', 'العضلات الملساء وخلايا العظم'],
+          ans: 1,
+          exp: 'بالصفحة 9: cardiac myocytes and cerebral neurons are the most vulnerable.'
+        }
+      ];
+
+      const userAnswers = {}; // index -> chosenOptionIndex
+      let reviewWrongOnly = false;
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const quizAnsweredBadge = document.getElementById('quizAnsweredBadge');
+      const quizWrongBadge = document.getElementById('quizWrongBadge');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const reviewWrongBtn = document.getElementById('reviewWrongBtn');
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+
+      function updateQuizStats() {
+        let correct = 0;
+        let answered = 0;
+        let wrong = 0;
+        Object.keys(userAnswers).forEach(function (idx) {
+          answered++;
+          if (userAnswers[idx] === mcqs[idx].ans) correct++;
+          else wrong++;
+        });
+        quizScoreBadge.textContent = '🏆 الدرجة: ' + correct + ' / ' + mcqs.length;
+        quizAnsweredBadge.textContent = '📌 المحلولة: ' + answered + ' / ' + mcqs.length;
+        quizWrongBadge.textContent = '❌ الأخطاء: ' + wrong;
+        quizProgressFill.style.width = ((answered / mcqs.length) * 100) + '%';
+      }
+
+      function renderQuiz() {
+        quizContainer.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        let shownCount = 0;
+
+        mcqs.forEach(function (item, idx) {
+          const chosen = userAnswers[idx];
+          const isAnswered = chosen !== undefined;
+          const isWrong = isAnswered && chosen !== item.ans;
+
+          if (reviewWrongOnly && !isWrong) return;
+          shownCount++;
+
+          const card = document.createElement('div');
+          card.className = 'q-card';
+
+          const trHtml =
+            '<strong>الترجمة:</strong> ' + item.tr + '<br>' +
+            '<div style="margin-top:6px;display:grid;gap:4px;">' +
+              item.trOpts.map(function (t, i) { return '<span><strong>' + letters[i] + ')</strong> ' + t + '</span>'; }).join('') +
+            '</div>';
+
+          let optsHtml = '';
+          item.opts.forEach(function (optText, optIdx) {
+            let cls = 'opt-btn';
+            if (isAnswered) {
+              if (optIdx === item.ans) cls += ' correct';
+              else if (optIdx === chosen) cls += ' wrong';
+            }
+            optsHtml +=
+              '<button type="button" class="' + cls + '" data-q="' + idx + '" data-opt="' + optIdx + '"' + (isAnswered ? ' disabled' : '') + '>' +
+                '<span class="opt-letter">' + letters[optIdx] + '.</span>' +
+                '<span>' + optText + '</span>' +
+              '</button>';
+          });
+
+          card.innerHTML =
+            '<div class="q-top">' +
+              '<span class="q-num">السؤال ' + (idx + 1) + ' من ' + mcqs.length + '</span>' +
+              '<button type="button" class="btn btn-sm tr-toggle-btn">🌐 ترجمة السؤال</button>' +
+            '</div>' +
+            '<div class="q-stem">' + item.q + '</div>' +
+            '<div class="q-translation">' + trHtml + '</div>' +
+            '<div class="q-options">' + optsHtml + '</div>' +
+            '<div class="q-explanation ' + (isAnswered ? 'show' : '') + '">' +
+              '<strong>💡 الشرح بالعراقي:</strong> ' + item.exp +
+            '</div>';
+
+          // Translation toggle
+          const trBtn = card.querySelector('.tr-toggle-btn');
+          const trBox = card.querySelector('.q-translation');
+          trBtn.addEventListener('click', function () {
+            const shown = trBox.classList.toggle('show');
+            trBtn.textContent = shown ? '🙈 إخفاء الترجمة' : '🌐 ترجمة السؤال';
+          });
+
+          // Option click handlers
+          card.querySelectorAll('.opt-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (userAnswers[idx] !== undefined) return;
+              userAnswers[idx] = Number(btn.getAttribute('data-opt'));
+              updateQuizStats();
+              renderQuiz();
+            });
+          });
+
+          quizContainer.appendChild(card);
+        });
+
+        if (shownCount === 0) {
+          quizContainer.innerHTML = '<div class="empty-state">🎉 ممتاز! لا توجد أخطاء حالياً للمراجعة. اضغط على "عرض كل الأسئلة" للعودة.</div>';
+        }
+      }
+
+      reviewWrongBtn.addEventListener('click', function () {
+        reviewWrongOnly = !reviewWrongOnly;
+        reviewWrongBtn.textContent = reviewWrongOnly ? '📋 عرض كل الأسئلة (40)' : '🔍 مراجعة الأخطاء فقط';
+        renderQuiz();
+      });
+
+      resetQuizBtn.addEventListener('click', function () {
+        Object.keys(userAnswers).forEach(function (k) { delete userAnswers[k]; });
+        reviewWrongOnly = false;
+        reviewWrongBtn.textContent = '🔍 مراجعة الأخطاء فقط';
+        updateQuizStats();
+        renderQuiz();
+      });
+
+      updateQuizStats();
+      renderQuiz();
+
+      /* ----------------------------------------------------------------------
+         6. STANDALONE SINGLE-FILE HTML DOWNLOAD AS "p7.html"
+         ---------------------------------------------------------------------- */
+      document.getElementById('downloadBtn').addEventListener('click', function () {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          // Reset dynamic containers in clone so downloaded file boots cleanly
+          const fcClone = clone.querySelector('#fcGrid');
+          if (fcClone) fcClone.innerHTML = '';
+          const quizClone = clone.querySelector('#quizContainer');
+          if (quizClone) quizClone.innerHTML = '';
+          const searchClone = clone.querySelector('#moduleSearch');
+          if (searchClone) searchClone.value = '';
+
+          const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'p7.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        } catch (err) {
+          console.error('Download failed:', err);
+        }
+      });
+    })();
+  </script>
+
+</body></html>

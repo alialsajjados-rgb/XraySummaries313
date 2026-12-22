@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Haemodynamic Disorders | مستودع الملخصات - علي السجاد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & THEMES (DARK DEFAULT / LIGHT TOGGLE)
+       ========================================================= */
+    :root, [data-theme="dark"] {
+      --bg-body: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --bg-card-alt: #1c2740;
+      --bg-header: rgba(9, 14, 26, 0.92);
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-red: #ef4444;
+      --term-bg: rgba(56, 189, 248, 0.14);
+      --term-text: #7dd3fc;
+      --term-border: rgba(56, 189, 248, 0.32);
+      --trap-bg: rgba(244, 63, 94, 0.11);
+      --trap-border: rgba(244, 63, 94, 0.45);
+      --trap-title: #fda4af;
+      --mnem-bg: rgba(16, 185, 129, 0.11);
+      --mnem-border: rgba(16, 185, 129, 0.45);
+      --mnem-title: #6ee7b7;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --svg-bg: #0c1324;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-color: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-cyan: #0891b2;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-red: #dc2626;
+      --term-bg: rgba(2, 132, 199, 0.1);
+      --term-text: #0369a1;
+      --term-border: rgba(2, 132, 199, 0.28);
+      --trap-bg: rgba(225, 29, 72, 0.08);
+      --trap-border: rgba(225, 29, 72, 0.4);
+      --trap-title: #be123c;
+      --mnem-bg: rgba(5, 150, 105, 0.08);
+      --mnem-border: rgba(5, 150, 105, 0.4);
+      --mnem-title: #047857;
+      --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.1);
+      --svg-bg: #0f172a;
+    }
+
+    /* =========================================================
+       BASE & TYPOGRAPHY
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en, .term {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .term {
+      display: inline-block;
+      background: var(--term-bg);
+      color: var(--term-text);
+      border: 1px solid var(--term-border);
+      padding: 0.05rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-weight: 600;
+      margin: 0 0.15rem;
+      vertical-align: baseline;
+    }
+
+    /* =========================================================
+       STICKY TOP HEADER
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.65rem 1rem;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.85rem;
+    }
+
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      letter-spacing: 0.2px;
+    }
+
+    .author-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .lecturer-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 40px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      border-color: transparent;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* =========================================================
+       HERO & NAVIGATION TABS
+       ========================================================= */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 820px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      background: var(--bg-surface);
+      padding: 0.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.75rem 0.6rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 48px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-alt);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       SECTION 1: ILLUSTRATED STUDY CARDS
+       ========================================================= */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .study-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .card-num {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .card-title-wrap h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .card-title-wrap .en-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .card-list li {
+      position: relative;
+      padding-right: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .card-list li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0.05rem;
+      color: var(--accent-blue);
+      font-size: 0.72rem;
+    }
+
+    .card-list li strong {
+      color: var(--text-primary);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.2rem;
+    }
+
+    .mini-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-box h4 {
+      color: var(--accent-cyan);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .trap-box {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      border-right: 4px solid var(--accent-rose);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .trap-box .box-label {
+      color: var(--trap-title);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .mnem-box {
+      background: var(--mnem-bg);
+      border: 1px solid var(--mnem-border);
+      border-right: 4px solid var(--accent-emerald);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .mnem-box .box-label {
+      color: var(--mnem-title);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-visual {
+      background: var(--svg-bg);
+      border-right: 1px solid var(--border-color);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .card-visual svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: center;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* =========================================================
+       SECTION 2: HIGH-YIELD SUMMARY & TABLES
+       ========================================================= */
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 1.5rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .section-heading:first-child {
+      margin-top: 0;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .num-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease;
+    }
+
+    .num-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+    }
+
+    .num-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      direction: ltr;
+    }
+
+    .num-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.2rem;
+    }
+
+    .num-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.92rem;
+    }
+
+    table.comp-table th {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(79, 70, 229, 0.22));
+      color: var(--text-primary);
+      font-weight: 800;
+      text-align: right;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.comp-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.comp-table tr:hover td {
+      background: var(--bg-card-alt);
+    }
+
+    .algo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .algo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .algo-step {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .algo-arrow {
+      text-align: center;
+      color: var(--accent-blue);
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin: 0.25rem 0;
+    }
+
+    /* =========================================================
+       SECTION 3: FLASHCARDS (3D FLIP)
+       ========================================================= */
+    .fc-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .fc-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+    }
+
+    .fc-scene {
+      width: 100%;
+      min-height: 300px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card-alt));
+      border: 2px solid var(--border-strong);
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+      border: 2px solid var(--accent-emerald);
+      transform: rotateY(180deg);
+    }
+
+    .fc-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--term-bg);
+      color: var(--term-text);
+    }
+
+    .fc-en {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      direction: ltr;
+    }
+
+    .fc-ar-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .fc-answer {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.75;
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    /* =========================================================
+       SECTION 4: 40 MCQ QUIZ
+       ========================================================= */
+    .quiz-dashboard {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stat-pill {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .q-stem {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .q-trans-box {
+      display: none;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .q-trans-box.show {
+      display: block;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .q-opt {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-height: 46px;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-opt.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .q-opt.wrong {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .q-opt-letter {
+      font-weight: 800;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .q-rationale {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--mnem-bg);
+      border: 1px solid var(--mnem-border);
+      border-right: 4px solid var(--accent-emerald);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .q-rationale.show {
+      display: block;
+    }
+
+    .q-rationale.is-wrong {
+      background: var(--trap-bg);
+      border-color: var(--trap-border);
+      border-right-color: var(--accent-rose);
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 1.75rem 1rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-prayer {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 960px) {
+      .study-card {
+        grid-template-columns: 1fr;
+      }
+      .card-visual {
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .tabs-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-group, .header-actions {
+        justify-content: center;
+      }
+      .card-content {
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= STICKY TOP HEADER ================= -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="repo-badge">📚 مستودع الملخصات</span>
+        <span class="author-text">تم الإعداد بواسطة علي السجاد</span>
+        <span class="lecturer-pill">المحاضر: الدكتور كريم الجشعمي</span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn" type="button" onclick="toggleTheme()">☀️ الوضع النهاري</button>
+        <button id="downloadHtmlBtn" class="btn btn-primary" type="button" onclick="downloadStandaloneHTML()">⬇️ تحميل ملف HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= HERO BANNER ================= -->
+    <section class="hero-banner">
+      <span class="hero-tag en">Introduction to General (Basic) Pathology • Lecture 6</span>
+      <h1 class="hero-title">اضطرابات ديناميكية الدم — <span class="en">Haemodynamic Disorders</span></h1>
+      <p class="hero-sub">ملخص تفاعلي شامل 100% لمحاضرة الدكتور كريم الجشعمي باللهجة العراقية المركزة، مع 11 رسمة طبية بطابع 3D، جداول المقارنات، 22 بطاقة حفظ، واختبار أكاديمي من 40 سؤال MCQ.</p>
+    </section>
+
+    <!-- ================= NAVIGATION TABS ================= -->
+    <nav class="tabs-bar" aria-label="أقسام المحاضرة">
+      <button class="tab-btn active" type="button" data-tab="tab-study" onclick="switchTab('tab-study', this)">🩺 الشرح المصوّر</button>
+      <button class="tab-btn" type="button" data-tab="tab-summary" onclick="switchTab('tab-summary', this)">📊 الزبدة والمقارنات</button>
+      <button class="tab-btn" type="button" data-tab="tab-flashcards" onclick="switchTab('tab-flashcards', this)">🃏 بطاقات الحفظ (22)</button>
+      <button class="tab-btn" type="button" data-tab="tab-quiz" onclick="switchTab('tab-quiz', this)">📝 اختبار 40 MCQ</button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: ILLUSTRATED STUDY CARDS (11 CARDS + 11 3D SVGs)
+         ========================================================= -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="cards-stack">
+
+        <!-- CARD 1 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">1</div>
+              <div class="card-title-wrap">
+                <h2>أهداف المحاضرة وتوزيع سوائل الجسم</h2>
+                <span class="en-sub">Objectives &amp; Body Water Distribution</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>أهداف المحاضرة (<span class="term">Objectives</span>):</strong> (1) فهم أسباب وآلية وشكل الوذمة <span class="term">Edema</span>، (2) أسباب وآلية <span class="term">Hyperemia</span> و <span class="term">Congestion</span>، (3) الاحتقان الوريدي المزمن <span class="term">Chronic Passive Venous Congestion</span> بالأعضاء، (4) أسباب وتصنيف وأهمية النزف <span class="term">Haemorrhage</span>.</li>
+              <li><strong>ماء الجسم الكلي (<span class="term">Total Body Water - TBW</span>):</strong> يشكل تقريباً <strong>60%</strong> من وزن الجسم الصافي (<span class="term">lean body weight</span>) يعني حوالي <strong>42 لتر</strong>.</li>
+              <li><strong>داخل الخلايا (<span class="term">Intracellular Fluid - ICF</span>):</strong> يشكل <strong>ثلثي (2/3)</strong> ماء الجسم، يعني <strong>40%</strong> من وزن الجسم (<strong>28 لتر</strong>).</li>
+              <li><strong>خارج الخلايا (<span class="term">Extracellular Fluid - ECF</span>):</strong> يشكل الثلث الباقي <strong>20%</strong> من وزن الجسم (<strong>14 لتر</strong>)، وينقسم إلى:
+                <br>• السائل الخلالي <span class="term">Interstitial Fluid (ISF)</span>: <strong>15%</strong> (<strong>10 لتر</strong>) بين الخلايا.
+                <br>• السائل داخل الأوعية / البلازما <span class="term">Intravascular Fluid (IVF) / Blood Plasma</span>: فقط <strong>5%</strong> (<strong>4 لتر</strong>).
+              </li>
+            </ul>
+            <div class="mnem-box">
+              <span class="box-label">💡 ربط سريع للحفظ (قاعدة 60-40-20):</span>
+              احفظها بالتسلسل: <strong>60%</strong> كل المي (42L) = <strong>40%</strong> داخل الخلايا (28L) + <strong>20%</strong> خارج الخلايا (14L) واللي ينقسم إلى <strong>15%</strong> خلالي (10L) + <strong>5%</strong> بلازما (4L).
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Body Water Compartments">
+              <defs>
+                <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"></stop><stop offset="100%" stop-color="#1e293b"></stop></linearGradient>
+                <linearGradient id="icfGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0369a1"></stop><stop offset="50%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0284c7"></stop></linearGradient>
+                <linearGradient id="isfGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#047857"></stop><stop offset="50%" stop-color="#34d399"></stop><stop offset="100%" stop-color="#059669"></stop></linearGradient>
+                <linearGradient id="ivfGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#be123c"></stop><stop offset="50%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#e11d48"></stop></linearGradient>
+                <filter id="sh1" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="url(#bg1)"></rect>
+              <text x="210" y="28" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="14" font-weight="800" text-anchor="middle">Total Body Water = 60% BW (42 L)</text>
+              <!-- 3D Cylinder Base -->
+              <g filter="url(#sh1)">
+                <!-- ICF 40% -->
+                <path d="M70,130 L70,240 A75,18 0 0,0 220,240 L220,130 Z" fill="url(#icfGrad)"></path>
+                <ellipse cx="145" cy="130" rx="75" ry="18" fill="#7dd3fc" opacity="0.9"></ellipse>
+                <!-- ISF 15% -->
+                <path d="M70,85 L70,130 A75,18 0 0,0 220,130 L220,85 Z" fill="url(#isfGrad)"></path>
+                <ellipse cx="145" cy="85" rx="75" ry="18" fill="#6ee7b7" opacity="0.9"></ellipse>
+                <!-- IVF 5% -->
+                <path d="M70,60 L70,85 A75,18 0 0,0 220,85 L220,60 Z" fill="url(#ivfGrad)"></path>
+                <ellipse cx="145" cy="60" rx="75" ry="18" fill="#fda4af" opacity="0.95"></ellipse>
+                <!-- Glass specular highlight -->
+                <rect x="88" y="64" width="16" height="175" rx="8" fill="#ffffff" opacity="0.22"></rect>
+              </g>
+              <!-- Labels -->
+              <line x1="220" y1="72" x2="250" y2="72" stroke="#fb7185" stroke-width="2"></line>
+              <text x="256" y="69" fill="#fda4af" font-family="Inter,sans-serif" font-size="12" font-weight="800">IVF (Plasma): 5% (4L)</text>
+              <text x="256" y="84" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10">Part of ECF</text>
+
+              <line x1="220" y1="108" x2="250" y2="108" stroke="#34d399" stroke-width="2"></line>
+              <text x="256" y="105" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="12" font-weight="800">ISF (Interstitial): 15% (10L)</text>
+              <text x="256" y="120" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10">ECF Total = 20% (14L)</text>
+
+              <line x1="220" y1="185" x2="250" y2="185" stroke="#38bdf8" stroke-width="2"></line>
+              <text x="256" y="182" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="12" font-weight="800">ICF (Intracellular): 40%</text>
+              <text x="256" y="198" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="700">(28 L — Two-thirds of TBW)</text>
+            </svg>
+            <span class="svg-caption">3D Fluid Compartments — 60% TBW (42L)</span>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">2</div>
+              <div class="card-title-wrap">
+                <h2>قوى ستارلنك وتبادل السوائل وتعريف الوذمة</h2>
+                <span class="en-sub">Capillary Fluid Exchange, Edema &amp; Anasarca</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li>حركة الماء والأملاح (المواد ذات الوزن الجزيئي القليل) بين الدم والـ <span class="term">interstitium</span> تتحكم بيها قوتين:
+                <br>• <strong>الضغط الهيدروستاتيكي الوعائي</strong> <span class="term">Vascular Hydrostatic Pressure (H.P.)</span>: يدفع السائل <strong>لخارج</strong> الوعاء.
+                <br>• <strong>الضغط الأزموزي الغرواني للبلازما</strong> <span class="term">Plasma Colloid Osmotic Pressure</span>: يسحب السائل <strong>لداخل</strong> الوعاء (بسبب البروتينات مثل الألبومين).
+              </li>
+              <li><strong>الأرقام المهمة جداً بالامتحان:</strong>
+                <br>• الطرف الشرياني <span class="term">Arteriolar end H.P.</span> = <strong>35 mmHg</strong> (أعلى من 25 → السائل يطلع بره).
+                <br>• الطرف الوريدي <span class="term">Venular end H.P.</span> = <strong>12–15 mmHg</strong> (أقل من 25 → السائل يرجع جوه).
+                <br>• الضغط الغرواني <span class="term">Plasma Colloid Osmotic Pressure</span> = <strong>25 mmHg</strong> (ثابت تقريباً).
+              </li>
+              <li><strong>التصريف اللمفاوي:</strong> كمية قليلة تبقى بالخلالي، تسحبها الأوعية اللمفاوية <span class="term">Lymphatic vessels</span> وترجعها للدم عبر <span class="term">Thoracic duct</span> ثم إلى <span class="term">Left subclavian vein</span>.</li>
+              <li><strong>الوذمة (<span class="term">Edema / Oedema</span>):</strong> زيادة غير طبيعية بالسائل الخلالي داخل الأنسجة، تصير لما خروج المي للأنسجة (أو تجاويف الجسم) يتجاوز قدرة التصريف اللمفاوي.</li>
+              <li><strong>الوذمة المعممة الشديدة (<span class="term">Anasarca</span>):</strong> وذمة شديدة وشاملة لكل الجسم مع تورم واسع بالأنسجة تحت الجلد (<span class="term">widespread subcutaneous tissue swelling</span>).</li>
+            </ul>
+            <div class="trap-box">
+              <span class="box-label">⚠️ لوفة امتحان (Exam Trap):</span>
+              اللمف يرجع للدم بالنهاية عن طريق <strong>Thoracic duct → Left subclavian vein</strong> (مو Right subclavian!).
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Capillary Bed Starling Forces">
+              <defs>
+                <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ef4444"></stop><stop offset="50%" stop-color="#a855f7"></stop><stop offset="100%" stop-color="#3b82f6"></stop>
+                </linearGradient>
+                <linearGradient id="lymphGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#34d399"></stop>
+                </linearGradient>
+                <filter id="sh2"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Lymphatic vessel top -->
+              <g filter="url(#sh2)">
+                <path d="M95,78 Q170,50 250,65 L370,48" fill="none" stroke="url(#lymphGrad)" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M95,78 Q170,50 250,65 L370,48" fill="none" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round" opacity="0.55"></path>
+                <polygon points="382,46 365,38 368,56" fill="#34d399"></polygon>
+              </g>
+              <text x="235" y="28" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Lymphatics → Thoracic Duct → Left Subclavian Vein</text>
+
+              <!-- 3D Capillary Tube -->
+              <g filter="url(#sh2)">
+                <rect x="30" y="175" width="360" height="54" rx="27" fill="url(#capGrad)"></rect>
+                <rect x="44" y="183" width="332" height="11" rx="5" fill="#ffffff" opacity="0.28"></rect>
+              </g>
+              <!-- Outflow Arrow (Arteriolar) -->
+              <path d="M95,172 L95,120" stroke="#f87171" stroke-width="7" stroke-linecap="round"></path>
+              <polygon points="95,106 83,124 107,124" fill="#f87171"></polygon>
+              <text x="95" y="98" fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">H.P. = 35 mmHg</text>
+
+              <!-- Inflow Arrow (Venular) -->
+              <path d="M325,112 L325,164" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"></path>
+              <polygon points="325,176 313,158 337,158" fill="#60a5fa"></polygon>
+              <text x="325" y="102" fill="#93c5fd" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Colloid OP = 25 mmHg</text>
+
+              <!-- Bottom Labels -->
+              <text x="85" y="254" fill="#fca5a5" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Arteriolar End</text>
+              <text x="210" y="254" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">CAPILLARY BED</text>
+              <text x="335" y="254" fill="#93c5fd" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Venular End</text>
+              <text x="335" y="270" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle">(H.P. = 12–15 mmHg)</text>
+            </svg>
+            <span class="svg-caption">3D Starling Forces &amp; Lymphatic Drainage</span>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">3</div>
+              <div class="card-title-wrap">
+                <h2>التصنيفات الفسلجية المرضية الخمسة للوذمة</h2>
+                <span class="en-sub">Pathophysiologic Categories of Edema (5 Main Groups)</span>
+              </div>
+            </div>
+            <div class="sub-grid">
+              <div class="mini-box">
+                <h4>1) زيادة الضغط الهيدروستاتيكي <span class="en">Increased Hydrostatic Pressure</span></h4>
+                • <strong>إعاقة العود الوريدي (<span class="en">Impaired venous return</span>):</strong> <span class="term">Congestive heart failure</span>، <span class="term">Constrictive pericarditis</span>، <span class="term">Ascites (liver cirrhosis)</span>، انسداد أو ضغط وريدي (<span class="term">Thrombosis</span>، <span class="term">External pressure e.g. mass</span>، قلة حركة الساقين مع التدلي الطويل <span class="term">Lower extremity inactivity with prolonged dependency</span>).<br>
+                • <strong>توسع الشرايين (<span class="en">Arteriolar dilation</span>):</strong> الحرارة <span class="term">Heat</span>، واضطراب عصبي هرموني <span class="term">Neurohumoral dysregulation</span>.
+              </div>
+              <div class="mini-box">
+                <h4>2) نقص الضغط الأزموزي <span class="en">Reduced Plasma Osmotic Pressure</span></h4>
+                بسبب نقص البروتين (<span class="term">Hypoproteinemia</span>):<br>
+                • <span class="term">Protein-losing glomerulopathies (Nephrotic syndrome)</span><br>
+                • <span class="term">Liver cirrhosis</span><br>
+                • <span class="term">Malnutrition</span><br>
+                • <span class="term">Protein-losing gastroenteropathy</span>
+              </div>
+              <div class="mini-box">
+                <h4>3) انسداد اللمف <span class="en">Lymphatic Obstruction</span></h4>
+                • التهابي <span class="term">Inflammatory</span><br>
+                • ورمي <span class="term">Neoplastic</span><br>
+                • بعد الجراحة <span class="term">Post-surgical</span><br>
+                • بعد الإشعاع <span class="term">Post-irradiation</span>
+              </div>
+              <div class="mini-box">
+                <h4>4) احتباس الصوديوم <span class="en">Sodium Retention</span></h4>
+                • أكل ملح هواي مع قصور كلوي <span class="term">Excessive salt intake with renal insufficiency</span>.<br>
+                • زيادة إعادة امتصاص الصوديوم بالأنابيب: بسبب <span class="term">Renal hypoperfusion</span> وزيادة <span class="term">Renin-Angiotensin-Aldosterone</span>.
+              </div>
+              <div class="mini-box">
+                <h4>5) الالتهاب <span class="en">Inflammation</span></h4>
+                • <span class="term">Acute inflammation</span><br>
+                • <span class="term">Chronic inflammation</span><br>
+                • تكوين أوعية جديدة <span class="term">Angiogenesis</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5 Categories of Edema 3D Hub">
+              <defs>
+                <radialGradient id="coreEdema" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop><stop offset="65%" stop-color="#0284c7"></stop><stop offset="100%" stop-color="#0c4a6e"></stop>
+                </radialGradient>
+                <filter id="sh3"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Spokes -->
+              <g stroke="#475569" stroke-width="2.5" stroke-dasharray="4 3">
+                <line x1="210" y1="145" x2="210" y2="48"></line>
+                <line x1="210" y1="145" x2="345" y2="92"></line>
+                <line x1="210" y1="145" x2="330" y2="232"></line>
+                <line x1="210" y1="145" x2="90" y2="232"></line>
+                <line x1="210" y1="145" x2="75" y2="92"></line>
+              </g>
+              <!-- Center 3D Sphere -->
+              <g filter="url(#sh3)">
+                <circle cx="210" cy="145" r="44" fill="url(#coreEdema)"></circle>
+                <ellipse cx="196" cy="128" rx="14" ry="8" fill="#fff" opacity="0.35" transform="rotate(-25 196 128)"></ellipse>
+                <text x="210" y="149" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="900" text-anchor="middle">EDEMA</text>
+              </g>
+              <!-- 5 Nodes -->
+              <g filter="url(#sh3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="132" y="20" width="156" height="36" rx="10" fill="#ef4444"></rect><text x="210" y="42" fill="#fff">1. ↑ Hydrostatic Pressure</text>
+                <rect x="275" y="74" width="132" height="38" rx="10" fill="#f59e0b"></rect><text x="341" y="97" fill="#fff">2. ↓ Osmotic (Albumin)</text>
+                <rect x="260" y="218" width="142" height="38" rx="10" fill="#10b981"></rect><text x="331" y="241" fill="#fff">3. Lymphatic Block</text>
+                <rect x="18" y="218" width="142" height="38" rx="10" fill="#8b5cf6"></rect><text x="89" y="241" fill="#fff">4. Sodium Retention</text>
+                <rect x="14" y="74" width="128" height="38" rx="10" fill="#ec4899"></rect><text x="78" y="97" fill="#fff">5. Inflammation</text>
+              </g>
+            </svg>
+            <span class="svg-caption">5 Pathophysiologic Mechanisms of Edema</span>
+          </div>
+        </article>
+
+        <!-- CARD 4 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">4</div>
+              <div class="card-title-wrap">
+                <h2>الفرق الجوهري بين الراشح والنضحة</h2>
+                <span class="en-sub">Transudate vs. Exudate</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>الراشح (<span class="term">Transudate</span>):</strong> وذمة سببها زيادة <span class="term">Hydrostatic pressure</span> أو نقص <span class="term">Plasma protein</span>. يكون سائل <strong>فقير بالبروتين (<span class="term">protein-poor fluid</span>)</strong>.</li>
+              <li>وين نشوف الـ <span class="term">Transudate</span>؟ بمرضى فشل القلب <span class="term">Heart failure</span>، فشل الكلى <span class="term">Renal failure</span>، فشل الكبد <span class="term">Hepatic failure</span>، وبعض حالات سوء التغذية <span class="term">Malnutrition</span>.</li>
+              <li><strong>النضحة (<span class="term">Exudate</span>):</strong> هي الوذمة الالتهابية (<span class="term">Inflammatory edema</span>)، وتكون سائل <strong>غني بالبروتين (<span class="term">protein-rich fluid</span>)</strong> ناتج عن زيادة نفاذية الأوعية (<span class="term">increased vascular permeability</span>)، ويحتوي على خلايا التهابية <span class="term">inflammatory cells</span> وبقايا أنسجة <span class="term">tissue debris</span>.</li>
+            </ul>
+            <div class="mnem-box">
+              <span class="box-label">💡 ربط سريع للحفظ:</span>
+              <strong>Ex</strong>udate = <strong>Ex</strong>tra protein &amp; cells (التهاب يوسع المسافات بين الخلايا فتعبر البروتينات وخلايا الدم البيض). أما <strong>Trans</strong>udate = بس مي صافي يعبر بالضغط!
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Transudate vs Exudate Test Tubes">
+              <defs>
+                <linearGradient id="transLiq" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"></stop><stop offset="50%" stop-color="#bae6fd" stop-opacity="0.9"></stop><stop offset="100%" stop-color="#0284c7" stop-opacity="0.7"></stop></linearGradient>
+                <linearGradient id="exudLiq" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d97706"></stop><stop offset="50%" stop-color="#fcd34d"></stop><stop offset="100%" stop-color="#b45309"></stop></linearGradient>
+                <filter id="sh4"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Left Tube: Transudate -->
+              <g filter="url(#sh4)">
+                <rect x="75" y="45" width="76" height="175" rx="38" fill="#1e293b" stroke="#64748b" stroke-width="2.5"></rect>
+                <path d="M77,105 L77,182 A36,36 0 0,0 149,182 L149,105 Z" fill="url(#transLiq)"></path>
+                <ellipse cx="113" cy="105" rx="36" ry="8" fill="#e0f2fe" opacity="0.8"></ellipse>
+                <rect x="86" y="60" width="9" height="135" rx="4" fill="#fff" opacity="0.25"></rect>
+              </g>
+              <text x="113" y="245" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">TRANSUDATE</text>
+              <text x="113" y="263" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">Clear • Protein-Poor</text>
+              <text x="113" y="277" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">(HF, Renal, Hepatic)</text>
+
+              <!-- Right Tube: Exudate -->
+              <g filter="url(#sh4)">
+                <rect x="269" y="45" width="76" height="175" rx="38" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"></rect>
+                <path d="M271,105 L271,182 A36,36 0 0,0 343,182 L343,105 Z" fill="url(#exudLiq)"></path>
+                <ellipse cx="307" cy="105" rx="36" ry="8" fill="#fef08a" opacity="0.85"></ellipse>
+                <!-- Leukocytes & Protein Debris inside Exudate -->
+                <circle cx="292" cy="138" r="6" fill="#fff" opacity="0.85"></circle><circle cx="318" cy="152" r="7" fill="#fef3c7" opacity="0.9"></circle>
+                <circle cx="302" cy="175" r="5" fill="#fff" opacity="0.8"></circle><circle cx="322" cy="190" r="6" fill="#fde68a"></circle>
+                <circle cx="288" cy="194" r="4" fill="#78350f" opacity="0.7"></circle>
+                <rect x="280" y="60" width="9" height="135" rx="4" fill="#fff" opacity="0.25"></rect>
+              </g>
+              <text x="307" y="245" fill="#fcd34d" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">EXUDATE</text>
+              <text x="307" y="263" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">Cloudy • Protein-Rich</text>
+              <text x="307" y="277" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">(Inflammation + Cells/Debris)</text>
+            </svg>
+            <span class="svg-caption">3D Comparison: Transudate vs. Exudate</span>
+          </div>
+        </article>
+
+        <!-- CARD 5 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">5</div>
+              <div class="card-title-wrap">
+                <h2>تفصيل آليات الوذمة (الضغط، الألبومين، والملح)</h2>
+                <span class="en-sub">Hydrostatic, Hypoalbuminemia &amp; Sodium/Water Retention</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>زيادة الضغط الهيدروستاتيكي (<span class="term">Increased Hydrostatic Pressure</span>):</strong>
+                <br>• <strong>موضعي (<span class="term">Regional</span>):</strong> انسداد وريدي بمكان واحد مثل <span class="term">Deep Venous Thrombosis (DVT)</span> بالساق → يسوي وذمة موضعية بنفس الساق (<span class="term">localized edema</span>).
+                <br>• <strong>معمم (<span class="term">Generalized</span>):</strong> مثل فشل القلب الاحتقاني <span class="term">Congestive Heart Failure</span> → يتجمع الدم بالجانب الوريدي → يسوي وذمة بكل الجسم (<span class="term">systemic edema</span>).
+              </li>
+              <li><strong>نقص الضغط الأزموزي (<span class="term">Reduced Plasma Osmotic Pressure</span>):</strong> البروتين الأساسي هو <strong>الألبومين (<span class="term">Albumin</span>)</strong>.
+                <br>• <strong>فقدان الألبومين:</strong> في <span class="term">Nephrotic syndrome</span> (الكبيبات الكلوية تصير تسرب بروتين <span class="term">leaky to protein</span>).
+                <br>• <strong>نقص تصنيع الألبومين:</strong> بأمراض الكبد الشديدة مثل <span class="term">Cirrhosis</span> وبسوء التغذية البروتيني <span class="term">Protein malnutrition</span>.
+                <br>• <strong>الحلقة المفرغة:</strong> نقص الضغط الأزموزي → المي يطلع للأنسجة → يقل حجم البلازما (<span class="term">plasma volume contraction</span>) → يقل الدم الواصل للكلية (<span class="term">↓ renal perfusion</span>) → يتفعل نظام <span class="term">Renin-Angiotensin-Aldosterone (RAAS)</span> → احتباس ملح وماء.
+              </li>
+              <li><strong>احتباس الصوديوم والماء (<span class="term">Sodium &amp; Water Retention</span>) كسبب أولي:</strong> زيادة الملح (والمي المجبور يلحكه) تسوي شغلتين سوية:
+                <br>1) تزيد الـ <span class="term">Hydrostatic pressure</span> (بسبب توسع حجم الدم).
+                <br>2) تقلل الـ <span class="term">Colloid osmotic pressure</span> (بسبب التخفيف <span class="term">dilution</span>).
+                <br>وتصير بأمراض الكلى الأولية أو الأمراض اللي تقلل تروية الكلية (أهمها <span class="term">Congestive Heart Failure</span> اللي يفعل الـ <span class="term">RAAS</span>).
+              </li>
+            </ul>
+            <div class="trap-box">
+              <span class="box-label">⚠️ لوفة امتحان قاتلة:</span>
+              ليش احتباس الملح والماء الناتج من الـ <span class="term">RAAS</span> ما يكدر يصلح نقص حجم البلازما بحالة نقص الألبومين؟ لأن <strong>العيب الأساسي (نقص بروتينات الدم <span class="term">low serum protein</span>) بعده موجود</strong>، فالمي المحتبس يرجع يطلع للخلالي ويزيد الوذمة!
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Hypoalbuminemia RAAS Cycle">
+              <defs>
+                <linearGradient id="stepR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"></stop><stop offset="100%" stop-color="#be123c"></stop></linearGradient>
+                <linearGradient id="stepB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <linearGradient id="stepA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"></stop><stop offset="100%" stop-color="#b45309"></stop></linearGradient>
+                <filter id="sh5"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <g filter="url(#sh5)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+                <rect x="85" y="18" width="250" height="36" rx="10" fill="url(#stepR)"></rect>
+                <text x="210" y="40" fill="#fff">↓ Albumin (Nephrotic / Cirrhosis)</text>
+
+                <path d="M210,54 L210,74" stroke="#94a3b8" stroke-width="3"></path><polygon points="210,79 204,70 216,70" fill="#94a3b8"></polygon>
+
+                <rect x="75" y="80" width="270" height="36" rx="10" fill="url(#stepB)"></rect>
+                <text x="210" y="102" fill="#fff">Fluid → Interstitium (↓ Plasma Volume)</text>
+
+                <path d="M210,116 L210,136" stroke="#94a3b8" stroke-width="3"></path><polygon points="210,141 204,132 216,132" fill="#94a3b8"></polygon>
+
+                <rect x="75" y="142" width="270" height="36" rx="10" fill="url(#stepA)"></rect>
+                <text x="210" y="164" fill="#fff">↓ Renal Perfusion → ↑ RAAS Activation</text>
+
+                <path d="M210,178 L210,198" stroke="#94a3b8" stroke-width="3"></path><polygon points="210,203 204,194 216,194" fill="#94a3b8"></polygon>
+
+                <rect x="55" y="204" width="310" height="42" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"></rect>
+                <text x="210" y="223" fill="#fda4af">Salt &amp; Water Retention → Worsens EDEMA</text>
+                <text x="210" y="238" fill="#cbd5e1" font-size="9.5">(Cannot fix plasma deficit while protein stays low!)</text>
+              </g>
+            </svg>
+            <span class="svg-caption">3D Vicious Cycle of Hypoalbuminemia &amp; RAAS</span>
+          </div>
+        </article>
+
+        <!-- CARD 6 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">6</div>
+              <div class="card-title-wrap">
+                <h2>هرمون ADH وانسداد الأوعية اللمفاوية</h2>
+                <span class="en-sub">Inappropriate ADH &amp; Lymphatic Obstruction (Lymphedema)</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>الزيادة غير المناسبة بهرمون <span class="term">ADH</span>:</strong> تؤدي إلى نقص صوديوم الدم (<span class="term">Hyponatremia</span>) ووذمة الدماغ (<span class="term">Cerebral edema</span>). نشوفها ويا: بعض الأورام الخبيثة (<span class="term">certain malignancies</span>)، أمراض الرئة (<span class="term">lung disorders</span>)، وأمراض الغدة النخامية (<span class="term">pituitary disorders</span>).</li>
+              <li><strong>انسداد اللمف (<span class="term">Lymphatic Obstruction</span>):</strong> يسبب وذمة لمفاوية <span class="term">Lymphedema</span> تكون عادةً <strong>موضعية (<span class="term">localized</span>)</strong>.</li>
+              <li><strong>أسباب الـ <span class="term">Lymphedema</span>:</strong> التهاب مزمن مع تليف (<span class="term">Chronic inflammation with fibrosis</span>)، أورام خبيثة غازية (<span class="term">Invasive malignant tumors</span>)، تمزق فيزيائي (<span class="term">Physical disruption</span>)، ضرر إشعاعي (<span class="term">Radiation damage</span>)، وبعض العوامل المعدية (<span class="term">Certain infectious agents</span>).</li>
+              <li><strong>مثال 1 — داء الفيلاريا (<span class="term">Filariasis</span>):</strong> طفيلي يسبب تليف واسع بالأوعية والعقد اللمفاوية الأربية (<span class="term">inguinal lymphatic and lymph node fibrosis</span>) → يؤدي لوذمة ضخمة بالأعضاء التناسلية الخارجية والأطراف السفلية وتسمى <strong>داء الفيل (<span class="term">Elephantiasis</span>)</strong>.</li>
+              <li><strong>مثال 2 — وذمة الذراع (<span class="term">Lymphedema of the arm</span>):</strong> وذمة شديدة بالأطراف العليا كمضاعفة لاستئصال أو إشعاع الثدي والعقد اللمفاوية الإبطية (<span class="term">surgical removal and/or irradiation of breast &amp; axillary lymph nodes</span>).</li>
+            </ul>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Obstructed Lymphatics and Lymphedema">
+              <defs>
+                <linearGradient id="lymCh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#065f46"></stop><stop offset="50%" stop-color="#34d399"></stop><stop offset="100%" stop-color="#047857"></stop></linearGradient>
+                <radialGradient id="blockG" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#a8a29e"></stop><stop offset="100%" stop-color="#44403c"></stop></radialGradient>
+                <filter id="sh6"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="210" y="28" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Obstructed Lymphatic Vessel → Lymphedema</text>
+              <!-- Swollen Lymphatic Vessel -->
+              <g filter="url(#sh6)">
+                <path d="M40,120 C120,120 150,70 215,90 C280,110 340,110 385,115 L385,150 C340,155 280,155 215,175 C150,195 120,145 40,145 Z" fill="url(#lymCh)" opacity="0.85"></path>
+                <!-- Obstruction Mass (Fibrosis/Tumor/Parasite) -->
+                <ellipse cx="220" cy="132" rx="34" ry="26" fill="url(#blockG)" stroke="#fca5a5" stroke-width="2"></ellipse>
+                <text x="220" y="136" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">BLOCK</text>
+              </g>
+              <!-- Trapped fluid droplets -->
+              <circle cx="90" cy="132" r="5" fill="#bae6fd"></circle><circle cx="120" cy="126" r="6" fill="#7dd3fc"></circle>
+              <circle cx="152" cy="142" r="7" fill="#38bdf8"></circle><circle cx="145" cy="116" r="5" fill="#bae6fd"></circle>
+              <!-- Two clinical boxes -->
+              <rect x="24" y="205" width="178" height="65" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.5"></rect>
+              <text x="113" y="226" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Filariasis (Parasite)</text>
+              <text x="113" y="244" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Inguinal fibrosis →</text>
+              <text x="113" y="259" fill="#fbbf24" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Elephantiasis (Legs/Genitalia)</text>
+
+              <rect x="218" y="205" width="178" height="65" rx="12" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"></rect>
+              <text x="307" y="226" fill="#fda4af" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Breast Surgery / Radiation</text>
+              <text x="307" y="244" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Axillary lymph nodes →</text>
+              <text x="307" y="259" fill="#fbbf24" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Arm Lymphedema</text>
+            </svg>
+            <span class="svg-caption">3D Lymphatic Obstruction &amp; Clinical Examples</span>
+          </div>
+        </article>
+
+        <!-- CARD 7 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">7</div>
+              <div class="card-title-wrap">
+                <h2>الشكل العياني للوذمة (الوذمة الانطباعية والجاذبية)</h2>
+                <span class="en-sub">Morphology of Edema: Dependent &amp; Pitting Edema</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>بالفحص العياني (<span class="term">Grossly</span>):</strong> الوذمة سهلة التمييز. أي عضو ممكن ينصاب، بس <strong>الأكثر شيوعاً</strong> هم ثلاثة: الأنسجة تحت الجلد <span class="term">Subcutaneous tissues</span>، الرئتين <span class="term">Lungs</span>، والدماغ <span class="term">Brain</span>.</li>
+              <li><strong>الوذمة المعتمدة على الجاذبية (<span class="term">Dependent Edema</span>):</strong> توزيع الوذمة تحت الجلد يتأثر بالجاذبية والمناطق ذات الضغط الهيدروستاتيكي العالي:
+                <br>• بالوقوف (<span class="term">standing</span>) → تتجمع بالساقين (<span class="term">legs</span>).
+                <br>• بالاستلقاء (<span class="term">recumbent</span>) → تتجمع بمنطقة العجز أسفل الظهر (<span class="term">sacrum</span>).
+              </li>
+              <li><strong>الوذمة الانطباعية (<span class="term">Pitting Edema</span>):</strong> لما تضغط بأصبعك على نسيج تحت الجلد بيه وذمة، الضغط يزيح السائل الخلالي ويترك حفرة (<span class="term">depression / pit</span>) واضحة.</li>
+            </ul>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Pitting Edema Demonstration">
+              <defs>
+                <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdba74"></stop><stop offset="100%" stop-color="#c2410c"></stop></linearGradient>
+                <linearGradient id="subcutG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0369a1" stop-opacity="0.75"></stop></linearGradient>
+                <linearGradient id="fingerG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fed7aa"></stop><stop offset="60%" stop-color="#fb923c"></stop><stop offset="100%" stop-color="#ea580c"></stop></linearGradient>
+                <filter id="sh7"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="210" y="28" fill="#fcd34d" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Pitting Edema (Finger Pressure Test)</text>
+              <!-- 3D Tissue with Pit -->
+              <g filter="url(#sh7)">
+                <!-- Fluid-filled Subcutaneous Layer -->
+                <path d="M40,145 Q150,145 180,175 Q210,202 240,175 Q270,145 380,145 L380,235 L40,235 Z" fill="url(#subcutG)"></path>
+                <!-- Skin Layer curving into a pit -->
+                <path d="M40,132 Q150,132 180,162 Q210,192 240,162 Q270,132 380,132 L380,148 Q270,148 240,178 Q210,206 180,178 Q150,148 40,148 Z" fill="url(#skinG)"></path>
+                <!-- 3D Finger Pressing Down -->
+                <rect x="190" y="45" width="40" height="122" rx="20" fill="url(#fingerG)"></rect>
+                <ellipse cx="210" cy="148" rx="12" ry="9" fill="#ffedd5" opacity="0.65"></ellipse>
+              </g>
+              <!-- Fluid displacement arrows -->
+              <path d="M165,195 L120,195" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"></path><polygon points="112,195 124,189 124,201" fill="#7dd3fc"></polygon>
+              <path d="M255,195 L300,195" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"></path><polygon points="308,195 296,189 296,201" fill="#7dd3fc"></polygon>
+              <text x="210" y="260" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Dependent Edema: Standing → Legs | Recumbent → Sacrum</text>
+              <text x="210" y="276" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Most Common Sites: Subcutaneous Tissues • Lungs • Brain</text>
+            </svg>
+            <span class="svg-caption">3D Pitting Edema &amp; Gravity Distribution</span>
+          </div>
+        </article>
+
+        <!-- CARD 8 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">8</div>
+              <div class="card-title-wrap">
+                <h2>التبيغ الفعّال (Hyperemia) والاحتقان السلبي (Congestion)</h2>
+                <span class="en-sub">Active Hyperemia vs. Passive Congestion</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>التبيغ (<span class="term">Hyperemia</span>):</strong> عملية <strong>فعّالة (<span class="term">Active process</span>)</strong> يصير بيها توسع بالشرايين (<span class="term">arteriolar dilation</span>) → يزيد تدفق الدم → النسيج يصير لونه <strong>أحمر (<span class="term">Erythema</span>)</strong> بسبب امتلاء الأوعية بدم مؤكسج (<span class="term">oxygenated blood</span>). أمثلة: الالتهاب <span class="term">inflammation</span>، والعضلات الهيكلية أثناء التمرين <span class="term">skeletal muscle during exercise</span>.</li>
+              <li><strong>أسباب الـ <span class="term">Hyperemia</span>:</strong>
+                <br>• آليات عصبية ودية (<span class="term">Sympathetic neurogenic mechanisms</span>): مثل احمرار الوجه بالخجل <span class="term">Blushing</span>.
+                <br>• إفراز مواد موسعة للأوعية (<span class="term">Release of vasoactive substances</span>): مثل التبيغ الفعال بالجلد لتبديد الحرارة الزائدة أثناء التمرين العضلي <span class="term">muscular exercise</span> والحمى <span class="term">febrile state</span>.
+              </li>
+              <li><strong>الاحتقان (<span class="term">Congestion</span>):</strong> عملية <strong>سلبية (<span class="term">Passive process</span>)</strong> ناتجة عن قلة خروج الدم من النسيج (<span class="term">reduced outflow of blood</span>). ممكن يكون جهازي (<span class="term">systemic</span> مثل فشل القلب) أو موضعي (<span class="term">local</span> مثل انسداد وريدي).</li>
+              <li><strong>لون الاحتقان:</strong> الأنسجة المحتقنة تاخذ لون <strong>أحمر مزرق داكن (<span class="term">dusky reddish-blue / Cyanosis</span>)</strong> بسبب ركود كريات الدم الحمراء وتراكم الهيموغلوبين غير المؤكسج (<span class="term">deoxygenated hemoglobin</span>).</li>
+            </ul>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Hyperemia vs Congestion Vessels">
+              <defs>
+                <linearGradient id="hypG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171"></stop><stop offset="50%" stop-color="#ef4444"></stop><stop offset="100%" stop-color="#991b1b"></stop></linearGradient>
+                <linearGradient id="conG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#818cf8"></stop><stop offset="50%" stop-color="#4c1d95"></stop><stop offset="100%" stop-color="#1e1b4b"></stop></linearGradient>
+                <filter id="sh8"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Left: Hyperemia -->
+              <g filter="url(#sh8)">
+                <rect x="24" y="65" width="172" height="72" rx="36" fill="url(#hypG)"></rect>
+                <rect x="42" y="75" width="136" height="12" rx="6" fill="#fff" opacity="0.28"></rect>
+                <circle cx="65" cy="105" r="10" fill="#fecaca"></circle><circle cx="110" cy="100" r="10" fill="#fecaca"></circle><circle cx="155" cy="106" r="10" fill="#fecaca"></circle>
+              </g>
+              <text x="110" y="46" fill="#fca5a5" font-family="Inter,sans-serif" font-size="13" font-weight="900" text-anchor="middle">HYPEREMIA (Active)</text>
+              <text x="110" y="162" fill="#f87171" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Arteriolar Dilation</text>
+              <text x="110" y="182" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">Bright Red (Erythema)</text>
+              <text x="110" y="200" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Oxygenated Blood</text>
+              <text x="110" y="218" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Exercise • Fever • Blushing</text>
+
+              <!-- Divider -->
+              <line x1="210" y1="30" x2="210" y2="265" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"></line>
+
+              <!-- Right: Congestion -->
+              <g filter="url(#sh8)">
+                <rect x="224" y="65" width="172" height="72" rx="36" fill="url(#conG)"></rect>
+                <rect x="242" y="75" width="136" height="12" rx="6" fill="#fff" opacity="0.18"></rect>
+                <!-- Sluggish RBC stasis -->
+                <circle cx="255" cy="104" r="9" fill="#9f1239"></circle><circle cx="272" cy="108" r="9" fill="#881337"></circle>
+                <circle cx="290" cy="100" r="9" fill="#9f1239"></circle><circle cx="308" cy="106" r="9" fill="#881337"></circle>
+                <circle cx="326" cy="102" r="9" fill="#9f1239"></circle><circle cx="345" cy="108" r="9" fill="#881337"></circle>
+              </g>
+              <text x="310" y="46" fill="#a5b4fc" font-family="Inter,sans-serif" font-size="13" font-weight="900" text-anchor="middle">CONGESTION (Passive)</text>
+              <text x="310" y="162" fill="#818cf8" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Reduced Venous Outflow</text>
+              <text x="310" y="182" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">Dusky Blue-Red (Cyanosis)</text>
+              <text x="310" y="200" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Deoxygenated Hb + RBC Stasis</text>
+              <text x="310" y="218" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Cardiac Failure • Venous Block</text>
+            </svg>
+            <span class="svg-caption">3D Vessel Comparison: Hyperemia vs. Congestion</span>
+          </div>
+        </article>
+
+        <!-- CARD 9 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">9</div>
+              <div class="card-title-wrap">
+                <h2>الاحتقان المزمن وأسباب الاحتقان الخمسة</h2>
+                <span class="en-sub">Chronic Passive Congestion &amp; 5 Causes of Congestion</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>مضاعفات الاحتقان المزمن (<span class="term">Chronic Passive Congestion</span>):</strong> يمشي بمسارين:
+                <br>• <strong>المسار الأول:</strong> قلة جريان الدم (<span class="term">lack of blood flow</span>) → نقص أوكسجين مزمن (<span class="term">chronic hypoxia</span>) → أذى إقفاري للنسيج (<span class="term">ischemic tissue injury</span>) → تندّب (<span class="term">Scarring</span>).
+                <br>• <strong>المسار الثاني:</strong> تمزق الشعيرات الدموية (<span class="term">capillary rupture</span>) → بؤر نزف صغيرة (<span class="term">small hemorrhage foci</span>) → تحلل كريات الدم الحمراء الخارجة (<span class="term">catabolism of extravasated RBCs</span>) → بلاعم محملة بالهيموسيديرين (<span class="term">Hemosiderin-laden macrophages</span>).
+              </li>
+              <li><strong>أسباب الاحتقان الخمسة (<span class="term">5 Causes of Congestion</span>):</strong>
+                <br>1. فشل القلب الاحتقاني (<span class="term">Congestive cardiac failure</span> - البطينين الأيسر والأيمن) ← احتقان جهازي ورئوي.
+                <br>2. فشل البطين الأيسر (<span class="term">Left ventricular failure</span>) ← <strong>احتقان رئوي (<span class="term">Pulmonary congestion</span>)</strong>.
+                <br>3. فشل البطين الأيمن (<span class="term">Right ventricular failure</span>) ← <strong>احتقان الجسم كله ما عدا الرئة (<span class="term">Systemic congestion, except Lung</span>)</strong>.
+                <br>4. انسداد العود الوريدي من الأطراف ← <strong>احتقان موضعي (<span class="term">Localized congestion</span>)</strong>.
+                <br>5. تشمع الكبد (<span class="term">Cirrhosis of liver</span>) ← ارتفاع ضغط الوريد البابي (<span class="term">Portal hypertension</span>) ← <strong>احتقان الطحال (<span class="term">Congestion of spleen</span>)</strong>.
+              </li>
+            </ul>
+            <div class="trap-box">
+              <span class="box-label">⚠️ لوفة امتحان:</span>
+              فرق كلش زين: <strong>Left</strong> Ventricular Failure يضرب <strong>Lungs</strong> (احفظها L مع L)، بينما <strong>Right</strong> Ventricular Failure يحتقن بيه الجسم كله <strong>ما عدا الرئة</strong>!
+            </div>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Organ Congestion Network">
+              <defs>
+                <radialGradient id="heartG" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#9f1239"></stop></radialGradient>
+                <radialGradient id="macroG" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fcd34d"></stop><stop offset="100%" stop-color="#92400e"></stop></radialGradient>
+                <filter id="sh9"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <g filter="url(#sh9)" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">
+                <!-- LV Failure -->
+                <rect x="20" y="24" width="175" height="58" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"></rect>
+                <text x="107" y="47" fill="#7dd3fc" font-size="11.5">Left Ventricular Failure</text>
+                <text x="107" y="66" fill="#e2e8f0" font-size="10.5">→ Pulmonary Congestion</text>
+                <!-- RV Failure -->
+                <rect x="225" y="24" width="175" height="58" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"></rect>
+                <text x="312" y="47" fill="#a5b4fc" font-size="11.5">Right Ventricular Failure</text>
+                <text x="312" y="66" fill="#e2e8f0" font-size="10">→ Body (EXCEPT Lungs)</text>
+                <!-- Liver Cirrhosis -->
+                <rect x="20" y="106" width="175" height="58" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"></rect>
+                <text x="107" y="129" fill="#fcd34d" font-size="11.5">Liver Cirrhosis</text>
+                <text x="107" y="148" fill="#e2e8f0" font-size="10">Portal HTN → Spleen Congestion</text>
+                <!-- Hemosiderin Macrophage 3D Inset -->
+                <rect x="225" y="106" width="175" height="162" rx="14" fill="#1e293b" stroke="#d97706" stroke-width="2"></rect>
+                <circle cx="312" cy="168" r="34" fill="url(#macroG)"></circle>
+                <circle cx="300" cy="160" r="5" fill="#451a03"></circle><circle cx="322" cy="158" r="6" fill="#451a03"></circle>
+                <circle cx="314" cy="178" r="5" fill="#451a03"></circle><circle cx="298" cy="176" r="4" fill="#78350f"></circle>
+                <text x="312" y="224" fill="#fcd34d" font-size="10.5">Hemosiderin-Laden</text>
+                <text x="312" y="240" fill="#fcd34d" font-size="10.5">Macrophage</text>
+                <text x="312" y="256" fill="#94a3b8" font-size="9">(From RBC Catabolism)</text>
+                <!-- Hypoxia -> Scarring -->
+                <rect x="20" y="188" width="175" height="80" rx="12" fill="#1e293b" stroke="#fb7185" stroke-width="2"></rect>
+                <text x="107" y="212" fill="#fda4af" font-size="11">Chronic Hypoxia</text>
+                <text x="107" y="232" fill="#cbd5e1" font-size="10">↓ Ischemic Tissue Injury</text>
+                <text x="107" y="252" fill="#fb7185" font-size="11">→ SCARRING</text>
+              </g>
+            </svg>
+            <span class="svg-caption">3D Chronic Passive Congestion Pathways &amp; Causes</span>
+          </div>
+        </article>
+
+        <!-- CARD 10 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">10</div>
+              <div class="card-title-wrap">
+                <h2>النزف: التعريف، الأسباب، وأنواع النزف الجلدي</h2>
+                <span class="en-sub">Hemorrhage: Causes, Hematoma, Petechiae, Purpura &amp; Ecchymosis</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>النزف (<span class="term">Hemorrhage</span>):</strong> خروج الدم إلى خارج الأوعية الدموية (<span class="term">extravasation of blood into extravascular space</span>) بسبب تمزق أو جرح بالوعاء.</li>
+              <li><strong>الأسباب:</strong> (1) نزف شعيري بالاحتقان المزمن <span class="term">chronic congestion</span>، (2) أهبة النزف <span class="term">Hemorrhagic diatheses</span> (ميل للنزف حتى بإصابة تافهة مثل: الإسقربوط <span class="term">scurvy</span>، عيوب التخثر <span class="term">clotting defects</span>، نقص الصفيحات <span class="term">platelet deficiency</span>)، (3) تمزق شريان أو وريد كبير (إصابة <span class="term">trauma</span>، تصلب شرايين <span class="term">atherosclerosis</span>، أو تآكل التهابي/ورمي لجدار الوعاء).</li>
+              <li><strong>الورم الدموي (<span class="term">Hematoma</span>):</strong> أي تجمع للدم محصور داخل نسيج.</li>
+              <li><strong>النمشات (<span class="term">Petechiae</span>):</strong> نزف صغير جداً (<strong>1–2 mm</strong>) بالجلد أو الأغشية المخاطية أو المصلية. أسبابها: زيادة الضغط داخل الوعاء موضعياً، نقص الصفيحات <span class="term">thrombocytopenia</span>، أو خلل بوظيفة الصفيحات (مثل <span class="term">uremia</span>).</li>
+              <li><strong>الفرفرية (<span class="term">Purpura</span>):</strong> نزف أكبر شوية (<strong>≥ 3 mm</strong>). نفس أسباب النمشات + إصابات <span class="term">trauma</span>، التهاب الأوعية <span class="term">vasculitis</span>، أو زيادة هشاشة الأوعية (مثل <span class="term">amyloidosis</span>).</li>
+              <li><strong>الكدمات (<span class="term">Ecchymosis</span>):</strong> أورام دموية تحت الجلد أكبر (<strong>&gt; 1–2 cm</strong>) مثل الـ <span class="term">bruises</span>. البلاعم تبتلع كريات الدم الحمراء وتغير لون الكدمة بالتدريج:
+                <br>🔴🔵 <span class="term">Hemoglobin</span> (أحمر-أزرق) ← 🔵🟢 <span class="term">Bilirubin</span> (أزرق-أخضر) ← 🟡🟤 <span class="term">Hemosiderin</span> (ذهبي-بني).
+              </li>
+            </ul>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Skin Hemorrhage Sizes and Bruise Color Timeline">
+              <defs>
+                <radialGradient id="ecchG" cx="45%" cy="45%" r="55%"><stop offset="0%" stop-color="#581c87"></stop><stop offset="60%" stop-color="#1e3a8a"></stop><stop offset="100%" stop-color="#065f46" stop-opacity="0.6"></stop></radialGradient>
+                <filter id="sh10"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="210" y="26" fill="#fda4af" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Cutaneous Hemorrhage Scale</text>
+              <!-- 3D Skin Strip -->
+              <rect x="24" y="42" width="372" height="106" rx="16" fill="#fed7aa" filter="url(#sh10)"></rect>
+              <!-- Petechiae -->
+              <circle cx="72" cy="86" r="2.5" fill="#b91c1c"></circle><circle cx="84" cy="94" r="2.5" fill="#dc2626"></circle>
+              <circle cx="95" cy="82" r="2" fill="#991b1b"></circle><circle cx="78" cy="102" r="2.5" fill="#b91c1c"></circle>
+              <text x="84" y="132" fill="#7c2d12" font-family="Inter,sans-serif" font-size="11" font-weight="900" text-anchor="middle">Petechiae (1–2 mm)</text>
+              <!-- Purpura -->
+              <circle cx="202" cy="88" r="8" fill="#991b1b"></circle><circle cx="222" cy="96" r="7" fill="#7f1d1d"></circle>
+              <text x="210" y="132" fill="#7c2d12" font-family="Inter,sans-serif" font-size="11" font-weight="900" text-anchor="middle">Purpura (≥ 3 mm)</text>
+              <!-- Ecchymosis -->
+              <ellipse cx="332" cy="88" rx="34" ry="22" fill="url(#ecchG)"></ellipse>
+              <text x="332" y="132" fill="#7c2d12" font-family="Inter,sans-serif" font-size="11" font-weight="900" text-anchor="middle">Ecchymosis (&gt;1–2 cm)</text>
+
+              <!-- Bruise Color Evolution -->
+              <text x="210" y="176" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">Bruise Color Degradation (Macrophages)</text>
+              <g filter="url(#sh10)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">
+                <rect x="24" y="192" width="110" height="62" rx="12" fill="#7f1d1d" stroke="#818cf8" stroke-width="2"></rect>
+                <text x="79" y="218" fill="#fff">Hemoglobin</text>
+                <text x="79" y="236" fill="#fca5a5" font-size="9.5">Red-Blue</text>
+
+                <text x="148" y="228" fill="#94a3b8" font-size="18">→</text>
+
+                <rect x="162" y="192" width="102" height="62" rx="12" fill="#065f46" stroke="#38bdf8" stroke-width="2"></rect>
+                <text x="213" y="218" fill="#fff">Bilirubin</text>
+                <text x="213" y="236" fill="#6ee7b7" font-size="9.5">Blue-Green</text>
+
+                <text x="278" y="228" fill="#94a3b8" font-size="18">→</text>
+
+                <rect x="292" y="192" width="104" height="62" rx="12" fill="#92400e" stroke="#fbbf24" stroke-width="2"></rect>
+                <text x="344" y="218" fill="#fff">Hemosiderin</text>
+                <text x="344" y="236" fill="#fde68a" font-size="9.5">Golden-Brown</text>
+              </g>
+            </svg>
+            <span class="svg-caption">3D Cutaneous Hemorrhages &amp; Bruise Color Timeline</span>
+          </div>
+        </article>
+
+        <!-- CARD 11 -->
+        <article class="study-card">
+          <div class="card-content">
+            <div class="card-header-row">
+              <div class="card-num">11</div>
+              <div class="card-title-wrap">
+                <h2>نزف تجاويف الجسم والأهمية السريرية للنزف</h2>
+                <span class="en-sub">Body Cavity Hemorrhages &amp; Clinical Significance</span>
+              </div>
+            </div>
+            <ul class="card-list">
+              <li><strong>تجمع الدم بتجاويف الجسم (<span class="term">Body Cavity Hemorrhage</span>):</strong> يتسمى حسب المكان:
+                <br>• الصدر (الجنب): <span class="term">Hemothorax</span>
+                <br>• غشاء التامور (القلب): <span class="term">Hemopericardium</span>
+                <br>• البطن (البريتون): <span class="term">Hemoperitoneum</span>
+                <br>• المفصل: <span class="term">Hemarthrosis</span>
+              </li>
+              <li><strong>اليرقان (<span class="term">Jaundice</span>):</strong> المرضى اللي عدهم نزف واسع (<span class="term">extensive bleeding</span>) ممكن يصير عدهم يرقان (أبو صفار) بسبب التكسر الضخم لكريات الدم الحمراء والهيموغلوبين.</li>
+              <li><strong>الأهمية السريرية للنزف (<span class="term">Clinical Significance</span>) تعتمد على 3 عوامل:</strong>
+                <br>1. <strong>الحجم وسرعة النزف (<span class="term">Volume &amp; Rate</span>):</strong> فقدان سريع لحد <strong>20%</strong> من حجم الدم (أو فقدان بطيء لكميات أكبر) ممكن ما يأثر هواي على الشخص البالغ السليم (<span class="term">healthy adults</span>).
+                <br>2. <strong>مكان النزف (<span class="term">Site of Hemorrhage</span>):</strong> نزف تحت الجلد يكون تافه (<span class="term">trivial</span>)، بينما النزف داخل الجمجمة (<span class="term">Intracranial hemorrhage</span>) يرفع الضغط ويقطع التروية أو يسبب انفتاق جذع الدماغ (<span class="term">herniation of brain stem</span>) ويكون قاتل!
+                <br>3. <strong>فقدان الدم الخارجي المزمن أو المتكرر (<span class="term">Chronic or recurrent external blood loss</span>):</strong> مثل قرحة المعدة <span class="term">peptic ulcer</span> أو نزف الدورة الشهرية <span class="term">menstrual bleeding</span> → يسبب فقدان صافي للحديد ويؤدي إلى <strong>فقر دم نقص الحديد (<span class="term">Iron deficiency anaemia</span>)</strong>.
+              </li>
+            </ul>
+          </div>
+          <div class="card-visual">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Body Cavity Hemorrhages and Clinical Factors">
+              <defs>
+                <linearGradient id="bodySil" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"></stop><stop offset="100%" stop-color="#1e293b"></stop></linearGradient>
+                <radialGradient id="bloodGlow" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#be123c"></stop></radialGradient>
+                <filter id="sh11"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Stylized 3D Torso & Head -->
+              <g filter="url(#sh11)">
+                <circle cx="115" cy="52" r="24" fill="url(#bodySil)" stroke="#475569" stroke-width="2"></circle>
+                <rect x="76" y="82" width="78" height="122" rx="26" fill="url(#bodySil)" stroke="#475569" stroke-width="2"></rect>
+                <rect x="82" y="206" width="26" height="62" rx="12" fill="url(#bodySil)"></rect>
+                <rect x="122" y="206" width="26" height="62" rx="12" fill="url(#bodySil)"></rect>
+                <!-- Hemorrhage Hotspots -->
+                <circle cx="115" cy="48" r="9" fill="url(#bloodGlow)"></circle>
+                <circle cx="100" cy="112" r="10" fill="url(#bloodGlow)"></circle>
+                <circle cx="122" cy="126" r="8" fill="#f43f5e"></circle>
+                <circle cx="115" cy="168" r="13" fill="url(#bloodGlow)"></circle>
+                <circle cx="135" cy="238" r="8" fill="url(#bloodGlow)"></circle>
+              </g>
+              <!-- Callout Labels -->
+              <g font-family="Inter,sans-serif" font-size="10.5" font-weight="800">
+                <line x1="126" y1="48" x2="185" y2="48" stroke="#fb7185" stroke-width="2"></line>
+                <text x="192" y="45" fill="#fda4af">Intracranial (Fatal)</text>
+                <text x="192" y="59" fill="#94a3b8" font-size="9.5">Brainstem herniation</text>
+
+                <line x1="112" y1="110" x2="185" y2="96" stroke="#fb7185" stroke-width="2"></line>
+                <text x="192" y="100" fill="#e2e8f0">Hemothorax (Pleural)</text>
+
+                <line x1="132" y1="126" x2="185" y2="132" stroke="#fb7185" stroke-width="2"></line>
+                <text x="192" y="136" fill="#e2e8f0">Hemopericardium (Heart)</text>
+
+                <line x1="130" y1="168" x2="185" y2="168" stroke="#fb7185" stroke-width="2"></line>
+                <text x="192" y="172" fill="#e2e8f0">Hemoperitoneum (Abdomen)</text>
+
+                <line x1="145" y1="238" x2="185" y2="212" stroke="#fb7185" stroke-width="2"></line>
+                <text x="192" y="216" fill="#e2e8f0">Hemarthrosis (Joint)</text>
+
+                <rect x="190" y="232" width="208" height="44" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"></rect>
+                <text x="294" y="250" fill="#fcd34d" text-anchor="middle">≤ 20% Rapid Loss: Tolerated</text>
+                <text x="294" y="266" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Chronic Loss → Iron Deficiency Anemia</text>
+              </g>
+            </svg>
+            <span class="svg-caption">3D Body Cavity Hemorrhages &amp; Clinical Thresholds</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: HIGH-YIELD SUMMARY, NUMBERS & COMPARISON TABLES
+         ========================================================= -->
+    <section id="tab-summary" class="tab-panel">
+      <h2 class="section-heading">🔢 أهم الأرقام والنسب بالمحاضرة (حفظ بصم!)</h2>
+      <div class="numbers-grid">
+        <div class="num-card"><div class="num-val">60% (42 L)</div><div class="num-label">Total Body Water</div><div class="num-sub">من وزن الجسم الصافي</div></div>
+        <div class="num-card"><div class="num-val">40% (28 L)</div><div class="num-label">Intracellular (ICF)</div><div class="num-sub">ثلثي ماء الجسم</div></div>
+        <div class="num-card"><div class="num-val">20% (14 L)</div><div class="num-label">Extracellular (ECF)</div><div class="num-sub">ISF + IVF</div></div>
+        <div class="num-card"><div class="num-val">15% (10 L)</div><div class="num-label">Interstitial (ISF)</div><div class="num-sub">السائل بين الخلايا</div></div>
+        <div class="num-card"><div class="num-val">5% (4 L)</div><div class="num-label">Intravascular (IVF)</div><div class="num-sub">بلازما الدم فقط</div></div>
+        <div class="num-card"><div class="num-val">35 mmHg</div><div class="num-label">Arteriolar H.P.</div><div class="num-sub">يدفع السائل للخارج</div></div>
+        <div class="num-card"><div class="num-val">12–15 mmHg</div><div class="num-label">Venular H.P.</div><div class="num-sub">أقل من الضغط الغرواني</div></div>
+        <div class="num-card"><div class="num-val">25 mmHg</div><div class="num-label">Plasma Colloid OP</div><div class="num-sub">يسحب السائل للداخل</div></div>
+        <div class="num-card"><div class="num-val">1–2 mm</div><div class="num-label">Petechiae</div><div class="num-sub">نمشات صغيرة جداً</div></div>
+        <div class="num-card"><div class="num-val">≥ 3 mm</div><div class="num-label">Purpura</div><div class="num-sub">فرفرية</div></div>
+        <div class="num-card"><div class="num-val">&gt; 1–2 cm</div><div class="num-label">Ecchymosis</div><div class="num-sub">كدمات (Bruises)</div></div>
+        <div class="num-card"><div class="num-val">20%</div><div class="num-label">Rapid Blood Loss</div><div class="num-sub">قد يتحملها البالغ السليم</div></div>
+      </div>
+
+      <h2 class="section-heading">⚖️ جدول 1: مقارنة Transudate vs. Exudate</h2>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr><th>وجه المقارنة</th><th class="en">Transudate (الراشح)</th><th class="en">Exudate (النضحة)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>السبب الأساسي</strong></td><td>زيادة <span class="term">Hydrostatic pressure</span> أو نقص <span class="term">Plasma protein</span></td><td>الالتهاب (<span class="term">Inflammation</span>) وزيادة نفاذية الأوعية <span class="term">↑ Vascular permeability</span></td></tr>
+            <tr><td><strong>محتوى البروتين</strong></td><td>فقير بالبروتين (<span class="term">Protein-poor</span>)</td><td>غني بالبروتين (<span class="term">Protein-rich</span>)</td></tr>
+            <tr><td><strong>الخلايا والبقايا</strong></td><td>قليلة جداً أو معدومة</td><td>خلايا التهابية (<span class="term">Inflammatory cells</span>) وبقايا أنسجة (<span class="term">Tissue debris</span>)</td></tr>
+            <tr><td><strong>الأمثلة السريرية</strong></td><td>فشل القلب، فشل الكلى، فشل الكبد، سوء التغذية</td><td>الالتهاب الحاد والمزمن (<span class="term">Acute &amp; Chronic inflammation</span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">⚖️ جدول 2: مقارنة Hyperemia vs. Congestion</h2>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr><th>وجه المقارنة</th><th class="en">Hyperemia (التبيغ)</th><th class="en">Congestion (الاحتقان)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>نوع العملية</strong></td><td>فعّالة (<span class="term">Active process</span>)</td><td>سلبية (<span class="term">Passive process</span>)</td></tr>
+            <tr><td><strong>الآلية</strong></td><td>توسع الشرايين (<span class="term">Arteriolar dilation</span>) ← زيادة تدفق الدم</td><td>قلة خروج الدم الوريدي (<span class="term">Reduced venous outflow</span>)</td></tr>
+            <tr><td><strong>لون النسيج</strong></td><td>أحمر زاهي (<span class="term">Erythema</span>) بسبب الدم المؤكسج</td><td>أحمر مزرق داكن (<span class="term">Cyanosis</span>) بسبب ركود الـ RBC والـ <span class="term">Deoxygenated Hb</span></td></tr>
+            <tr><td><strong>الأمثلة</strong></td><td>الالتهاب، العضلات بالتمرين، الحمى، الخجل (<span class="term">Blushing</span>)</td><td>فشل القلب (جهازي)، انسداد وريدي (موضعي)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">⚖️ جدول 3: أنواع النزف الجلدي والأنسجة</h2>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr><th>النوع</th><th>الحجم</th><th>أهم الأسباب والملاحظات</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="term">Hematoma</span></td><td>أي حجم داخل النسيج</td><td>تجمع دموي محصور داخل أي نسيج.</td></tr>
+            <tr><td><span class="term">Petechiae</span></td><td><strong>1 – 2 mm</strong></td><td>زيادة الضغط داخل الوعاء موضعياً، نقص الصفيحات <span class="term">Thrombocytopenia</span>، خلل وظيفة الصفيحات مثل <span class="term">Uremia</span>.</td></tr>
+            <tr><td><span class="term">Purpura</span></td><td><strong>≥ 3 mm</strong></td><td>نفس أسباب النمشات + <span class="term">Trauma</span>، التهاب الأوعية <span class="term">Vasculitis</span>، هشاشة الأوعية مثل <span class="term">Amyloidosis</span>.</td></tr>
+            <tr><td><span class="term">Ecchymosis</span></td><td><strong>&gt; 1 – 2 cm</strong></td><td>كدمات تحت الجلد (<span class="term">Bruises</span>). يتغير لونها: أحمر-أزرق ← أزرق-أخضر ← ذهبي-بني.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">⚖️ جدول 4: أسباب الاحتقان حسب العضو</h2>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr><th>الحالة المرضية</th><th>نوع ومكان الاحتقان الناتج</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="term">Congestive Cardiac Failure (Both Ventricles)</span></td><td>احتقان جهازي ورئوي شامل (<span class="term">Systemic &amp; Pulmonary</span>)</td></tr>
+            <tr><td><span class="term">Left Ventricular Failure</span></td><td>احتقان رئوي (<span class="term">Pulmonary congestion</span>)</td></tr>
+            <tr><td><span class="term">Right Ventricular Failure</span></td><td>احتقان الجسم كله <strong>ما عدا الرئة</strong> (<span class="term">Entire body EXCEPT Lung</span>)</td></tr>
+            <tr><td><span class="term">Obstruction of Venous Return (Extremities)</span></td><td>احتقان موضعي (<span class="term">Localized congestion</span>)</td></tr>
+            <tr><td><span class="term">Cirrhosis of Liver</span></td><td>ارتفاع ضغط البابي (<span class="term">Portal Hypertension</span>) ← احتقان الطحال (<span class="term">Spleen</span>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">🧭 مخططات قرار سريعة (Clinical Algorithms)</h2>
+      <div class="algo-grid">
+        <div class="algo-card">
+          <h3 style="margin-bottom:0.75rem; color:var(--accent-cyan);">تشخيص نوع الوذمة سريعاً</h3>
+          <div class="algo-step">سائل الوذمة غني بالبروتين والخلايا؟</div>
+          <div class="algo-arrow">↓ نعم = Exudate (التهاب) | ↓ لا = Transudate</div>
+          <div class="algo-step">إذا Transudate: موضعي بطرف واحد؟</div>
+          <div class="algo-arrow">↓ نعم: DVT أو Lymphedema | ↓ لا (معمم):</div>
+          <div class="algo-step">فشل قلب (↑HP) أو كلية/كبد (↓Albumin)</div>
+        </div>
+        <div class="algo-card">
+          <h3 style="margin-bottom:0.75rem; color:var(--accent-amber);">تسلسل ألوان الكدمة (Ecchymosis)</h3>
+          <div class="algo-step" style="border-color:#818cf8;">1. Hemoglobin → أحمر-أزرق (Red-Blue)</div>
+          <div class="algo-arrow">↓ بلعمة وتحلل بالـ Macrophages</div>
+          <div class="algo-step" style="border-color:#34d399;">2. Bilirubin → أزرق-أخضر (Blue-Green)</div>
+          <div class="algo-arrow">↓ تحول نهائي</div>
+          <div class="algo-step" style="border-color:#fbbf24;">3. Hemosiderin → ذهبي-بني (Golden-Brown)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: INTERACTIVE FLASHCARDS (22 CARDS)
+         ========================================================= -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="fc-wrapper">
+        <div class="fc-meta">
+          <span id="fcCounter" style="font-weight:800; color:var(--accent-cyan);">البطاقة 1 من 22</span>
+          <span style="font-size:0.85rem; color:var(--text-muted);">اضغط على البطاقة لقلبها 🔄</span>
+        </div>
+
+        <div class="fc-scene" onclick="flipFlashcard()">
+          <div id="fcCard" class="fc-card">
+            <div class="fc-face fc-front">
+              <span class="fc-badge">المصطلح / السؤال</span>
+              <div id="fcFrontEn" class="fc-en">Total Body Water (TBW) Distribution</div>
+              <div id="fcFrontAr" class="fc-ar-sub">توزيع ماء الجسم الكلي</div>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-badge" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">الجواب المختصر</span>
+              <div id="fcBackText" class="fc-answer">60% من الوزن الصافي (42 لتر) = 40% داخل الخلايا ICF (28L) + 20% خارج الخلايا ECF (14L) واللي ينقسم إلى 15% خلالي ISF (10L) و 5% بلازما IVF (4L).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn" type="button" onclick="prevFlashcard()">➡️ السابقة</button>
+          <button class="btn btn-primary" type="button" onclick="flipFlashcard()">🔄 اقلب البطاقة</button>
+          <button class="btn" type="button" onclick="nextFlashcard()">التالية ⬅️</button>
+          <button class="btn btn-emerald" type="button" onclick="shuffleFlashcards()">🔀 خلط عشوائي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 40 ACADEMIC MCQs QUIZ
+         ========================================================= -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-dashboard">
+        <div class="quiz-stats-row">
+          <div class="stat-pills">
+            <span class="stat-pill" id="quizScorePill">الدرجة: 0 / 40</span>
+            <span class="stat-pill" id="quizAnsweredPill">تم حل: 0 / 40</span>
+            <span class="stat-pill" id="quizWrongPill" style="color:var(--accent-rose);">الأخطاء: 0</span>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="filterWrongBtn" class="btn btn-rose" type="button" onclick="toggleWrongFilter()">🔍 مراجعة الأخطاء فقط</button>
+            <button class="btn" type="button" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="quiz-list"></div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="repo-badge">📚 مستودع الملخصات</span>
+      <p class="footer-prayer">
+        علي السجاد<br>
+        والله ولي التوفيق .. نسألكم الدعاء
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    /* =========================================================
+       1. THEME & TAB SWITCHING
+       ========================================================= */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.setAttribute('data-theme', 'light');
+        btn.textContent = '🌙 الوضع الليلي';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️ الوضع النهاري';
+      }
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       2. STANDALONE HTML DOWNLOADER (p6.html)
+       ========================================================= */
+    function downloadStandaloneHTML() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // Reset theme to default dark on downloaded copy
+        clone.setAttribute('data-theme', 'dark');
+        const themeBtn = clone.querySelector('#themeToggleBtn');
+        if (themeBtn) themeBtn.textContent = '☀️ الوضع النهاري';
+
+        // Reset active tab to Tab 1
+        clone.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const tab1 = clone.querySelector('#tab-study');
+        if (tab1) tab1.classList.add('active');
+        clone.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const btn1 = clone.querySelector('.tab-btn[data-tab="tab-study"]');
+        if (btn1) btn1.classList.add('active');
+
+        // Clear dynamically rendered quiz so it initializes fresh on load
+        const qc = clone.querySelector('#quizContainer');
+        if (qc) qc.innerHTML = '';
+        const pf = clone.querySelector('#quizProgressFill');
+        if (pf) pf.style.width = '0%';
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'p6.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        console.error('Download failed:', err);
+      }
+    }
+
+    /* =========================================================
+       3. FLASHCARDS DATA (22 CARDS)
+       ========================================================= */
+    const flashcardsData = [
+      { en: "Total Body Water (TBW) Distribution", ar: "توزيع ماء الجسم الكلي", back: "60% من الوزن الصافي (42 لتر) = 40% داخل الخلايا ICF (28L) + 20% خارج الخلايا ECF (14L) واللي ينقسم إلى 15% خلالي ISF (10L) و 5% بلازما IVF (4L)." },
+      { en: "Starling Pressures in Capillary Bed", ar: "ضغوط ستارلنك بالشعيرات الدموية", back: "الطرف الشرياني H.P. = 35 mmHg، الطرف الوريدي H.P. = 12–15 mmHg، والضغط الغرواني للبلازما Colloid OP = 25 mmHg." },
+      { en: "Lymphatic Drainage Route to Blood", ar: "مسار رجوع اللمف للدم", back: "الأوعية اللمفاوية تسحب السائل الخلالي المتبقي وترجعه للدم عبر Thoracic duct ثم إلى Left subclavian vein." },
+      { en: "Anasarca", ar: "الوذمة المعممة الشديدة", back: "وذمة شديدة وشاملة لكل الجسم مع تورم واسع بالأنسجة تحت الجلد (widespread subcutaneous tissue swelling)." },
+      { en: "Transudate", ar: "الراشح", back: "سائل فقير بالبروتين (protein-poor) ناتج عن زيادة الضغط الهيدروستاتيكي أو نقص بروتين البلازما (فشل القلب، الكلى، الكبد، سوء التغذية)." },
+      { en: "Exudate", ar: "النضحة", back: "وذمة التهابية غنية بالبروتين (protein-rich) بسبب زيادة نفاذية الأوعية، وتحتوي خلايا التهابية وبقايا أنسجة." },
+      { en: "DVT vs. CHF Hydrostatic Edema", ar: "الفرق بين وذمة الجلطة وفشل القلب", back: "الـ DVT يسوي زيادة ضغط موضعية (Regional) فـ وذمة بساق واحدة، بينما الـ CHF يسوي زيادة ضغط معممة (Generalized) فـ وذمة بكل الجسم." },
+      { en: "Why RAAS fails to fix Hypoalbuminemia?", ar: "ليش احتباس الملح ما يصلح نقص حجم البلازما؟", back: "لأن العيب الأساسي (نقص بروتينات الدم / الألبومين) بعده موجود، فالسوائل المحتبسة ترجع تطلع للخلالي وتزيد الوذمة." },
+      { en: "Dual Effect of Primary Sodium Retention", ar: "التأثير المزدوج لاحتباس الصوديوم والماء", back: "1) يزيد الضغط الهيدروستاتيكي (توسع حجم الدم)، و 2) يقلل الضغط الغرواني للبلازما (بسبب التخفيف Dilution)." },
+      { en: "Inappropriate ADH Secretion", ar: "زيادة هرمون ADH غير المناسبة", back: "تسبب نقص صوديوم الدم (Hyponatremia) ووذمة الدماغ (Cerebral edema)، ونشوفها بالأورام الخبيثة وأمراض الرئة والنخامية." },
+      { en: "Elephantiasis (Filariasis)", ar: "داء الفيل", back: "طفيلي الفيلاريا يسبب تليف العقد اللمفاوية الأربية (Inguinal) فـ تصير وذمة ضخمة بالأعضاء التناسلية والساقين." },
+      { en: "Arm Lymphedema", ar: "الوذمة اللمفاوية للذراع", back: "مضاعفة تصير بعد استئصال أو إشعاع الثدي والعقد اللمفاوية الإبطية (Axillary lymph nodes)." },
+      { en: "Dependent Edema", ar: "الوذمة المعتمدة على الجاذبية", back: "تتجمع بالمناطق النازلة حسب الجاذبية: بالساقين عند الوقوف (Standing)، وبمنطقة العجز (Sacrum) عند الاستلقاء (Recumbent)." },
+      { en: "Pitting Edema", ar: "الوذمة الانطباعية", back: "الضغط بالأصبع على النسيج المتورم يزيح السائل الخلالي ويترك حفرة (Depression/Pit)." },
+      { en: "Hyperemia vs. Congestion", ar: "التبيغ مقابل الاحتقان", back: "Hyperemia عملية فعّالة (توسع شرايين، لون أحمر Erythema، دم مؤكسج). Congestion عملية سلبية (قلة خروج وريدي، لون أزرق-أحمر Cyanosis، دم غير مؤكسج)." },
+      { en: "Chronic Passive Congestion Outcomes", ar: "نتائج الاحتقان السلبي المزمن", back: "مسارين: (1) نقص أوكسجين مزمن ← أذى إقفاري ← تندب Scarring. (2) تمزق شعيرات ← نزف صغير ← بلاعم محملة بالهيموسيديرين Hemosiderin-laden macrophages." },
+      { en: "LV Failure vs. RV Failure Congestion", ar: "احتقان فشل البطين الأيسر مقابل الأيمن", back: "فشل الأيسر (LV) يسوي احتقان رئوي (Pulmonary). فشل الأيمن (RV) يسوي احتقان الجسم كله ما عدا الرئة!" },
+      { en: "Hemorrhagic Diatheses", ar: "أهبة النزف", back: "ميل متزايد للنزف حتى بإصابة تافهة، مثل الإسقربوط (Scurvy)، عيوب التخثر، ونقص الصفيحات." },
+      { en: "Petechiae vs. Purpura vs. Ecchymosis", ar: "أحجام النزف الجلدي", back: "Petechiae: 1–2 mm (نقص/خلل صفيحات مثل Uremia). Purpura: ≥ 3 mm (Vasculitis, Amyloidosis). Ecchymosis: > 1–2 cm (كدمات Bruises)." },
+      { en: "Bruise (Ecchymosis) Color Sequence", ar: "تسلسل ألوان الكدمة", back: "Hemoglobin (أحمر-أزرق) ← Bilirubin (أزرق-أخضر) ← Hemosiderin (ذهبي-بني)." },
+      { en: "Body Cavity Hemorrhages", ar: "نزف تجاويف الجسم", back: "Hemothorax (الصدر)، Hemopericardium (التامور)، Hemoperitoneum (البطن)، Hemarthrosis (المفصل). النزف الواسع يسبب يرقان (Jaundice)." },
+      { en: "Clinical Significance of Hemorrhage", ar: "الأهمية السريرية للنزف", back: "فقدان سريع ≤ 20% يتحمله البالغ السليم؛ النزف داخل الجمجمة يسبب انفتاق جذع الدماغ (قاتل)؛ النزف المزمن يسبب فقر دم نقص الحديد (Iron deficiency anaemia)." }
+    ];
+
+    let fcIndex = 0;
+    let fcOrder = flashcardsData.map((_, i) => i);
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById('fcCard');
+      cardEl.classList.remove('is-flipped');
+      const item = flashcardsData[fcOrder[fcIndex]];
+      document.getElementById('fcFrontEn').textContent = item.en;
+      document.getElementById('fcFrontAr').textContent = item.ar;
+      document.getElementById('fcBackText').textContent = item.back;
+      document.getElementById('fcCounter').textContent = `البطاقة ${fcIndex + 1} من ${flashcardsData.length}`;
+    }
+
+    function flipFlashcard() {
+      document.getElementById('fcCard').classList.toggle('is-flipped');
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    /* =========================================================
+       4. 40 ACADEMIC MCQs (100% COVERAGE + TRANSLATION + IRAQI RATIONALE)
+       ========================================================= */
+    const mcqsData = [
+      {
+        q: "Approximately what percentage of lean body weight is composed of total body water?",
+        ar: "تقريباً كم بالمئة من وزن الجسم الصافي يتكون من ماء الجسم الكلي؟",
+        opts: ["40% (28 L)", "60% (42 L)", "20% (14 L)", "75% (52 L)"],
+        ans: 1,
+        exp: "ماء الجسم الكلي (TBW) يشكل 60% من وزن الجسم الصافي، يعني تقريباً 42 لتر."
+      },
+      {
+        q: "What proportion of total body water is located within the intracellular fluid (ICF) compartment?",
+        ar: "كم تبلغ نسبة ماء الجسم الموجودة داخل الخلايا (ICF)؟",
+        opts: ["One-third (20% BW)", "Two-thirds (40% BW / 28 L)", "Only 5% (4 L)", "15% (10 L)"],
+        ans: 1,
+        exp: "ثلثي ماء الجسم موجود داخل الخلايا (ICF) ويمثل 40% من وزن الجسم (28 لتر)."
+      },
+      {
+        q: "Blood plasma (intravascular fluid) accounts for approximately what percentage of total body weight?",
+        ar: "بلازما الدم (السائل داخل الأوعية) تشكل تقريباً كم بالمئة من وزن الجسم؟",
+        opts: ["5% (4 L)", "15% (10 L)", "20% (14 L)", "40% (28 L)"],
+        ans: 0,
+        exp: "البلازما (IVF) تشكل فقط 5% من وزن الجسم (4 لتر)، بينما الـ 15% الباقية من الـ ECF هي سائل خلالي."
+      },
+      {
+        q: "What is the normal hydrostatic pressure at the arteriolar end of a capillary bed?",
+        ar: "كم يبلغ الضغط الهيدروستاتيكي الطبيعي عند الطرف الشرياني للشعيرة الدموية؟",
+        opts: ["12–15 mmHg", "25 mmHg", "35 mmHg", "50 mmHg"],
+        ans: 2,
+        exp: "بالطرف الشرياني يكون الضغط الهيدروستاتيكي 35 mmHg، وهو أعلى من الضغط الغرواني (25) فـ يطلع السائل للخارج."
+      },
+      {
+        q: "What is the normal hydrostatic pressure at the venular end of a capillary bed?",
+        ar: "كم يبلغ الضغط الهيدروستاتيكي الطبيعي عند الطرف الوريدي للشعيرة الدموية؟",
+        opts: ["35 mmHg", "25 mmHg", "12–15 mmHg", "5–8 mmHg"],
+        ans: 2,
+        exp: "بالطرف الوريدي ينزل الضغط الهيدروستاتيكي إلى 12–15 mmHg، فيرجع السائل للوعاء بفعل الضغط الغرواني (25)."
+      },
+      {
+        q: "What is the normal plasma colloid osmotic pressure within the capillary bed?",
+        ar: "كم يبلغ الضغط الأزموزي الغرواني الطبيعي للبلازما داخل الشعيرات؟",
+        opts: ["12 mmHg", "25 mmHg", "35 mmHg", "45 mmHg"],
+        ans: 1,
+        exp: "الضغط الغرواني للبلازما ثابت تقريباً عند 25 mmHg ويسحب السائل لداخل الوعاء."
+      },
+      {
+        q: "Residual interstitial fluid drained by lymphatic vessels ultimately returns to the bloodstream via the thoracic duct into which vein?",
+        ar: "السائل الخلالي المتبقي اللي تسحبه الأوعية اللمفاوية يرجع بالنهاية للدم عبر القناة الصدرية إلى أي وريد؟",
+        opts: ["Right subclavian vein", "Left subclavian vein", "Inferior vena cava", "Portal vein"],
+        ans: 1,
+        exp: "لوفة امتحان مهمة: القناة الصدرية (Thoracic duct) تصب بالوريد تحت الترقوة الأيسر (Left subclavian vein)."
+      },
+      {
+        q: "Severe and generalized edema with widespread subcutaneous tissue swelling is specifically termed:",
+        ar: "الوذمة الشديدة والمعممة مع تورم واسع بالأنسجة تحت الجلد تسمى تحديداً:",
+        opts: ["Ascites", "Hydrothorax", "Anasarca", "Lymphedema"],
+        ans: 2,
+        exp: "مصطلح Anasarca يطلق على الوذمة الشديدة والشاملة لكل الجسم والأنسجة تحت الجلد."
+      },
+      {
+        q: "Which of the following causes edema primarily through arteriolar dilation?",
+        ar: "أي مما يلي يسبب الوذمة بشكل أساسي عن طريق توسع الشرايين (Arteriolar dilation)؟",
+        opts: ["Constrictive pericarditis", "Heat and neurohumoral dysregulation", "Nephrotic syndrome", "Post-irradiation fibrosis"],
+        ans: 1,
+        exp: "توسع الشرايين (Arteriolar dilation) يصير بسبب الحرارة (Heat) والاضطراب العصبي الهرموني (Neurohumoral dysregulation)."
+      },
+      {
+        q: "All of the following are causes of edema due to reduced plasma osmotic pressure (hypoproteinemia) EXCEPT:",
+        ar: "كل ما يلي يسبب وذمة بسبب نقص الضغط الأزموزي للبلازما (نقص البروتين) ما عدا:",
+        opts: ["Nephrotic syndrome", "Liver cirrhosis", "Protein-losing gastroenteropathy", "Constrictive pericarditis"],
+        ans: 3,
+        exp: "التهاب التامور العاصر (Constrictive pericarditis) يسبب وذمة بزيادة الضغط الهيدروستاتيكي (إعاقة العود الوريدي) مو نقص البروتين."
+      },
+      {
+        q: "Edema fluid that is protein-poor and results from increased hydrostatic pressure or reduced plasma protein is called:",
+        ar: "سائل الوذمة الفقير بالبروتين والناتج عن زيادة الضغط الهيدروستاتيكي أو نقص البروتين يسمى:",
+        opts: ["Exudate", "Transudate", "Pus", "Hematoma"],
+        ans: 1,
+        exp: "الـ Transudate (الراشح) هو سائل فقير بالبروتين ينتج عن خلل الضغوط (قلب، كلى، كبد، سوء تغذية)."
+      },
+      {
+        q: "Which characteristic best defines an inflammatory exudate?",
+        ar: "أي صفة تعرف النضحة الالتهابية (Exudate) بأدق شكل؟",
+        opts: ["Protein-poor fluid with intact endothelial junctions", "Protein-rich fluid with inflammatory cells and tissue debris", "Fluid caused exclusively by liver cirrhosis", "Fluid resulting from pure albumin deficiency"],
+        ans: 1,
+        exp: "الـ Exudate سائل غني بالبروتين ناتج عن زيادة نفاذية الأوعية بالالتهاب ويحتوي خلايا التهابية وبقايا أنسجة."
+      },
+      {
+        q: "A 55-year-old patient develops swelling restricted to the left lower leg due to deep venous thrombosis (DVT). What is the mechanism?",
+        ar: "مريض عمره 55 سنة صار عنده تورم بس بالساق اليسرى بسبب جلطة وريدية عميقة (DVT). شنو الآلية؟",
+        opts: ["Generalized increase in venous pressure", "Regional increase in hydrostatic pressure from focal impaired venous return", "Systemic hypoalbuminemia", "Increased vascular permeability"],
+        ans: 1,
+        exp: "الـ DVT يسوي إعاقة موضعية (Focal) للعود الوريدي ← زيادة ضغط هيدروستاتيكي موضعي ← وذمة بساق واحدة."
+      },
+      {
+        q: "Which plasma protein is the major contributor to maintaining plasma colloid osmotic pressure?",
+        ar: "أي بروتين بلازما هو المساهم الأساسي بالحفاظ على الضغط الأزموزي الغرواني؟",
+        opts: ["Fibrinogen", "Albumin", "Immunoglobulin G", "Transferrin"],
+        ans: 1,
+        exp: "الألبومين (Albumin) هو البروتين الرئيسي المسؤول عن الضغط الغرواني للبلازما."
+      },
+      {
+        q: "In nephrotic syndrome, why does activation of the renin-angiotensin-aldosterone system (RAAS) fail to correct the plasma volume deficit?",
+        ar: "بالمتلازمة الكلوية (Nephrotic syndrome)، ليش تفعيل نظام RAAS يفشل بتصحيح نقص حجم البلازما؟",
+        opts: ["The kidneys stop responding to aldosterone", "The primary defect of low serum protein persists", "Arteriolar hydrostatic pressure drops to zero", "Lymphatic vessels become completely blocked"],
+        ans: 1,
+        exp: "لوفة امتحان: احتباس الملح والماء ما يصلح حجم البلازما لأن السبب الأصلي (نقص الألبومين) بعده موجود، فالمي يرجع يطلع للأنسجة."
+      },
+      {
+        q: "Primary sodium and water retention causes edema through which dual mechanism?",
+        ar: "احتباس الصوديوم والماء الأولي يسبب الوذمة عبر أي آلية مزدوجة؟",
+        opts: ["Increased hydrostatic pressure and diminished colloid osmotic pressure (dilution)", "Lymphatic obstruction and arteriolar constriction", "Increased vascular permeability and RBC stasis", "Increased albumin synthesis and decreased renal perfusion"],
+        ans: 0,
+        exp: "احتباس الملح والماء يزيد حجم الدم (فيزيد الـ Hydrostatic pressure) وبنفس الوقت يخفف البروتينات (فيقلل الـ Colloid OP)."
+      },
+      {
+        q: "Which condition is highlighted as one of the most important causes of renal hypoperfusion leading to RAAS activation?",
+        ar: "أي حالة تعتبر من أهم أسباب نقص تروية الكلية اللي تفعل نظام RAAS؟",
+        opts: ["Filariasis", "Congestive heart failure", "Amyloidosis", "Scurvy"],
+        ans: 1,
+        exp: "فشل القلب الاحتقاني (CHF) يقلل الدم الواصل للكلية (Renal hypoperfusion) فيفعل نظام RAAS ويزيد احتباس الملح والماء."
+      },
+      {
+        q: "Inappropriate increases in ADH secretion can lead to hyponatremia and which serious complication?",
+        ar: "الزيادة غير المناسبة بإفراز هرمون ADH تؤدي لنقص صوديوم الدم وأي مضاعفة خطيرة؟",
+        opts: ["Pulmonary fibrosis", "Cerebral edema", "Portal hypertension", "Hemarthrosis"],
+        ans: 1,
+        exp: "زيادة ADH غير المناسبة تسحب مي هواي وتسبب Hyponatremia ووذمة دماغية (Cerebral edema)."
+      },
+      {
+        q: "Inappropriate ADH secretion is classically associated with all of the following EXCEPT:",
+        ar: "إفراز هرمون ADH غير المناسب يرتبط بكل ما يلي ما عدا:",
+        opts: ["Certain malignancies", "Lung disorders", "Pituitary disorders", "Deep venous thrombosis"],
+        ans: 3,
+        exp: "زيادة ADH ترتبط بالأورام الخبيثة، أمراض الرئة، وأمراض الغدة النخامية، وما إلها علاقة بالـ DVT."
+      },
+      {
+        q: "Impaired lymphatic drainage typically results in what pattern of edema?",
+        ar: "إعاقة التصريف اللمفاوي تسبب عادةً أي نمط من الوذمة؟",
+        opts: ["Generalized anasarca", "Localized lymphedema", "Cerebral edema", "Transudative ascites"],
+        ans: 1,
+        exp: "انسداد اللمف يسبب Lymphedema تكون عادةً موضعية (Localized) بالمكان اللي انسدت بيه الأوعية اللمفاوية."
+      },
+      {
+        q: "Massive edema of the external genitalia and lower limbs (elephantiasis) is caused by extensive inguinal lymphatic fibrosis due to:",
+        ar: "الوذمة الضخمة بالأعضاء التناسلية والساقين (داء الفيل) سببها تليف العقد الأربية الناتج عن:",
+        opts: ["Bacterial endocarditis", "Filariasis (parasite)", "Nephrotic syndrome", "Liver cirrhosis"],
+        ans: 1,
+        exp: "طفيلي الفيلاريا (Filariasis) يسد ويلّيف العقد اللمفاوية الأربية (Inguinal) ويسبب داء الفيل (Elephantiasis)."
+      },
+      {
+        q: "Severe lymphedema of the upper extremity is a well-known complication of:",
+        ar: "الوذمة اللمفاوية الشديدة بالذراع هي مضاعفة معروفة لـ:",
+        opts: ["Surgical removal and/or irradiation of the breast and axillary lymph nodes", "Left ventricular failure", "Portal hypertension", "Peptic ulcer bleeding"],
+        ans: 0,
+        exp: "استئصال أو إشعاع الثدي والعقد اللمفاوية الإبطية (Axillary) يقطع التصريف اللمفاوي للذراع ويسبب Arm lymphedema."
+      },
+      {
+        q: "Grossly, edema is most commonly seen in which three sites?",
+        ar: "بالفحص العياني، الوذمة تنشاف بأكثر شيوعاً بأي ثلاثة أماكن؟",
+        opts: ["Heart, spleen, and kidneys", "Subcutaneous tissues, lungs, and brain", "Liver, pancreas, and joints", "Stomach, intestines, and bone marrow"],
+        ans: 1,
+        exp: "أكثر 3 أماكن شائعة للوذمة عيانياً هي: الأنسجة تحت الجلد (Subcutaneous)، الرئتين (Lungs)، والدماغ (Brain)."
+      },
+      {
+        q: "In a bedridden (recumbent) patient with systemic edema, dependent edema will accumulate most conspicuously in the:",
+        ar: "بالمريض المستلقي بالسرير (Recumbent) وعنده وذمة، وين تتجمع الـ Dependent edema أكثر شي؟",
+        opts: ["Periorbital region", "Sacrum", "Upper arms", "Feet and ankles"],
+        ans: 1,
+        exp: "بالوقوف تتجمع بالساقين، أما بالاستلقاء (Recumbent) فتتجمع بمنطقة العجز (Sacrum) بفعل الجاذبية."
+      },
+      {
+        q: "When finger pressure over edematous subcutaneous tissue displaces interstitial fluid and leaves a depression, this is called:",
+        ar: "لما الضغط بالأصبع على نسيج متورم يزيح السائل ويترك حفرة، شتسمى هالحالة؟",
+        opts: ["Anasarca", "Pitting edema", "Cyanosis", "Erythema"],
+        ans: 1,
+        exp: "تسمى الوذمة الانطباعية (Pitting edema) لأن الأصبع يترك حفرة (Pit) بعد إزاحة السائل."
+      },
+      {
+        q: "Hyperemia is best described as:",
+        ar: "أفضل وصف للتبيغ (Hyperemia) هو:",
+        opts: ["A passive process caused by reduced venous outflow", "An active process caused by arteriolar dilation leading to increased blood flow", "A chronic process causing dusky blue-red cyanosis", "Extravasation of blood into the extravascular space"],
+        ans: 1,
+        exp: "الـ Hyperemia عملية فعّالة (Active) بتوسع الشرايين، تزيد تدفق الدم المؤكسج وتنطي لون أحمر (Erythema)."
+      },
+      {
+        q: "Why do congested tissues take on a dusky reddish-blue color (cyanosis)?",
+        ar: "ليش الأنسجة المحتقنة تاخذ لون أحمر مزرق داكن (Cyanosis)؟",
+        opts: ["Engorgement with oxygenated blood", "Red cell stasis and accumulation of deoxygenated hemoglobin", "Deposition of golden-brown hemosiderin", "Increased plasma albumin"],
+        ans: 1,
+        exp: "بالاحتقان (Congestion) يصير ركود بكريات الدم الحمراء ويتراكم الهيموغلوبين غير المؤكسج فينطي لون مزرق."
+      },
+      {
+        q: "Blushing is a classic example of hyperemia caused by which mechanism?",
+        ar: "احمرار الوجه بالخجل (Blushing) هو مثال كلاسيكي على الـ Hyperemia بسبب أي آلية؟",
+        opts: ["Venous obstruction", "Sympathetic neurogenic mechanism", "Lymphatic fibrosis", "Increased vascular fragility"],
+        ans: 1,
+        exp: "الخجل (Blushing) سببه آلية عصبية ودية (Sympathetic neurogenic mechanism) توسع الشرايين."
+      },
+      {
+        q: "In chronic passive congestion, chronic hypoxia due to lack of blood flow ultimately leads to:",
+        ar: "بالاحتقان السلبي المزمن، نقص الأوكسجين المزمن يؤدي بالنهاية إلى:",
+        opts: ["Ischemic tissue injury and scarring", "Active arteriolar dilation", "Hyponatremia", "Thrombocytopenia"],
+        ans: 0,
+        exp: "نقص الأوكسجين المزمن يسبب أذى إقفاري للخلايا (Ischemic tissue injury) وينتهي بالتندّب (Scarring)."
+      },
+      {
+        q: "Capillary rupture in chronic passive congestion leads to small hemorrhage foci and the appearance of:",
+        ar: "تمزق الشعيرات الدموية بالاحتقان المزمن يسبب بؤر نزف صغيرة وظهور:",
+        opts: ["Neutrophil abscesses", "Hemosiderin-laden macrophages", "Eosinophilic granulomas", "Fat emboli"],
+        ans: 1,
+        exp: "تحلل كريات الدم الحمراء الخارجة من الشعيرات المتمزقة يخلي البلاعم تبتلعها وتصير Hemosiderin-laden macrophages."
+      },
+      {
+        q: "Isolated left ventricular failure primarily results in:",
+        ar: "فشل البطين الأيسر المنفرد يسبب بشكل أساسي:",
+        opts: ["Systemic congestion excluding the lungs", "Pulmonary congestion", "Congestion of the spleen only", "Localized leg congestion"],
+        ans: 1,
+        exp: "فشل البطين الأيسر (Left) يرجع الدم على الرئة فيسبب احتقان رئوي (Pulmonary congestion)."
+      },
+      {
+        q: "Right ventricular failure results in congestion of:",
+        ar: "فشل البطين الأيمن يسبب احتقان في:",
+        opts: ["The lungs only", "The entire body EXCEPT the lungs", "The spleen only", "The brain only"],
+        ans: 1,
+        exp: "فشل البطين الأيمن (Right) يرجع الدم للأوردة الجهازية فيحتقن الجسم كله ما عدا الرئة!"
+      },
+      {
+        q: "Cirrhosis of the liver causes portal hypertension, which directly leads to congestion of which organ?",
+        ar: "تشمع الكبد يسبب ارتفاع ضغط الوريد البابي، واللي يؤدي مباشرة لاحتقان أي عضو؟",
+        opts: ["Lungs", "Spleen", "Brain", "Upper extremities"],
+        ans: 1,
+        exp: "تشمع الكبد ← Portal hypertension ← احتقان وتضخم الطحال (Congestion of spleen)."
+      },
+      {
+        q: "An increased tendency to hemorrhage, usually with insignificant injury (as in scurvy or clotting defects), is termed:",
+        ar: "الميل المتزايد للنزف حتى بإصابة تافهة (مثل الإسقربوط أو عيوب التخثر) يسمى:",
+        opts: ["Hematoma", "Hemorrhagic diatheses", "Anasarca", "Hyperemia"],
+        ans: 1,
+        exp: "تسمى أهبة النزف (Hemorrhagic diatheses) وتشمل الإسقربوط، عيوب التخثر، ونقص الصفيحات."
+      },
+      {
+        q: "Minute 1 to 2 mm hemorrhages into skin, mucous membranes, or serosal surfaces associated with thrombocytopenia or uremia are called:",
+        ar: "النزف الصغير جداً (1–2 ملم) بالجلد والأغشية المخاطية المرتبط بنقص الصفيحات أو اليوريميا يسمى:",
+        opts: ["Ecchymosis", "Purpura", "Petechiae", "Hemothorax"],
+        ans: 2,
+        exp: "النمشات (Petechiae) حجمها 1–2 mm وترتبط بنقص الصفيحات أو خلل وظيفتها (مثل Uremia)."
+      },
+      {
+        q: "Purpura (≥ 3 mm hemorrhages) can be secondary to trauma, vasculitis, or increased vascular fragility as seen in:",
+        ar: "الفرفرية (≥ 3 ملم) ممكن تصير بسبب إصابة، التهاب أوعية، أو زيادة هشاشة الأوعية كما في:",
+        opts: ["Amyloidosis", "Filariasis", "Left ventricular failure", "Peptic ulcer"],
+        ans: 0,
+        exp: "الداء النشواني (Amyloidosis) يضعف جدار الأوعية ويزيد هشاشتها (vascular fragility) فيسبب Purpura."
+      },
+      {
+        q: "What is the correct color progression of an ecchymosis (bruise) as red cells are degraded by macrophages?",
+        ar: "شنو هو التسلسل الصحيح لتغير ألوان الكدمة (Ecchymosis) أثناء تحلل كريات الدم بالبلاعم؟",
+        opts: ["Golden-brown → Blue-green → Red-blue", "Red-blue (hemoglobin) → Blue-green (bilirubin) → Golden-brown (hemosiderin)", "Blue-green → Red-blue → Golden-brown", "Yellow → Bright red → Purple"],
+        ans: 1,
+        exp: "تبدأ أحمر-أزرق (Hemoglobin) ← بعدين أزرق-أخضر (Bilirubin) ← وبالأخير ذهبي-بني (Hemosiderin)."
+      },
+      {
+        q: "Why can patients with extensive internal bleeding develop jaundice?",
+        ar: "ليش المرضى اللي عدهم نزف داخلي واسع ممكن يصير عدهم يرقان (Jaundice)؟",
+        opts: ["Because of massive breakdown of red cells and hemoglobin", "Because of sudden liver cirrhosis", "Because of iron deficiency", "Because of lymphatic obstruction"],
+        ans: 0,
+        exp: "التكسر الضخم لكريات الدم الحمراء والهيموغلوبين يحرر كمية جبيرة من البيليروبين فيسبب يرقان (Jaundice)."
+      },
+      {
+        q: "In healthy adults, rapid loss of up to what percentage of blood volume may have little clinical impact?",
+        ar: "بالبالغين السليمين، فقدان سريع لحد كم بالمئة من حجم الدم ممكن يكون تأثيره قليل؟",
+        opts: ["5%", "20%", "50%", "60%"],
+        ans: 1,
+        exp: "فقدان سريع لحد 20% من حجم الدم (أو فقدان بطيء لكمية أكبر) ممكن يتحمله البالغ السليم بدون أثر خطير."
+      },
+      {
+        q: "Chronic or recurrent external blood loss (e.g., peptic ulcer or menstrual bleeding) classically leads to:",
+        ar: "فقدان الدم الخارجي المزمن أو المتكرر (مثل قرحة المعدة أو الدورة الشهرية) يؤدي كلاسيكياً إلى:",
+        opts: ["Iron deficiency anaemia", "Brainstem herniation", "Hemopericardium", "Cerebral edema"],
+        ans: 0,
+        exp: "النزف المزمن يسبب فقدان صافي للحديد (net loss in iron) فـ يصير فقر دم نقص الحديد (Iron deficiency anaemia)."
+      }
+    ];
+
+    const letters = ['A', 'B', 'C', 'D'];
+    let quizState = mcqsData.map(() => ({ answered: false, selected: -1, isCorrect: false }));
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      let visibleCount = 0;
+      mcqsData.forEach((item, idx) => {
+        const st = quizState[idx];
+        if (showWrongOnly && (!st.answered || st.isCorrect)) return;
+        visibleCount++;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${idx}`;
+
+        let optsHtml = item.opts.map((optText, oIdx) => {
+          let cls = 'q-opt';
+          let dis = st.answered ? 'disabled' : '';
+          if (st.answered) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === st.selected) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" ${dis} onclick="answerMCQ(${idx}, ${oIdx})">
+            <span class="q-opt-letter">${letters[oIdx]}.</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+
+        let ratClass = 'q-rationale' + (st.answered ? ' show' : '') + (st.answered && !st.isCorrect ? ' is-wrong' : '');
+        let ratPrefix = st.answered ? (st.isCorrect ? '✅ إجابة صحيحة! ' : `❌ إجابة خاطئة (الصحيح: ${letters[item.ans]}). `) : '';
+
+        card.innerHTML = `
+          <div class="q-top">
+            <span class="q-num-badge">سؤال ${idx + 1} / 40</span>
+            <button type="button" class="btn" style="padding:0.28rem 0.7rem; font-size:0.8rem; min-height:34px;" onclick="toggleTranslation(${idx})">🌐 ترجمة السؤال</button>
+          </div>
+          <div class="q-stem">${idx + 1}. ${item.q}</div>
+          <div id="q-trans-${idx}" class="q-trans-box"><strong>الترجمة:</strong> ${item.ar}</div>
+          <div class="q-options">${optsHtml}</div>
+          <div id="q-rat-${idx}" class="${ratClass}"><strong>${ratPrefix}</strong>${item.exp}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (showWrongOnly && visibleCount === 0) {
+        container.innerHTML = `<div class="q-card" style="text-align:center; padding:2rem;">
+          <h3 style="color:var(--accent-emerald); margin-bottom:0.5rem;">🎉 لا توجد أخطاء لعرضها حالياً!</h3>
+          <p style="color:var(--text-muted);">اضغط على زر "عرض كل الأسئلة" للرجوع للاختبار الكامل.</p>
+        </div>`;
+      }
+
+      updateQuizStats();
+    }
+
+    function answerMCQ(qIdx, optIdx) {
+      if (quizState[qIdx].answered) return;
+      const isCorrect = (optIdx === mcqsData[qIdx].ans);
+      quizState[qIdx] = { answered: true, selected: optIdx, isCorrect };
+
+      // Update just this card in place for snappy UX
+      const card = document.getElementById(`q-card-${qIdx}`);
+      if (card) {
+        const btns = card.querySelectorAll('.q-opt');
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === mcqsData[qIdx].ans) b.classList.add('correct');
+          else if (i === optIdx) b.classList.add('wrong');
+        });
+        const rat = document.getElementById(`q-rat-${qIdx}`);
+        rat.classList.add('show');
+        if (!isCorrect) rat.classList.add('is-wrong');
+        rat.innerHTML = `<strong>${isCorrect ? '✅ إجابة صحيحة! ' : `❌ إجابة خاطئة (الصحيح: ${letters[mcqsData[qIdx].ans]}). `}</strong>${mcqsData[qIdx].exp}`;
+      }
+      updateQuizStats();
+    }
+
+    function toggleTranslation(qIdx) {
+      const box = document.getElementById(`q-trans-${qIdx}`);
+      if (box) box.classList.toggle('show');
+    }
+
+    function updateQuizStats() {
+      const answered = quizState.filter(s => s.answered).length;
+      const correct = quizState.filter(s => s.isCorrect).length;
+      const wrong = answered - correct;
+      document.getElementById('quizScorePill').textContent = `الدرجة: ${correct} / ${mcqsData.length}`;
+      document.getElementById('quizAnsweredPill').textContent = `تم حل: ${answered} / ${mcqsData.length}`;
+      document.getElementById('quizWrongPill').textContent = `الأخطاء: ${wrong}`;
+      document.getElementById('quizProgressFill').style.width = `${(answered / mcqsData.length) * 100}%`;
+    }
+
+    function toggleWrongFilter() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('filterWrongBtn');
+      btn.textContent = showWrongOnly ? '📋 عرض كل الأسئلة (40)' : '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizState = mcqsData.map(() => ({ answered: false, selected: -1, isCorrect: false }));
+      showWrongOnly = false;
+      document.getElementById('filterWrongBtn').textContent = '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+    }
+
+    /* =========================================================
+       5. INITIALIZATION ON LOAD
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFlashcard();
+      renderQuiz();
+    });
+  </script>
+
+</body></html>

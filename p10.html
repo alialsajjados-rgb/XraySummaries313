@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>اضطرابات كريات الدم البيضاء | White Blood Cells Disorders — د. كريم الجشعمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ==================== CSS VARIABLES & THEMES ==================== */
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0f172a;
+      --bg-card: #111c33;
+      --bg-card-hover: #162442;
+      --bg-elevated: #1a2947;
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-teal: #2dd4bf;
+      --accent-rose: #fb7185;
+      --accent-amber: #fbbf24;
+      --accent-violet: #a78bfa;
+      --accent-emerald: #34d399;
+      --glass-bg: rgba(11, 19, 36, 0.88);
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 24px rgba(56, 189, 248, 0.15);
+      --svg-bg: #0b1324;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-elevated: #f1f5f9;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-teal: #0d9488;
+      --accent-rose: #e11d48;
+      --accent-amber: #d97706;
+      --accent-violet: #7c3aed;
+      --accent-emerald: #059669;
+      --glass-bg: rgba(255, 255, 255, 0.92);
+      --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.1);
+      --shadow-glow: 0 0 20px rgba(2, 132, 199, 0.1);
+      --svg-bg: #f8fafc;
+    }
+
+    /* ==================== BASE RESET ==================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Clean LTR English Medical Terms */
+    .en {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+      line-height: 1.5;
+    }
+    [data-theme="light"] .en {
+      background: rgba(2, 132, 199, 0.08);
+    }
+    .en-plain {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    /* ==================== STICKY TOP HEADER ==================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+      white-space: nowrap;
+    }
+    .author-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lecturer-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-theme {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-theme:hover { border-color: var(--accent-cyan); transform: translateY(-1px); }
+    .btn-download {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    .btn-download:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* ==================== HERO BANNER ==================== */
+    .hero {
+      max-width: 1280px;
+      margin: 18px auto 12px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(45, 212, 191, 0.08), rgba(167, 139, 250, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-glow);
+    }
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .hero-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 86px;
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+      font-family: 'Inter', sans-serif;
+    }
+    .stat-pill span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ==================== NAVIGATION TABS ==================== */
+    .nav-wrapper {
+      position: sticky;
+      top: 58px;
+      z-index: 900;
+      background: var(--bg-primary);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+
+    /* ==================== MAIN CONTAINER & SECTIONS ==================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== LECTURE CARDS (SECTION 1) ==================== */
+    .lecture-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease;
+    }
+    .lecture-card:hover { border-color: var(--border-strong); }
+    .card-header {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(45, 212, 191, 0.04));
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .slide-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    .card-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      padding: 22px;
+      align-items: start;
+    }
+    .card-text ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-text li {
+      position: relative;
+      padding-right: 18px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    .card-text li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 1px;
+      color: var(--accent-cyan);
+      font-size: 0.72rem;
+    }
+    .card-text strong { color: var(--text-primary); }
+
+    /* Callouts: Exam Trap & Mnemonic */
+    .callout {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .callout-trap {
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-right: 4px solid var(--accent-rose);
+    }
+    .callout-trap .callout-title { color: var(--accent-rose); font-weight: 800; margin-bottom: 4px; display: block; }
+    .callout-mnemonic {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-right: 4px solid var(--accent-amber);
+    }
+    .callout-mnemonic .callout-title { color: var(--accent-amber); font-weight: 800; margin-bottom: 4px; display: block; }
+
+    /* 3D SVG Container */
+    .svg-box {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.25);
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      display: block;
+    }
+    .svg-caption {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ==================== SECTION 2: TABLES, ALGORITHM & NUMBERS ==================== */
+    .section-heading {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+    .section-heading:first-child { margin-top: 4px; }
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      font-weight: 800;
+      text-align: right;
+      padding: 13px 14px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+    /* High-Yield Numbers Vault */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .num-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .num-card:hover { transform: translateY(-3px); border-color: var(--accent-cyan); }
+    .num-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      direction: ltr;
+      margin-bottom: 4px;
+    }
+    .num-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* ==================== SECTION 3: FLASHCARDS ==================== */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+    .fc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active {
+      background: var(--accent-cyan);
+      color: #070d19;
+      border-color: transparent;
+    }
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .fc-card {
+      perspective: 1000px;
+      height: 225px;
+      cursor: pointer;
+    }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+    .fc-front {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-elevated));
+    }
+    .fc-back {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.22), var(--bg-card));
+      border-color: var(--accent-teal);
+      transform: rotateY(180deg);
+    }
+    .fc-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+    }
+    .fc-term {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin: 8px 0 4px;
+    }
+    .fc-ar-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .fc-answer {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      text-align: center;
+      line-height: 1.65;
+    }
+    .fc-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==================== SECTION 4: 40 MCQ QUIZ ==================== */
+    .quiz-dashboard {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 118px;
+      z-index: 800;
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .quiz-score-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .score-badge {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .score-badge span { color: var(--accent-emerald); font-family: 'Inter', sans-serif; }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #14b8a6, #34d399);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .mcq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .mcq-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mcq-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .btn-translate {
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--accent-violet);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-translate:hover { background: rgba(167, 139, 250, 0.25); }
+    .mcq-stem {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .mcq-translation {
+      display: none;
+      background: rgba(167, 139, 250, 0.1);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .mcq-translation.show { display: block; }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+    .mcq-opt:disabled { cursor: default; }
+    .mcq-opt.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-emerald);
+      color: var(--text-primary);
+    }
+    .mcq-opt.wrong {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: var(--accent-rose);
+      color: var(--text-primary);
+    }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .mcq-rationale {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-right: 4px solid var(--accent-teal);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .mcq-rationale.show { display: block; }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 28px 16px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.8;
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 900px) {
+      .card-body { grid-template-columns: 1fr; }
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .quiz-dashboard { position: static; }
+    }
+    @media (max-width: 560px) {
+      .top-header { padding: 8px 12px; }
+      .header-inner { justify-content: center; }
+      .brand-group { justify-content: center; }
+      .nav-wrapper { top: 0; position: relative; }
+      .tab-btn { font-size: 0.84rem; padding: 10px 8px; }
+      .card-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== FIXED / STICKY TOP HEADER ==================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="repo-badge">📚 مستودع الملخصات</span>
+        <span class="author-tag">تم الإعداد بواسطة علي السجاد</span>
+        <span class="lecturer-tag">المحاضر: الدكتور كريم الجشعمي</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-theme" id="themeToggleBtn" onclick="toggleTheme()">☀️ الوضع النهاري</button>
+        <button type="button" class="btn btn-download" onclick="downloadStandaloneHTML()">⬇️ تحميل ملف HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <h1 class="hero-title">اضطرابات كريات الدم البيضاء <span class="en">White Blood Cells Disorders</span></h1>
+        <p class="hero-subtitle">ملخص تفاعلي شامل 100% لجميع سلايدات المحاضرة (29 سلايد) — مادة <span class="en">BBMS2223 Diagnostic Path 2</span> بأسلوب عراقي مبسّط ومركّز مع رسوم طبية مجسّمة بطابع 3D.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>29</strong><span>سلايد مغطّى</span></div>
+        <div class="stat-pill"><strong>15</strong><span>رسم 3D طبي</span></div>
+        <div class="stat-pill"><strong>24</strong><span>بطاقة حفظ</span></div>
+        <div class="stat-pill"><strong>40</strong><span>سؤال MCQ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NAVIGATION TABS ==================== -->
+  <nav class="nav-wrapper">
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('lecture', this)">🧬 الشرح المصوّر</button>
+      <button type="button" class="tab-btn" onclick="switchTab('summary', this)">📊 الزبدة والمقارنات</button>
+      <button type="button" class="tab-btn" onclick="switchTab('flashcards', this)">🃏 بطاقات الحفظ</button>
+      <button type="button" class="tab-btn" onclick="switchTab('quiz', this)">📝 الاختبار الشامل (40 MCQ)</button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-container">
+
+    <!-- ================================================================
+         SECTION 1: الشرح المصوّر (15 CARDS COVERING ALL 29 SLIDES)
+         ================================================================ -->
+    <section id="tab-lecture" class="section-panel active">
+
+      <!-- CARD 1: Slides 1-4 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">01</span>
+            <h2 class="card-title">نظرة عامة والقيم الطبيعية بالدم <span class="en">Normal Peripheral Blood Values &amp; CBC</span></h2>
+          </div>
+          <span class="slide-badge">Slides 1 – 4</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>المقدمة:</strong> كريات الدم البيضاء (<span class="en">Leukocytes / WBCs</span>) هي خط الدفاع الأساسي. أي خلل بيها لو يكون نقصان <span class="en">Leukopenia</span> لو زيادة <span class="en">Leukocytosis</span> أو تكاثر سرطاني <span class="en">Leukaemia</span>.</li>
+              <li><strong>الفرق البصري:</strong> بالدم الطبيعي (<span class="en">Normal Blood</span>) الكريات الحمر <span class="en">Erythrocytes</span> هي الغالبة مع عدد قليل متوازن من <span class="en">Neutrophil, Lymphocyte, Monocyte, Platelets</span>. أما بالـ <span class="en">Leukaemia</span> فتغزو خلايا بيضاء شاذة وغير ناضجة مجرى الدم وتقل الكريات الحمر والصفيحات.</li>
+              <li><strong>أهم القيم الطبيعية بالـ <span class="en">CBC</span> (سلايد 4):</strong>
+                <span class="en">WBC: 4.0–10.5 ×10³/µL</span> |
+                <span class="en">RBC: 4.14–5.80 ×10⁶/µL</span> |
+                <span class="en">Hb: 12.6–17.7 g/dL</span> |
+                <span class="en">Hct: 37.5–51.0%</span> |
+                <span class="en">MCV: 79–97 fL</span> |
+                <span class="en">MCH: 26.6–33.0 pg</span> |
+                <span class="en">MCHC: 31.5–35.7 g/dL</span> |
+                <span class="en">RDW: 12.3–15.4%</span> |
+                <span class="en">Platelets: 140–415 ×10³/µL</span>.
+              </li>
+              <li><strong>النسب التفصيلية <span class="en">Differential</span>:</strong>
+                <span class="en">Neutrophils</span> (40–74% | Abs: 1.8–7.8)،
+                <span class="en">Lymphs</span> (14–46% | Abs: 0.7–4.5)،
+                <span class="en">Monocytes</span> (4–13% | Abs: 0.1–1.0)،
+                <span class="en">Eos</span> (0–7% | Abs: 0.0–0.4)،
+                <span class="en">Basos</span> (0–3% | Abs: 0.0–0.2)،
+                <span class="en">Immature Granulocytes</span> (0–2% | Abs: 0.0–0.1).
+              </li>
+            </ul>
+            <div class="callout callout-mnemonic">
+              <span class="callout-title">⚡ ربط سريع للحفظ (ترتيب الكريات البيض من الأكثر للأقل):</span>
+              <strong>Never Let Monkeys Eat Bananas:</strong> <span class="en">Neutrophils (40-74%)</span> ← <span class="en">Lymphocytes (14-46%)</span> ← <span class="en">Monocytes (4-13%)</span> ← <span class="en">Eosinophils (0-7%)</span> ← <span class="en">Basophils (0-3%)</span>.
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #1: Normal Blood vs Leukaemia -->
+            <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="rbc3d" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ff8a8a"></stop>
+                  <stop offset="45%" stop-color="#dc2626"></stop>
+                  <stop offset="100%" stop-color="#7f1d1d"></stop>
+                </radialGradient>
+                <radialGradient id="wbc3d" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e9d5ff"></stop>
+                  <stop offset="55%" stop-color="#9333ea"></stop>
+                  <stop offset="100%" stop-color="#4c1d95"></stop>
+                </radialGradient>
+                <radialGradient id="blast3d" cx="30%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#c084fc"></stop>
+                  <stop offset="50%" stop-color="#7e22ce"></stop>
+                  <stop offset="100%" stop-color="#3b0764"></stop>
+                </radialGradient>
+                <filter id="ds1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.45"></feDropShadow>
+                </filter>
+              </defs>
+              <!-- Left Panel: Normal Blood -->
+              <rect x="10" y="10" width="192" height="240" rx="16" fill="#132038" stroke="#38bdf8" stroke-opacity="0.4"></rect>
+              <text x="106" y="34" fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Normal Blood</text>
+              <g filter="url(#ds1)">
+                <circle cx="55" cy="80" r="18" fill="url(#rbc3d)"></circle><circle cx="55" cy="80" r="7" fill="#991b1b" opacity="0.55"></circle>
+                <circle cx="145" cy="75" r="18" fill="url(#rbc3d)"></circle><circle cx="145" cy="75" r="7" fill="#991b1b" opacity="0.55"></circle>
+                <circle cx="65" cy="145" r="18" fill="url(#rbc3d)"></circle><circle cx="65" cy="145" r="7" fill="#991b1b" opacity="0.55"></circle>
+                <circle cx="155" cy="150" r="18" fill="url(#rbc3d)"></circle><circle cx="155" cy="150" r="7" fill="#991b1b" opacity="0.55"></circle>
+                <circle cx="110" cy="200" r="18" fill="url(#rbc3d)"></circle><circle cx="110" cy="200" r="7" fill="#991b1b" opacity="0.55"></circle>
+                <!-- Single normal WBC -->
+                <circle cx="105" cy="115" r="24" fill="url(#wbc3d)"></circle>
+                <ellipse cx="98" cy="107" rx="6" ry="4" fill="#fff" opacity="0.35"></ellipse>
+                <circle cx="98" cy="115" r="7" fill="#3b0764"></circle><circle cx="112" cy="112" r="7" fill="#3b0764"></circle><circle cx="106" cy="124" r="6" fill="#3b0764"></circle>
+                <!-- Platelets -->
+                <circle cx="42" cy="195" r="4" fill="#fbbf24"></circle><circle cx="165" cy="205" r="4" fill="#fbbf24"></circle><circle cx="95" cy="65" r="3.5" fill="#fbbf24"></circle>
+              </g>
+              <text x="106" y="238" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle">Balanced RBCs + Few WBCs</text>
+
+              <!-- Right Panel: Leukaemia -->
+              <rect x="218" y="10" width="192" height="240" rx="16" fill="#1e132d" stroke="#fb7185" stroke-opacity="0.5"></rect>
+              <text x="314" y="34" fill="#fb7185" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Leukaemia</text>
+              <g filter="url(#ds1)">
+                <circle cx="255" cy="195" r="15" fill="url(#rbc3d)"></circle>
+                <circle cx="370" cy="190" r="15" fill="url(#rbc3d)"></circle>
+                <!-- Crowded Blasts -->
+                <circle cx="265" cy="80" r="23" fill="url(#blast3d)"></circle><circle cx="265" cy="80" r="16" fill="#4c1d95"></circle><circle cx="261" cy="75" r="4" fill="#e9d5ff" opacity="0.7"></circle>
+                <circle cx="322" cy="78" r="24" fill="url(#blast3d)"></circle><circle cx="322" cy="78" r="17" fill="#4c1d95"></circle><circle cx="318" cy="73" r="4" fill="#e9d5ff" opacity="0.7"></circle>
+                <circle cx="368" cy="105" r="22" fill="url(#blast3d)"></circle><circle cx="368" cy="105" r="15" fill="#4c1d95"></circle>
+                <circle cx="270" cy="135" r="24" fill="url(#blast3d)"></circle><circle cx="270" cy="135" r="17" fill="#4c1d95"></circle>
+                <circle cx="325" cy="142" r="25" fill="url(#blast3d)"></circle><circle cx="325" cy="142" r="18" fill="#4c1d95"></circle><circle cx="320" cy="136" r="4.5" fill="#e9d5ff" opacity="0.75"></circle>
+                <circle cx="312" cy="198" r="22" fill="url(#blast3d)"></circle><circle cx="312" cy="198" r="15" fill="#4c1d95"></circle>
+              </g>
+              <text x="314" y="238" fill="#fda4af" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle">Crowded Abnormal Blasts</text>
+            </svg>
+            <span class="svg-caption">مقارنة مجهرية 3D: الدم الطبيعي مقابل اللوكيميا</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: Slide 5 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">02</span>
+            <h2 class="card-title">تكوّن خلايا الدم <span class="en">Haemopoiesis: Myeloblast vs Lymphoblast</span></h2>
+          </div>
+          <span class="slide-badge">Slide 5</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li>تبدأ كل خلايا الدم من الخلية الجذعية <span class="en">Haematopoietic stem cell</span> وتنقسم إلى مسارين رئيسيين:
+                <br>• <span class="en">Common myeloid progenitor</span> ← ينطي <span class="en">Erythrocytes</span> و <span class="en">Platelets</span> و <span class="en">Myeloblast</span> (اللي ينطي <span class="en">Basophil, Neutrophil, Eosinophil, Monocyte</span>).
+                <br>• <span class="en">Common lymphoid progenitor</span> ← ينطي <span class="en">Lymphoblast</span> (اللي ينطي <span class="en">T Lymphocyte</span> و <span class="en">B Lymphocyte</span>).
+              </li>
+              <li><strong>الـ <span class="en">Myeloblast</span>:</strong> النويات (<span class="en">Nucleoli</span>) تكون بارزة وواضحة؛ العدد المعتاد <strong>2 إلى 3</strong> وممكن توصل لـ <strong>6 نويات</strong>. السايتوبلازم <span class="en">moderately basophilic</span> وما بيه حبيبات نموذجية (<span class="en">no typical granules</span>).</li>
+              <li><strong>الـ <span class="en">Lymphoblasts</span>:</strong> أصغر بشوية من الـ <span class="en">myeloblasts</span>، وعدد النويات (<span class="en">nucleoli</span>) بكل نواة يكون <strong>أقل</strong> من الـ <span class="en">myeloblast</span>.</li>
+              <li><strong>الـ <span class="en">Monocytes</span>:</strong> خلايا متحركة (<span class="en">motile cells</span>) تكدر تهاجر للدم عبر <span class="en">bone marrow sinusoids</span> وتتحول بالأنسجة إلى <span class="en">macrophages</span>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان:</span>
+              الفرق الأهم بين الـ <span class="en">Myeloblast</span> والـ <span class="en">Lymphoblast</span>: الـ <span class="en">Myeloblast</span> أكبر وعنده نويات أكثر (2–3 وتوصل لـ 6)، بينما الـ <span class="en">Lymphoblast</span> أصغر ونوياته أقل!
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #2: Haemopoiesis Tree -->
+            <svg viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="hsc3d" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#93c5fd"></stop><stop offset="55%" stop-color="#2563eb"></stop><stop offset="100%" stop-color="#1e3a8a"></stop>
+                </radialGradient>
+                <radialGradient id="mye3d" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f9a8d4"></stop><stop offset="55%" stop-color="#db2777"></stop><stop offset="100%" stop-color="#831843"></stop>
+                </radialGradient>
+                <radialGradient id="lym3d" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#5eead4"></stop><stop offset="55%" stop-color="#0d9488"></stop><stop offset="100%" stop-color="#134e4a"></stop>
+                </radialGradient>
+                <filter id="ds2"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- Connectors -->
+              <path d="M210 52 L115 95 M210 52 L310 95 M115 135 L115 170 M310 135 L310 170" stroke="#64748b" stroke-width="2.5" fill="none"></path>
+              <!-- HSC -->
+              <g filter="url(#ds2)">
+                <circle cx="210" cy="34" r="22" fill="url(#hsc3d)"></circle>
+                <circle cx="210" cy="34" r="13" fill="#1e1b4b" opacity="0.65"></circle>
+                <ellipse cx="203" cy="25" rx="5" ry="3" fill="#fff" opacity="0.45"></ellipse>
+              </g>
+              <text x="210" y="70" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Haematopoietic Stem Cell</text>
+              <!-- Myeloid Progenitor -->
+              <g filter="url(#ds2)">
+                <circle cx="115" cy="112" r="20" fill="url(#mye3d)"></circle>
+                <circle cx="115" cy="112" r="12" fill="#500724" opacity="0.65"></circle>
+              </g>
+              <text x="115" y="146" fill="#f9a8d4" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Common Myeloid</text>
+              <!-- Lymphoid Progenitor -->
+              <g filter="url(#ds2)">
+                <circle cx="310" cy="112" r="20" fill="url(#lym3d)"></circle>
+                <circle cx="310" cy="112" r="12" fill="#042f2e" opacity="0.65"></circle>
+              </g>
+              <text x="310" y="146" fill="#5eead4" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Common Lymphoid</text>
+              <!-- Myeloblast (Larger, 3-6 nucleoli) -->
+              <g filter="url(#ds2)">
+                <circle cx="115" cy="196" r="26" fill="url(#mye3d)"></circle>
+                <circle cx="115" cy="196" r="18" fill="#4c0519" opacity="0.75"></circle>
+                <circle cx="108" cy="191" r="3.5" fill="#fbcfe8"></circle><circle cx="121" cy="193" r="3.5" fill="#fbcfe8"></circle><circle cx="114" cy="204" r="3.2" fill="#fbcfe8"></circle>
+              </g>
+              <text x="115" y="238" fill="#f1f5f9" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Myeloblast</text>
+              <text x="115" y="253" fill="#fda4af" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Larger • 2–3 (up to 6) Nucleoli</text>
+              <!-- Lymphoblast (Slightly smaller, fewer nucleoli) -->
+              <g filter="url(#ds2)">
+                <circle cx="310" cy="196" r="21" fill="url(#lym3d)"></circle>
+                <circle cx="310" cy="196" r="15" fill="#042f2e" opacity="0.8"></circle>
+                <circle cx="310" cy="194" r="3.5" fill="#99f6e4"></circle>
+              </g>
+              <text x="310" y="238" fill="#f1f5f9" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Lymphoblast</text>
+              <text x="310" y="253" fill="#5eead4" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Smaller • Fewer Nucleoli (1–2)</text>
+            </svg>
+            <span class="svg-caption">مخطط 3D لتكوّن الدم والفرق بين Myeloblast و Lymphoblast</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: Slides 6-7 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">03</span>
+            <h2 class="card-title">العدلات وارتفاعها <span class="en">Neutrophils &amp; Neutrophil Leukocytosis</span></h2>
+          </div>
+          <span class="slide-badge">Slides 6 – 7</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>المواصفات:</strong> أكثر كرية بيضاء شائعة بدم البالغين؛ قطرها <span class="en">10–14 µm</span>، نواتها متعددة الفصوص (<span class="en">multilobular nucleus</span>) بيها <strong>2–5 فصوص (<span class="en">segments</span>)</strong> وحبيبات بالسايتوبلازم.</li>
+              <li><strong>أسباب ارتفاع العدلات <span class="en">Neutrophil Leukocytosis</span> (7 مجموعات):</strong>
+                <br>1. <span class="en">Bacterial infections</span> (التهابات بكتيرية).
+                <br>2. <span class="en">Tissue necrosis</span> (موت الأنسجة، مثل الجلطة القلبية <span class="en">myocardial infarction</span>).
+                <br>3. <span class="en">Inflammation</span> (التهابات غير جرثومية مثل النقرس <span class="en">gout</span> و <span class="en">rheumatoid arthritis</span>).
+                <br>4. <span class="en">Drugs</span> (أدوية مثل <span class="en">corticosteroids</span> و <span class="en">lithium</span>).
+                <br>5. <span class="en">Haematological</span>: أمراض دم مثل <span class="en">Myeloproliferative disease</span> و <span class="en">Leukaemoid reaction</span>.
+                <br>6. <span class="en">Physiological</span> (فسيولوجية مثل الحمل <span class="en">pregnancy</span> والرياضة <span class="en">exercise</span>).
+                <br>7. <span class="en">Metabolic</span> (أيضية مثل الفشل الكلوي <span class="en">renal failure</span> والحماض <span class="en">acidosis</span>).
+              </li>
+            </ul>
+            <div class="callout callout-mnemonic">
+              <span class="callout-title">⚡ ربط سريع للحفظ (B-T-I-D-H-P-M):</span>
+              <strong>B</strong>acterial | <strong>T</strong>issue necrosis (MI) | <strong>I</strong>nflammation (Gout/RA) | <strong>D</strong>rugs (Steroids/Lithium) | <strong>H</strong>aematological | <strong>P</strong>hysiological (Pregnancy/Exercise) | <strong>M</strong>etabolic (Renal failure/Acidosis).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #3: 3D Neutrophil -->
+            <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="neutBody" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fce7f3"></stop><stop offset="65%" stop-color="#d8b4fe"></stop><stop offset="100%" stop-color="#9333ea"></stop>
+                </radialGradient>
+                <radialGradient id="neutLobe" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#7e22ce"></stop><stop offset="70%" stop-color="#4c1d95"></stop><stop offset="100%" stop-color="#2e1065"></stop>
+                </radialGradient>
+                <filter id="ds3"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <g filter="url(#ds3)">
+                <circle cx="180" cy="115" r="76" fill="url(#neutBody)"></circle>
+                <ellipse cx="152" cy="72" rx="22" ry="11" fill="#fff" opacity="0.35" transform="rotate(-25 152 72)"></ellipse>
+                <!-- 4 connected nuclear lobes -->
+                <path d="M145 105 Q165 80 185 95 Q205 110 212 130 Q180 145 155 135" stroke="#3b0764" stroke-width="5" fill="none"></path>
+                <circle cx="145" cy="105" r="20" fill="url(#neutLobe)"></circle>
+                <circle cx="184" cy="86" r="19" fill="url(#neutLobe)"></circle>
+                <circle cx="215" cy="122" r="20" fill="url(#neutLobe)"></circle>
+                <circle cx="165" cy="142" r="18" fill="url(#neutLobe)"></circle>
+                <!-- Fine cytoplasmic granules -->
+                <circle cx="130" cy="140" r="2.5" fill="#be185d"></circle><circle cx="220" cy="85" r="2.5" fill="#be185d"></circle>
+                <circle cx="195" cy="158" r="2.5" fill="#7e22ce"></circle><circle cx="122" cy="88" r="2.5" fill="#be185d"></circle>
+                <circle cx="235" cy="110" r="2.2" fill="#7e22ce"></circle><circle cx="150" cy="65" r="2.2" fill="#be185d"></circle>
+              </g>
+              <text x="180" y="212" fill="#38bdf8" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Neutrophil (10–14 µm)</text>
+              <text x="180" y="229" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">Multilobular Nucleus (2–5 Segments) + Granules</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D للعدلة (Neutrophil) بنواتها متعددة الفصوص</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: Slide 8 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">04</span>
+            <h2 class="card-title">نقص العدلات <span class="en">Neutropenia</span></h2>
+          </div>
+          <span class="slide-badge">Slide 8</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>التعريف:</strong> هبوط عدد العدلات بالدم لأقل من <span class="en">&lt; 1.5 × 10⁹/L</span>.</li>
+              <li><strong>الأسباب:</strong>
+                <br>• عدوى فيروسية <span class="en">Viral infection</span>.
+                <br>• عدوى بكتيرية شديدة <span class="en">Severe bacterial infection</span> مثل <strong>التيفوئيد <span class="en">typhoid</span></strong>.
+                <br>• مناعية <span class="en">Immune neutropenia</span> (<span class="en">autoimmune</span> أو <span class="en">autoimmune neonatal neutropenia</span>).
+                <br>• نقص شامل بخلايا الدم <span class="en">Pancytopenia</span> من أي سبب بما فيها فشل النخاع الدوائي <span class="en">drug-induced marrow aplasia</span>.
+              </li>
+              <li><strong>الأعراض السريرية <span class="en">Clinical features</span>:</strong> التهابات متكررة وخطيرة تزداد كلما قل العدد. إذا وصل العدد أقل من <span class="en">&lt; 0.5 × 10⁹/L</span> نسميها <strong><span class="en">Severe neutropenia</span></strong> وتسبب التهابات مهددة للحياة مثل <span class="en">pneumonia</span> و <span class="en">septicaemia</span>. <strong>تقرحات الفم <span class="en">Mouth ulceration</span></strong> شائعة جداً.</li>
+              <li><strong>الفحوصات <span class="en">Investigation</span>:</strong> مسحة الدم <span class="en">Blood film</span> (تؤكد النقص الشديد)، خزعة نخاع العظم <span class="en">Bone marrow</span> (تفرّق هل السبب ضعف إنتاج <span class="en">depressed production</span> لو زيادة تكسير <span class="en">increased destruction</span>)، وفحص أجسام مضادة <span class="en">Neutrophil antibody studies</span> إذا شكينا بسبب مناعي.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان قاتلة:</span>
+              البكتيريا عادةً ترفع العدلات، بس <strong>التيفوئيد (<span class="en">Typhoid</span>)</strong> يسوي <strong><span class="en">Neutropenia</span></strong>! ولا تخربط بين <span class="en">&lt; 1.5</span> (تعريف النقص) و <span class="en">&lt; 0.5</span> (النقص الشديد المهدد للحياة).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #4: Neutropenia Severity Meter -->
+            <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="meterBar" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e11d48"></stop><stop offset="35%" stop-color="#f59e0b"></stop><stop offset="100%" stop-color="#10b981"></stop>
+                </linearGradient>
+                <filter id="ds4"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <text x="190" y="30" fill="#f1f5f9" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Neutropenia Severity Scale (×10⁹/L)</text>
+              <rect x="30" y="55" width="320" height="28" rx="14" fill="url(#meterBar)" filter="url(#ds4)"></rect>
+              <!-- Markers -->
+              <line x1="115" y1="48" x2="115" y2="92" stroke="#fff" stroke-width="3"></line>
+              <text x="115" y="110" fill="#fb7185" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">&lt; 0.5 Severe</text>
+              <line x1="225" y1="48" x2="225" y2="92" stroke="#fff" stroke-width="3"></line>
+              <text x="225" y="110" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">&lt; 1.5 Neutropenia</text>
+              <!-- Danger Cards -->
+              <rect x="25" y="130" width="155" height="82" rx="12" fill="#2a121b" stroke="#fb7185" stroke-width="1.5"></rect>
+              <text x="102" y="152" fill="#fb7185" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Life-Threatening (&lt;0.5)</text>
+              <text x="102" y="172" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">• Pneumonia</text>
+              <text x="102" y="188" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">• Septicaemia</text>
+              <text x="102" y="204" fill="#fda4af" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">• Mouth Ulceration</text>
+
+              <rect x="198" y="130" width="157" height="82" rx="12" fill="#10253a" stroke="#38bdf8" stroke-width="1.5"></rect>
+              <text x="276" y="152" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Bone Marrow Check</text>
+              <text x="276" y="174" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Depressed Production</text>
+              <text x="276" y="190" fill="#94a3b8" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">vs</text>
+              <text x="276" y="205" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Increased Destruction</text>
+            </svg>
+            <span class="svg-caption">مقياس خطورة Neutropenia وفحوصاتها التشخيصية</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: Slides 9-10 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">05</span>
+            <h2 class="card-title">الحمضات وارتفاعها <span class="en">Eosinophils &amp; Eosinophilia</span></h2>
+          </div>
+          <span class="slide-badge">Slides 9 – 10</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>المواصفات:</strong> أكبر بشوية من الـ <span class="en">neutrophils</span>، نواتها عادةً <strong>ثنائية الفصوص (<span class="en">two lobes</span>)</strong> وحبيباتها السايتوبلازمية كبيرة وتنصبغ <strong>أحمر غامق (<span class="en">deeply red</span>)</strong>.</li>
+              <li><strong>تعريف <span class="en">Eosinophilia</span>:</strong> ارتفاعها بالدم المحيطي لأكثر من <span class="en">&gt; 0.4 × 10⁹/L</span>، وكلاسيكياً تصير بتفاعلات الحساسية (<span class="en">allergic reactions</span>).</li>
+              <li><strong>أسباب <span class="en">Eosinophilia</span> (6 مجموعات — احفظها كلها):</strong>
+                <br>1. <strong>طفيليات <span class="en">Parasitic infestations</span>:</strong> <span class="en">Ascaris</span>، <span class="en">Hookworm</span>، <span class="en">Strongyloides</span>.
+                <br>2. <strong>حساسية <span class="en">Allergic disorders</span>:</strong> <span class="en">Hay fever (allergic rhinitis)</span> وتفاعلات فرط التحسس ومنها <span class="en">drug reactions</span>.
+                <br>3. <strong>جلدية <span class="en">Skin disorders</span>:</strong> <span class="en">Urticaria</span>، <span class="en">Pemphigus</span>، <span class="en">Eczema</span>.
+                <br>4. <strong>رئوية <span class="en">Pulmonary disorders</span>:</strong> <span class="en">Bronchial asthma</span>، <span class="en">Tropical pulmonary eosinophilia</span>، <span class="en">Allergic bronchopulmonary aspergillosis (ABPA)</span>.
+                <br>5. <strong>أورام <span class="en">Malignant disorders</span>:</strong> <span class="en">Hodgkin's lymphoma</span>، <span class="en">Eosinophilic leukaemia</span>.
+                <br>6. <strong>متنوعة <span class="en">Miscellaneous</span>:</strong> <span class="en">Sarcoidosis</span>، <span class="en">Eosinophilic gastroenteritis</span>.
+              </li>
+            </ul>
+            <div class="callout callout-mnemonic">
+              <span class="callout-title">⚡ ربط سريع (P-A-S-P-M-M):</span>
+              <strong>P</strong>arasites | <strong>A</strong>llergy | <strong>S</strong>kin (Urticaria, Pemphigus, Eczema) | <strong>P</strong>ulmonary (Asthma, ABPA) | <strong>M</strong>alignancy (Hodgkin's) | <strong>M</strong>isc (Sarcoidosis).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #5: 3D Eosinophil -->
+            <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="eosBody" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffe4e6"></stop><stop offset="65%" stop-color="#fda4af"></stop><stop offset="100%" stop-color="#be123c"></stop>
+                </radialGradient>
+                <radialGradient id="redGran" cx="30%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ff6b6b"></stop><stop offset="60%" stop-color="#dc2626"></stop><stop offset="100%" stop-color="#7f1d1d"></stop>
+                </radialGradient>
+                <filter id="ds5"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <g filter="url(#ds5)">
+                <circle cx="180" cy="112" r="78" fill="url(#eosBody)"></circle>
+                <!-- Bilobed Nucleus -->
+                <path d="M148 112 Q180 95 212 112" stroke="#4c1d95" stroke-width="9" fill="none"></path>
+                <ellipse cx="145" cy="114" rx="22" ry="28" fill="url(#neutLobe)"></ellipse>
+                <ellipse cx="215" cy="114" rx="22" ry="28" fill="url(#neutLobe)"></ellipse>
+                <!-- Large Deeply Red Granules -->
+                <circle cx="135" cy="70" r="8" fill="url(#redGran)"></circle><circle cx="165" cy="58" r="8.5" fill="url(#redGran)"></circle>
+                <circle cx="200" cy="60" r="8" fill="url(#redGran)"></circle><circle cx="228" cy="76" r="7.5" fill="url(#redGran)"></circle>
+                <circle cx="122" cy="148" r="8" fill="url(#redGran)"></circle><circle cx="155" cy="166" r="8.5" fill="url(#redGran)"></circle>
+                <circle cx="195" cy="168" r="8" fill="url(#redGran)"></circle><circle cx="232" cy="148" r="7.5" fill="url(#redGran)"></circle>
+                <circle cx="180" cy="142" r="7.5" fill="url(#redGran)"></circle><circle cx="180" cy="82" r="7.5" fill="url(#redGran)"></circle>
+              </g>
+              <text x="180" y="212" fill="#fb7185" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Eosinophil (&gt;0.4 ×10⁹/L = Eosinophilia)</text>
+              <text x="180" y="229" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">Bilobed Nucleus + Large Deeply Red Granules</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D للحمضة (Eosinophil) بحبيباتها الحمراء الكبيرة</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6: Slide 11 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">06</span>
+            <h2 class="card-title">القعدات <span class="en">Basophils</span></h2>
+          </div>
+          <span class="slide-badge">Slide 11</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>المواصفات:</strong> نواتها تشبه نواة العدلات (<span class="en">neutrophils</span>)، لكن السايتوبلازم مليان <strong>حبيبات سوداء كبيرة (<span class="en">large black granules</span>)</strong> غالباً تغطي النواة.</li>
+              <li><strong>محتوى الحبيبات:</strong> تحتوي على <span class="en">histamine</span>، <span class="en">heparin</span>، وإنزيمات مثل <span class="en">myeloperoxidase</span>.</li>
+              <li><strong>الدور الفسيولوجي:</strong> بحسب نص الملزمة، دورها الفسيولوجي غير معروف بدقة (<span class="en">not known</span>).</li>
+              <li><strong>العدد والأهمية السريرية:</strong> عددها بالدم قليل جداً (<span class="en">&lt; 1 × 10⁹/L</span>)، ولكنها <strong>ترتفع بشكل ملحوظ في <span class="en">Chronic myeloid leukaemia (CML)</span></strong>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان:</span>
+              من تشوف سؤال عن ارتفاع الـ <span class="en">Basophils</span> (حبيبات سوداء تحتوي هستامين وهيبارين و MPO) فوراً اربطها بـ <strong><span class="en">CML</span></strong>!
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #6: 3D Basophil -->
+            <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="basoBody" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e0e7ff"></stop><stop offset="70%" stop-color="#818cf8"></stop><stop offset="100%" stop-color="#312e81"></stop>
+                </radialGradient>
+                <radialGradient id="blackGran" cx="30%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#4c1d95"></stop><stop offset="55%" stop-color="#1e1b4b"></stop><stop offset="100%" stop-color="#020617"></stop>
+                </radialGradient>
+                <filter id="ds6"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <g filter="url(#ds6)">
+                <circle cx="180" cy="110" r="76" fill="url(#basoBody)"></circle>
+                <!-- Partially hidden nucleus -->
+                <ellipse cx="165" cy="110" rx="34" ry="26" fill="#4c1d95" opacity="0.65"></ellipse>
+                <!-- Large Black/Deep Indigo Granules -->
+                <circle cx="140" cy="75" r="11" fill="url(#blackGran)"></circle><circle cx="172" cy="60" r="12" fill="url(#blackGran)"></circle>
+                <circle cx="206" cy="70" r="11" fill="url(#blackGran)"></circle><circle cx="228" cy="100" r="12" fill="url(#blackGran)"></circle>
+                <circle cx="128" cy="110" r="11.5" fill="url(#blackGran)"></circle><circle cx="162" cy="105" r="13" fill="url(#blackGran)"></circle>
+                <circle cx="195" cy="115" r="12" fill="url(#blackGran)"></circle><circle cx="142" cy="145" r="11" fill="url(#blackGran)"></circle>
+                <circle cx="178" cy="154" r="12" fill="url(#blackGran)"></circle><circle cx="212" cy="142" r="11" fill="url(#blackGran)"></circle>
+                <circle cx="190" cy="88" r="10" fill="url(#blackGran)"></circle><circle cx="152" cy="126" r="10" fill="url(#blackGran)"></circle>
+              </g>
+              <text x="180" y="208" fill="#a78bfa" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Basophil (&lt;1 ×10⁹/L | ↑↑ in CML)</text>
+              <text x="180" y="226" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" text-anchor="middle">Large Black Granules: Histamine • Heparin • MPO</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D للقعدة (Basophil) بحبيباتها السوداء الكثيفة</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 7: Slide 12 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">07</span>
+            <h2 class="card-title">الوحيدات <span class="en">Monocytes &amp; Monocytosis</span></h2>
+          </div>
+          <span class="slide-badge">Slide 12</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>المواصفات:</strong> <strong>أكبر كرية دم بيضاء</strong> بقطر <span class="en">12–20 µm</span>. نواتها غير منتظمة أو <strong>تشبه الكلية (<span class="en">kidney-shaped nucleus</span>)</strong> بكروماتين ناضج، سايتوبلازم وفير أزرق فاتح (<span class="en">abundant pale blue cytoplasm</span>)، نسبة النواة للسايتوبلازم قليلة (<span class="en">low N:C ratio</span>)، وتحتوي عادةً على فجوات (<span class="en">cytoplasmic vacuoles</span>).</li>
+              <li><strong>دورة الحياة:</strong> هي أسلاف الـ <span class="en">tissue macrophages</span> والـ <span class="en">dendritic cells</span>. تبقى بالدم ساعات قليلة فقط، وتلتصق بجدار الأوعية (<span class="en">Endothelial Cells</span> via <span class="en">Adhesion Molecules</span>) وتدخل للأنسجة وتتكاثر لسنوات طويلة (وتكون <span class="en">Foamy Macrophage</span> عند التهام <span class="en">LDL</span>).</li>
+              <li><strong>أسباب ارتفاعها <span class="en">Monocytosis (&gt; 0.8 × 10⁹/L)</span>:</strong>
+                <br>• التهابات بكتيرية مزمنة مثل السل <span class="en">tuberculosis</span>.
+                <br>• التهاب شغاف القلب <span class="en">infective endocarditis</span>.
+                <br>• اللوكيميا النقوية الوحيدية المزمنة <span class="en">chronic myelomonocytic leukaemia (CMML)</span>.
+              </li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #7: 3D Monocyte -->
+            <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="monoBody" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e0f2fe"></stop><stop offset="65%" stop-color="#7dd3fc"></stop><stop offset="100%" stop-color="#0369a1"></stop>
+                </radialGradient>
+                <filter id="ds7"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <g filter="url(#ds7)">
+                <!-- Large Monocyte -->
+                <circle cx="125" cy="108" r="72" fill="url(#monoBody)"></circle>
+                <!-- Kidney-shaped Nucleus -->
+                <path d="M98 78 C75 85 76 138 106 145 C132 150 152 135 148 115 C144 98 124 114 118 105 C112 96 125 72 98 78 Z" fill="url(#neutLobe)"></path>
+                <!-- Cytoplasmic Vacuoles -->
+                <circle cx="160" cy="86" r="8" fill="#f0f9ff" opacity="0.75" stroke="#0284c7" stroke-width="1"></circle>
+                <circle cx="170" cy="112" r="6" fill="#f0f9ff" opacity="0.75" stroke="#0284c7" stroke-width="1"></circle>
+                <circle cx="155" cy="138" r="7" fill="#f0f9ff" opacity="0.75" stroke="#0284c7" stroke-width="1"></circle>
+              </g>
+              <!-- Arrow to Macrophage -->
+              <path d="M208 108 L248 108" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"></path>
+              <polygon points="246,102 258,108 246,114" fill="#38bdf8"></polygon>
+              <!-- Tissue Macrophage -->
+              <g filter="url(#ds7)">
+                <path d="M275 80 Q305 55 330 78 Q355 95 340 125 Q335 155 300 148 Q265 150 268 115 Z" fill="url(#lym3d)"></path>
+                <circle cx="305" cy="108" r="16" fill="#134e4a"></circle>
+                <circle cx="285" cy="95" r="5" fill="#fde047" opacity="0.8"></circle>
+                <circle cx="325" cy="122" r="5" fill="#fde047" opacity="0.8"></circle>
+              </g>
+              <text x="125" y="202" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Monocyte (12–20 µm • Largest)</text>
+              <text x="125" y="218" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Kidney Nucleus + Vacuoles</text>
+              <text x="308" y="202" fill="#2dd4bf" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Macrophage</text>
+              <text x="308" y="218" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Tissue (Years)</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D للوحيدة (Monocyte) وتحولها إلى Macrophage بالأنسجة</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 8: Slide 13 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">08</span>
+            <h2 class="card-title">اللمفاويات <span class="en">Lymphocytes &amp; Lymphocytosis</span></h2>
+          </div>
+          <span class="slide-badge">Slide 13</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>الأنواع والوظيفة:</strong>
+                <br>• <span class="en">T cells</span>: مسؤولة عن المناعة الخلوية <span class="en">cellular immunity</span>.
+                <br>• <span class="en">B cells</span>: مسؤولة عن المناعة الخلطية (الأجسام المضادة) <span class="en">humoral immunity</span>.
+              </li>
+              <li><strong>المواصفات:</strong> خلايا صغيرة، أكبر بشوية من كرية الدم الحمراء (<span class="en">slightly larger than RBCs</span>)، نواتها مركزية غامقة الصبغة (<span class="en">dark-staining central nucleus</span>) وحولها حافة رقيقة جداً من السايتوبلازم (<span class="en">scanty peripheral cytoplasm</span>).</li>
+              <li><strong>أسباب ارتفاعها <span class="en">Lymphocytosis (&gt; 5 × 10⁹/L)</span>:</strong>
+                <br>• عدوى فيروسية <span class="en">viral infections</span> خصوصاً <span class="en">EBV, CMV, HIV</span>.
+                <br>• عدوى مزمنة <span class="en">chronic infections</span> مثل <span class="en">tuberculosis</span> و <span class="en">toxoplasmosis</span>.
+                <br>• أورام لمفاوية: <span class="en">Chronic lymphocytic leukaemia (CLL)</span> وبعض الـ <span class="en">lymphomas</span>.
+              </li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #8: 3D Lymphocyte vs RBC -->
+            <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#ds3)">
+                <!-- RBC for size reference -->
+                <circle cx="95" cy="112" r="36" fill="url(#rbc3d)"></circle>
+                <circle cx="95" cy="112" r="14" fill="#7f1d1d" opacity="0.5"></circle>
+                <!-- Lymphocyte (slightly larger) -->
+                <circle cx="240" cy="110" r="46" fill="url(#monoBody)"></circle>
+                <circle cx="240" cy="110" r="37" fill="url(#neutLobe)"></circle>
+                <ellipse cx="226" cy="94" rx="10" ry="6" fill="#fff" opacity="0.25" transform="rotate(-25 226 94)"></ellipse>
+              </g>
+              <text x="95" y="175" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">RBC (~7.5 µm)</text>
+              <text x="240" y="175" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Lymphocyte</text>
+              <text x="240" y="192" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Scanty Cytoplasm Rim • Dark Central Nucleus</text>
+              <text x="180" y="216" fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">T-Cells (Cellular) • B-Cells (Humoral) • &gt;5 = Lymphocytosis</text>
+            </svg>
+            <span class="svg-caption">مقارنة حجم 3D بين الـ Lymphocyte وكرية الدم الحمراء</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 9: Slides 14-16 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">09</span>
+            <h2 class="card-title">الأورام الدموية الخبيثة وتعريف اللوكيميا <span class="en">Haematological Malignancies &amp; Leukaemias</span></h2>
+          </div>
+          <span class="slide-badge">Slides 14 – 16</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>تصنيف أورام نخاع العظم حسب 3 معايير:</strong>
+                1. العرض السريري <span class="en">Presentation</span> (حاد <span class="en">acute</span> أو مزمن <span class="en">chronic</span>).
+                2. التوزيع النسيجي <span class="en">Tissue distribution</span> (بالدم والنخاع مثل اللوكيميا، أو بالعقد اللمفاوية والأنسجة).
+                3. المنشأ النسيجي <span class="en">Histogenesis</span> (<span class="en">myeloid</span> أو <span class="en">lymphoid</span>).
+              </li>
+              <li><strong>تعريف <span class="en">Leukaemias</span>:</strong> تكاثر ورمي (<span class="en">neoplastic proliferations</span>) لأسلاف كريات الدم البيضاء، يؤدي إلى:
+                <br>• استبدال منتشر لنخاع العظم الطبيعي (<span class="en">diffuse replacement of normal bone marrow</span>) مع تجمع متغير للخلايا الشاذة بالدم.
+                <br>• ارتشاح وغزو الأعضاء (<span class="en">infiltration of organs</span>): <strong>الكبد <span class="en">liver</span>، الطحال <span class="en">spleen</span>، العقد <span class="en">lymph nodes</span>، السحايا <span class="en">meninges</span>، والغدد التناسلية <span class="en">gonads</span></strong>.
+                <br>• النتيجة الأخطر (خصوصاً بالحاد): <strong>فشل نخاع العظم <span class="en">Bone marrow failure</span></strong> ← فقر دم <span class="en">anaemia</span>، نقص عدلات <span class="en">neutropenia</span>، ونقص صفيحات <span class="en">thrombocytopenia</span>.
+              </li>
+              <li><strong>الأنواع الأربعة الرئيسية:</strong> <span class="en">AML</span>، <span class="en">CML</span>، <span class="en">ALL</span> (أكثر شي بالأطفال)، <span class="en">CLL</span> (مرض كبار السن).</li>
+              <li><strong>طرق التشخيص:</strong> مسحة دم ونخاع مصبوغة، <span class="en">Immunophenotyping</span>، <span class="en">Cytogenetics</span>، و <span class="en">Molecular genetics</span> (أساسية للتصنيف الدقيق وتحديد الإنذار <span class="en">prognostication</span>). نحدد نوع ونضج الخلية عبر <span class="en">cytosolic enzymes</span> و <span class="en">surface antigens</span>.</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #9: Bone Marrow Failure & Infiltration -->
+            <svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="18" width="160" height="204" rx="16" fill="#1e132d" stroke="#a78bfa" stroke-width="1.5"></rect>
+              <text x="98" y="42" fill="#a78bfa" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Bone Marrow Failure</text>
+              <text x="98" y="68" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">↓ RBC → Anaemia</text>
+              <text x="98" y="102" fill="#fbbf24" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">↓ Neut → Infections</text>
+              <text x="98" y="136" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle">↓ Plt → Bleeding</text>
+              <rect x="34" y="160" width="128" height="44" rx="10" fill="#4c1d95" opacity="0.6"></rect>
+              <text x="98" y="186" fill="#e9d5ff" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Blasts Crowd Marrow</text>
+
+              <rect x="200" y="18" width="162" height="204" rx="16" fill="#10253a" stroke="#2dd4bf" stroke-width="1.5"></rect>
+              <text x="281" y="42" fill="#2dd4bf" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Organ Infiltration</text>
+              <g font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">
+                <rect x="220" y="56" width="122" height="24" rx="8" fill="#1e3a5f"></rect><text x="281" y="72">Liver &amp; Spleen</text>
+                <rect x="220" y="88" width="122" height="24" rx="8" fill="#1e3a5f"></rect><text x="281" y="104">Lymph Nodes</text>
+                <rect x="220" y="120" width="122" height="24" rx="8" fill="#1e3a5f"></rect><text x="281" y="136">Meninges (CNS)</text>
+                <rect x="220" y="152" width="122" height="24" rx="8" fill="#1e3a5f"></rect><text x="281" y="168">Gonads</text>
+              </g>
+              <text x="281" y="205" fill="#94a3b8" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Diagnosed: Film + Immuno + Genetics</text>
+            </svg>
+            <span class="svg-caption">آلية فشل نخاع العظم وارتشاح الأعضاء باللوكيميا</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 10: Slides 17-18 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">10</span>
+            <h2 class="card-title">الوبائيات وعوامل الخطورة <span class="en">Epidemiology &amp; Aetiology</span></h2>
+          </div>
+          <span class="slide-badge">Slides 17 – 18</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>معدل الحدوث:</strong> تقريباً <span class="en">10 / 100,000</span> سنوياً، أقل بشوية من نصفها حالات حادة (<span class="en">acute leukaemia</span>).</li>
+              <li><strong>الذكور أكثر من الإناث:</strong> النسبة <span class="en">3:2</span> في <span class="en">Acute leukaemia</span>، و <span class="en">2:1</span> في <span class="en">CLL</span>، و <span class="en">1.3:1</span> في <span class="en">CML</span>.</li>
+              <li><strong>التوزيع الجغرافي والعمر:</strong> الـ <span class="en">CLL</span> نادر بشكل لافت عند الصينيين والأعراق القريبة (<span class="en">Chinese and related races</span>). الـ <span class="en">ALL</span> ذروته بالأطفال <strong>1–5 سنوات</strong>. الـ <span class="en">AML</span> أقل شي بالشباب ويرتفع بقوة فوق عمر <strong>50 سنة</strong>. المزمنة بمنتصف وكبر العمر.</li>
+              <li><strong>عوامل الخطورة (السبب مجهول بالأغلبية، لكن توجد 4 مجموعات):</strong>
+                <br>1. <strong>إشعاع مؤين <span class="en">Ionizing radiation</span>:</strong> القنابل الذرية باليابان (<span class="en">myeloid leukaemia</span>)، العلاج الإشعاعي لـ <span class="en">ankylosing spondylitis</span>، وأشعة X التشخيصية للجنين بالحمل.
+                <br>2. <strong>أدوية سامة وكيماويات <span class="en">Cytotoxic drugs</span>:</strong> خصوصاً <span class="en">alkylating agents</span> (تسوي <span class="en">myeloid leukaemia</span> بعد فترة كمون سنوات)، والتعرض الصناعي للبنزين <span class="en">benzene</span>.
+                <br>3. <strong>فيروسات <span class="en">Retroviruses</span>:</strong> فيروس <span class="en">HTLV-1</span> (خصوصاً باليابان).
+                <br>4. <strong>وراثية <span class="en">Genetic</span>:</strong> التوأم المتطابق <span class="en">Identical twin</span> لمريض لوكيميا، ومتلازمة داون <span class="en">Down's syndrome</span>.
+              </li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #10: Risk Factors & M:F Ratios -->
+            <svg viewBox="0 0 380 235" xmlns="http://www.w3.org/2000/svg">
+              <text x="190" y="24" fill="#38bdf8" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">Male : Female Ratios &amp; Key Risk Factors</text>
+              <!-- Bars -->
+              <text x="30" y="54" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">CLL (2:1)</text>
+              <rect x="130" y="42" width="200" height="16" rx="8" fill="#0d9488"></rect>
+              <text x="30" y="80" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Acute (3:2)</text>
+              <rect x="130" y="68" width="150" height="16" rx="8" fill="#0284c7"></rect>
+              <text x="30" y="106" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">CML (1.3:1)</text>
+              <rect x="130" y="94" width="130" height="16" rx="8" fill="#7c3aed"></rect>
+              <!-- 4 Risk Badges -->
+              <rect x="20" y="128" width="165" height="44" rx="10" fill="#1e293b" stroke="#fbbf24"></rect>
+              <text x="102" y="146" fill="#fbbf24" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">☢️ Ionizing Radiation</text>
+              <text x="102" y="162" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" text-anchor="middle">Atomic bomb • Fetal X-ray</text>
+
+              <rect x="195" y="128" width="165" height="44" rx="10" fill="#1e293b" stroke="#fb7185"></rect>
+              <text x="277" y="146" fill="#fb7185" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">🧪 Cytotoxic / Benzene</text>
+              <text x="277" y="162" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" text-anchor="middle">Alkylating agents • Industrial</text>
+
+              <rect x="20" y="180" width="165" height="44" rx="10" fill="#1e293b" stroke="#a78bfa"></rect>
+              <text x="102" y="198" fill="#a78bfa" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">🦠 Retrovirus (HTLV-1)</text>
+              <text x="102" y="214" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" text-anchor="middle">Particularly in Japan</text>
+
+              <rect x="195" y="180" width="165" height="44" rx="10" fill="#1e293b" stroke="#34d399"></rect>
+              <text x="277" y="198" fill="#34d399" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">🧬 Genetic Factors</text>
+              <text x="277" y="214" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9" text-anchor="middle">Down's Syndrome • Twins</text>
+            </svg>
+            <span class="svg-caption">نسب الذكور للإناث وعوامل الخطورة الأربعة للوكيميا</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 11: Slides 19-21 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">11</span>
+            <h2 class="card-title">اللوكيميا النخاعية الحادة <span class="en">AML &amp; Auer Rods</span></h2>
+          </div>
+          <span class="slide-badge">Slides 19 – 21</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>العمر والمنشأ:</strong> متوسط العمر عند التشخيص <strong>65 سنة</strong>. قد تنشأ فجأة (<span class="en">de novo</span>) أو ثانوية (<span class="en">secondary</span>) بعد <span class="en">myelodysplasia</span> أو علاج كيميائي سابق.</li>
+              <li><strong>شكل الـ <span class="en">Blasts</span> و <span class="en">Auer Rods</span> (سلايد 20–21):</strong> الـ <span class="en">Myeloblast</span> أكبر من الخلية الطبيعية، نواتها غير ناضجة (<span class="en">nucleolus, open chromatin</span>)، سايتوبلازم شاذ، نادراً تنشاف عند الطبيعيين؛ وجودها يدل على لوكيميا حادة أو تحول مزمن لحاد (<span class="en">CML blast crisis</span>). وجود <strong><span class="en">Auer rods</span></strong> (عصيات إبرية بالسايتوبلازم) يشخص <strong><span class="en">AML (M2/M3)</span></strong>!</li>
+              <li><strong>الفحوصات الشاملة <span class="en">Investigations</span>:</strong>
+                <br>• <span class="en">FBC</span>: هيموغلوبين نازل، صفيحات نازلة، <span class="en">WBC</span> عادةً مرتفع (وأحياناً نازل!).
+                <br>• <span class="en">Bone marrow aspirate</span>: زيادة الخلوية، نقص إنتاج الحمر والصفيحات (<span class="en">reduced erythropoiesis &amp; megakaryocytes</span>)، واستبدال بـ <strong><span class="en">blast cells &gt; 20%</span></strong> (غالباً توصل 100%).
+                <br>• <span class="en">Immunophenotyping</span>، <span class="en">Cytogenetic FISH / real-time PCR</span>، <span class="en">Molecular genetics</span>.
+                <br>• <span class="en">Coagulation profile</span>: لاستبعاد <span class="en">DIC</span> (ارتفاع <span class="en">PT, APTT</span>، نقص <span class="en">fibrinogen</span>، ارتفاع <span class="en">D-dimers / FDPs</span>).
+                <br>• <span class="en">Biochemistry</span>: <span class="en">serum urate</span>، وظائف الكلى والكبد.
+                <br>• <span class="en">Cardiac function</span>: تخطيط قلب <span class="en">ECG</span> وإيكو <span class="en">echocardiogram</span> (قبل العلاج الكيميائي).
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفات امتحان AML:</span>
+              1. نسبة الـ Blasts للتشخيص <strong><span class="en">&gt; 20%</span></strong>.<br>
+              2. الـ <strong><span class="en">Auer rods</span></strong> خاصة بـ <span class="en">AML (M2/M3)</span>.<br>
+              3. الـ <span class="en">WBC</span> بالـ AML ممكن يكون <strong>نازل</strong> أحياناً مو شرط دائماً مرتفع!
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #11: 3D Myeloblast with Auer Rods -->
+            <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="amlBody" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#c4b5fd"></stop><stop offset="65%" stop-color="#7c3aed"></stop><stop offset="100%" stop-color="#3b0764"></stop>
+                </radialGradient>
+                <filter id="glowRed"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#fb7185"></feDropShadow></filter>
+              </defs>
+              <g filter="url(#ds3)">
+                <circle cx="170" cy="112" r="78" fill="url(#amlBody)"></circle>
+                <!-- Large immature open chromatin nucleus -->
+                <circle cx="155" cy="108" r="52" fill="#4c1d95" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                <!-- Prominent Nucleoli -->
+                <circle cx="140" cy="96" r="9" fill="#e9d5ff" opacity="0.85"></circle>
+                <circle cx="170" cy="116" r="8" fill="#e9d5ff" opacity="0.85"></circle>
+                <!-- Glowing Auer Rods in cytoplasm -->
+                <line x1="212" y1="88" x2="232" y2="122" stroke="#ff2e63" stroke-width="4.5" stroke-linecap="round" filter="url(#glowRed)"></line>
+                <line x1="205" y1="114" x2="234" y2="104" stroke="#ff2e63" stroke-width="4" stroke-linecap="round" filter="url(#glowRed)"></line>
+              </g>
+              <!-- Labels -->
+              <line x1="140" y1="87" x2="72" y2="48" stroke="#e9d5ff" stroke-width="1.5"></line>
+              <text x="68" y="44" fill="#e9d5ff" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="end">Nucleolus</text>
+              <line x1="226" y1="104" x2="274" y2="76" stroke="#fb7185" stroke-width="2"></line>
+              <text x="278" y="74" fill="#fb7185" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">Auer Rods</text>
+              <text x="278" y="88" fill="#fda4af" font-family="Inter,sans-serif" font-size="9.5">(AML M2/M3)</text>
+              <text x="180" y="212" fill="#38bdf8" font-family="Inter,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">AML Myeloblast (BM Blasts &gt; 20%)</text>
+              <text x="180" y="229" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Median Age: 65 yrs • Open Chromatin • Check DIC &amp; Echo</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D لـ Myeloblast مع عصيات Auer Rods المميزة لـ AML</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 12: Slides 22-24 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">12</span>
+            <h2 class="card-title">اللوكيميا النخاعية المزمنة <span class="en">Chronic Myeloid Leukaemia (CML)</span></h2>
+          </div>
+          <span class="slide-badge">Slides 22 – 24</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>الهوية والجينات:</strong> تشكل <strong>14%</strong> من كل اللوكيميات، تتبع عائلة <span class="en">MPNs</span>، تصيب البالغين حصراً تقريباً (ذروتها <strong>40–60 سنة</strong>). تُعرّف بوجود <strong>كروموسوم فيلادلفيا <span class="en">Philadelphia chromosome t(9;22)</span></strong>: يظهر وراثياً خلوياً <span class="en">cytogenetically</span> بـ <strong>95%</strong> أو جزيئياً <span class="en">molecularly</span> بـ <strong>5%</strong>.</li>
+              <li><strong>المسار:</strong> بطيئة التقدم، إذا لم تُعالج تتحول إلى <strong><span class="en">Blast crisis</span></strong> (<strong>75% <span class="en">myeloid</span></strong> و <strong>25% <span class="en">lymphoid</span></strong>) أو <span class="en">myelofibrosis</span> مع وفاة بمتوسط <strong>3–4 سنوات</strong>.</li>
+              <li><strong>الأعراض والعلامات:</strong> بعض المرضى بدون أعراض. الأعراض: فقر دم (ضيق نفس)، انزعاج بالبطن بسبب تضخم الطحال، نقص وزن، حمى وتعرق بدون عدوى، <strong>صداع بسبب <span class="en">hyperleucocytosis</span></strong>، نزف/كدمات (غير شائع). العلامات: شحوب <span class="en">pallor</span>، <strong>تضخم طحال ضخم <span class="en">massive splenomegaly</span></strong>، <strong>تضخم العقد <span class="en">lymphadenopathy</span> (غير شائع ويدل على <span class="en">blast crisis</span>!)</strong>، و<strong>نزف شبكية <span class="en">retinal haemorrhage</span> بسبب <span class="en">leucostasis</span></strong>.</li>
+              <li><strong>الفحوصات:</strong> <span class="en">Hb</span> نازل (<span class="en">normochromic normocytic</span>)، <strong><span class="en">WBC &gt; 100 × 10⁹/L</span></strong>، صفيحات نازلة أو طبيعية أو مرتفعة. مسحة الدم: <span class="en">neutrophilia</span> مع كل طيف الخلايا النخاعية الناضجة + <strong>ارتفاع <span class="en">basophils &amp; eosinophils</span></strong>. التشخيص الجيني عبر <span class="en">Cytogenetics t(9;22)</span> و <span class="en">FISH / RT-PCR</span>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان CML:</span>
+              1. تضخم العقد اللمفاوية <span class="en">Lymphadenopathy</span> بالـ CML نادر، وإذا ظهر يعني المريض دخل <strong><span class="en">Blast crisis</span></strong>!<br>
+              2. نزف الشبكية <span class="en">Retinal haemorrhage</span> سببه <span class="en">Leucostasis</span> (تكدس الكريات البيض).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #12: Philadelphia Chromosome t(9;22) -->
+            <svg viewBox="0 0 380 235" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="chr9" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop>
+                </linearGradient>
+                <linearGradient id="chr22" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fbbf24"></stop><stop offset="100%" stop-color="#b45309"></stop>
+                </linearGradient>
+              </defs>
+              <text x="190" y="24" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle">Philadelphia Chromosome — t(9;22)</text>
+              <!-- Normal Chr 9 & 22 -->
+              <rect x="48" y="45" width="24" height="115" rx="12" fill="url(#chr9)" filter="url(#ds4)"></rect>
+              <text x="60" y="178" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Chr 9</text>
+              <rect x="98" y="75" width="24" height="85" rx="12" fill="url(#chr22)" filter="url(#ds4)"></rect>
+              <text x="110" y="178" fill="#fbbf24" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Chr 22</text>
+              <!-- Arrow -->
+              <path d="M145 105 L200 105" stroke="#2dd4bf" stroke-width="3"></path>
+              <polygon points="198,99 210,105 198,111" fill="#2dd4bf"></polygon>
+              <text x="175" y="95" fill="#2dd4bf" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">t(9;22)</text>
+              <!-- Derivative 9 & Ph (22) -->
+              <rect x="235" y="45" width="24" height="100" rx="12" fill="url(#chr9)"></rect>
+              <rect x="235" y="135" width="24" height="32" rx="10" fill="url(#chr22)"></rect>
+              <text x="247" y="184" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle">der(9)</text>
+
+              <rect x="295" y="82" width="26" height="58" rx="12" fill="url(#chr22)" filter="url(#glowRed)"></rect>
+              <rect x="295" y="132" width="26" height="22" rx="9" fill="url(#chr9)"></rect>
+              <text x="308" y="172" fill="#fb7185" font-family="Inter,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Ph (BCR-ABL)</text>
+              <text x="190" y="214" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">WBC &gt; 100 • Massive Splenomegaly • ↑ Basophils &amp; Eosinophils</text>
+            </svg>
+            <span class="svg-caption">رسم 3D لانتقال الكروموسومات t(9;22) وتكوين Philadelphia Chromosome</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 13: Slides 25 & 28 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">13</span>
+            <h2 class="card-title">اللوكيميا اللمفاوية الحادة <span class="en">Acute Lymphoblastic Leukaemia (ALL)</span></h2>
+          </div>
+          <span class="slide-badge">Slides 25 &amp; 28</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>الفئة العمرية:</strong> تمتاز بمتوسط عمر منخفض جداً عند التشخيص، وهي <strong>أكثر ورم خبيث شيوعاً عند الأطفال (<span class="en">commonest malignancy in childhood</span>)</strong> وذروتها بين <strong>1–5 سنوات</strong>.</li>
+              <li><strong>شكل الـ <span class="en">Blast cells (Lymphoblasts)</span>:</strong> كريات بيضاء كبيرة نسبياً ذات <strong>كروماتين ناعم (<span class="en">fine chromatin</span>)</strong>، نويات (<span class="en">nucleoli</span>)، وسايتوبلازم قاعدي (<span class="en">basophilic cytoplasm</span>) رقيق الحافة (بدون <span class="en">Auer rods</span>).</li>
+              <li><strong>التعرف عليها بالدم:</strong> الـ <span class="en">Blast cells</span> لا تظهر طبيعياً بالدم المحيطي؛ عند ظهورها نعرفها من <strong>حجمها الكبير ونواتها البدائية (<span class="en">primitive nuclei containing nucleoli</span>)</strong>.</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #13: ALL Lymphoblasts -->
+            <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#ds3)">
+                <circle cx="110" cy="95" r="36" fill="url(#lym3d)"></circle><circle cx="110" cy="95" r="29" fill="#3b0764"></circle><circle cx="105" cy="90" r="5" fill="#c4b5fd"></circle>
+                <circle cx="195" cy="88" r="38" fill="url(#lym3d)"></circle><circle cx="195" cy="88" r="31" fill="#3b0764"></circle><circle cx="192" cy="84" r="5.5" fill="#c4b5fd"></circle>
+                <circle cx="268" cy="112" r="35" fill="url(#lym3d)"></circle><circle cx="268" cy="112" r="28" fill="#3b0764"></circle><circle cx="264" cy="108" r="4.5" fill="#c4b5fd"></circle>
+                <circle cx="152" cy="148" r="37" fill="url(#lym3d)"></circle><circle cx="152" cy="148" r="30" fill="#3b0764"></circle><circle cx="148" cy="145" r="5" fill="#c4b5fd"></circle>
+                <circle cx="70" cy="158" r="16" fill="url(#rbc3d)"></circle>
+                <circle cx="242" cy="168" r="16" fill="url(#rbc3d)"></circle>
+              </g>
+              <text x="180" y="205" fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">ALL Lymphoblasts (Commonest in Childhood)</text>
+              <text x="180" y="222" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">Fine Chromatin • Primitive Nuclei with Nucleoli • No Auer Rods</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D لخلايا ALL Lymphoblasts بالمسحة الدموية</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 14: Slides 26-27 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">14</span>
+            <h2 class="card-title">اللوكيميا اللمفاوية المزمنة <span class="en">Chronic Lymphocytic Leukaemia (CLL)</span></h2>
+          </div>
+          <span class="slide-badge">Slides 26 – 27</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>الأهمية والمنشأ:</strong> <strong>أكثر لوكيميا شيوعاً على الإطلاق</strong>، تصيب كبار السن (متوسط العمر <strong>65–67 سنة</strong>). تنتج من تكاثر نسيلي للمفاويات صغيرة وتكون <strong>95% من نوع <span class="en">B-cell</span></strong>.</li>
+              <li><strong>الأعراض والعلامات:</strong> الأغلبية بدون أعراض (تُكتشف بالصدفة بتحليل دم روتيني). الأعراض الشائعة: التهابات متكررة (بسبب نقص المناعة ونقص <span class="en">immunoglobulins</span>)، فقر دم (انحلالي <span class="en">haemolysis</span> أو ارتشاح النخاع)، <strong>تضخم عقد لمفاوية غير مؤلم <span class="en">painless lymphadenopathy</span></strong>، وانزعاج بالربع العلوي الأيسر <span class="en">LUQ discomfort</span> (تضخم الطحال). العلامات: فقر دم، حمى، <span class="en">lymphadenopathy</span> (موضعي أو معمم)، و <span class="en">hepatosplenomegaly</span> (أحياناً ضخم).</li>
+              <li><strong>الفحوصات:</strong>
+                <br>• <span class="en">Blood count</span>: <span class="en">Hb</span> طبيعي أو نازل، <span class="en">WBC</span> مرتفع مع <strong><span class="en">lymphocytosis &gt; 5 × 10⁹/L</span> (شرط التشخيص!)</strong>، صفيحات طبيعية أو نازلة.
+                <br>• <span class="en">Blood film</span>: لمفاويات صغيرة/متوسطة <strong>ناضجة وطبيعية الشكل</strong>، <strong>ولا توجد <span class="en">immature blasts</span></strong>.
+                <br>• <strong><span class="en">Immunophenotyping</span>:</strong> خلايا B موجبة بقوة لـ <strong><span class="en">CD19+, CD5+, CD23+</span></strong> مع تعبير ضعيف (<span class="en">weak expression</span>) لـ <strong><span class="en">CD20, CD79b</span></strong> والـ <span class="en">surface immunoglobulin (kappa &amp; lambda)</span>.
+                <br>• <span class="en">Cytogenetics / FISH</span>: ليست أساسية للتشخيص لكنها مهمة لتحديد الإنذار (<span class="en">prognosis</span>).
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🚨 لوفة امتحان CLL:</span>
+              1. بالـ CLL ماكو Blasts! الخلايا شكلها ناضج وطبيعي.<br>
+              2. الماركرات الذهبية: <strong>قوية (<span class="en">CD19, CD5, CD23</span>)</strong> وضعيفة (<span class="en">CD20, CD79b</span>).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #14: CLL B-Cell with CD Markers -->
+            <svg viewBox="0 0 360 235" xmlns="http://www.w3.org/2000/svg">
+              <g filter="url(#ds3)">
+                <circle cx="180" cy="112" r="56" fill="url(#monoBody)"></circle>
+                <circle cx="180" cy="112" r="46" fill="url(#neutLobe)"></circle>
+              </g>
+              <!-- Strong CD Markers -->
+              <rect x="26" y="42" width="66" height="24" rx="12" fill="#059669"></rect><text x="59" y="58" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">CD19+</text>
+              <line x1="92" y1="58" x2="136" y2="82" stroke="#34d399" stroke-width="2"></line>
+
+              <rect x="268" y="42" width="66" height="24" rx="12" fill="#059669"></rect><text x="301" y="58" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">CD5+</text>
+              <line x1="268" y1="58" x2="224" y2="82" stroke="#34d399" stroke-width="2"></line>
+
+              <rect x="268" y="138" width="66" height="24" rx="12" fill="#059669"></rect><text x="301" y="154" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">CD23+</text>
+              <line x1="268" y1="146" x2="228" y2="132" stroke="#34d399" stroke-width="2"></line>
+
+              <!-- Weak Markers -->
+              <rect x="18" y="138" width="90" height="24" rx="12" fill="#334155" stroke="#94a3b8" stroke-dasharray="3 2"></rect>
+              <text x="63" y="154" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Weak CD20/79b</text>
+              <line x1="108" y1="146" x2="132" y2="132" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"></line>
+
+              <text x="180" y="204" fill="#34d399" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">CLL Mature B-Cell (95% • &gt;5 ×10⁹/L)</text>
+              <text x="180" y="222" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" text-anchor="middle">No Blasts • Elderly (65–67y) • FISH for Prognosis</text>
+            </svg>
+            <span class="svg-caption">مجسم 3D لخلية CLL البائية وعلاماتها المناعية السطحية</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 15: Slide 29 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-num">15</span>
+            <h2 class="card-title">تركيب نخاع العظم الطبيعي <span class="en">Structure of Normal Bone Marrow</span></h2>
+          </div>
+          <span class="slide-badge">Slide 29</span>
+        </div>
+        <div class="card-body">
+          <div class="card-text">
+            <ul>
+              <li><strong>الدعامة والأوعية:</strong> يتكون النخاع من عارضات عظمية <span class="en">Bony trabecula</span> وجيوب وعائية <span class="en">Vascular sinusoid</span> تعبر منها الخلايا الناضجة إلى الدم، بالإضافة إلى خلايا دهنية <span class="en">Fat cell</span>.</li>
+              <li><strong>توزيع الخلايا المنتجة للدم:</strong>
+                <br>• قرب العظم: توجد الـ <span class="en">Blast cells and progenitor cells</span> و <span class="en">Myelocyte</span>.
+                <br>• وسط النخاع: توجد <span class="en">Megakaryocyte</span> (خلايا عملاقة تنتج الصفيحات)، وعش الكريات الحمر <span class="en">Erythroid 'nest'</span>، بالإضافة إلى <span class="en">Neutrophil</span> و <span class="en">Lymphocyte</span>.
+              </li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- 3D SVG #15: Normal Bone Marrow Cross-Section -->
+            <svg viewBox="0 0 380 235" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bony Trabeculae -->
+              <path d="M15 20 L85 20 L65 215 L15 215 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"></path>
+              <text x="45" y="120" fill="#92400e" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" transform="rotate(-90 45 120)">Bony Trabecula</text>
+              <!-- Marrow Cavity -->
+              <rect x="85" y="20" width="280" height="195" rx="12" fill="#1e1b4b" stroke="#4f46e5" stroke-width="1.5"></rect>
+              <!-- Vascular Sinusoid -->
+              <path d="M265 20 Q290 60 365 55 L365 32 Q305 35 288 20 Z" fill="#dc2626" opacity="0.85"></path>
+              <text x="315" y="45" fill="#fff" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">Vascular Sinusoid</text>
+              <!-- Fat Cells -->
+              <circle cx="155" cy="70" r="20" fill="#f8fafc" opacity="0.9"></circle><circle cx="245" cy="145" r="22" fill="#f8fafc" opacity="0.9"></circle>
+              <text x="155" y="73" fill="#334155" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">Fat Cell</text>
+              <!-- Megakaryocyte -->
+              <circle cx="215" cy="78" r="22" fill="url(#mye3d)"></circle><circle cx="215" cy="78" r="11" fill="#4c0519"></circle>
+              <text x="215" y="112" fill="#f9a8d4" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">Megakaryocyte</text>
+              <!-- Erythroid Nest -->
+              <circle cx="145" cy="155" r="8" fill="url(#rbc3d)"></circle><circle cx="160" cy="162" r="8" fill="url(#rbc3d)"></circle><circle cx="152" cy="144" r="8" fill="url(#rbc3d)"></circle>
+              <text x="152" y="184" fill="#fda4af" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">Erythroid 'Nest'</text>
+              <!-- Blasts near bone -->
+              <circle cx="104" cy="52" r="9" fill="#a78bfa"></circle><circle cx="104" cy="74" r="9" fill="#a78bfa"></circle>
+              <text x="108" y="100" fill="#c4b5fd" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">Blasts</text>
+              <!-- Myelocyte / Neutrophil / Lymphocyte -->
+              <circle cx="310" cy="110" r="11" fill="url(#neutBody)"></circle>
+              <text x="310" y="132" fill="#e9d5ff" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">Neutrophil</text>
+              <circle cx="315" cy="175" r="9" fill="url(#lym3d)"></circle>
+              <text x="315" y="196" fill="#5eead4" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">Lymphocyte</text>
+            </svg>
+            <span class="svg-caption">مقطع عرضي 3D لتركيب نخاع العظم الطبيعي (Slide 29)</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: الزبدة والمقارنات (TABLES, ALGORITHM, NUMBERS)
+         ================================================================ -->
+    <section id="tab-summary" class="section-panel">
+
+      <h2 class="section-heading">📋 1. جدول المقارنة الذهبي بين اللوكيميات الأربع <span class="en">AML vs CML vs ALL vs CLL</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th><span class="en">AML</span></th>
+              <th><span class="en">CML</span></th>
+              <th><span class="en">ALL</span></th>
+              <th><span class="en">CLL</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>العمر الشائع</strong></td>
+              <td>متوسط 65 سنة (يرتفع &gt;50)</td>
+              <td>البالغين (ذروة 40–60 سنة)</td>
+              <td>الأطفال (ذروة 1–5 سنوات)</td>
+              <td>كبار السن (65–67 سنة)</td>
+            </tr>
+            <tr>
+              <td><strong>نسبة الذكور:الإناث</strong></td>
+              <td>3:2 (Acute)</td>
+              <td>1.3:1</td>
+              <td>3:2 (Acute)</td>
+              <td>2:1 (نادر بالصينيين)</td>
+            </tr>
+            <tr>
+              <td><strong>مسحة الدم <span class="en">Blood Film</span></strong></td>
+              <td><span class="en">Myeloblasts + Auer rods (M2/M3)</span></td>
+              <td><span class="en">WBC &gt;100</span> + طيف ناضج + ↑<span class="en">Baso/Eos</span></td>
+              <td><span class="en">Lymphoblasts</span> (كروماتين ناعم، بدون Auer)</td>
+              <td>لمفاويات ناضجة (<span class="en">&gt;5</span>) بدون <span class="en">Blasts</span></td>
+            </tr>
+            <tr>
+              <td><strong>العلامة الجينية / المناعية</strong></td>
+              <td><span class="en">BM Blasts &gt; 20%</span></td>
+              <td><span class="en">Ph Chromosome t(9;22)</span> (95% cyto / 5% mol)</td>
+              <td><span class="en">Lymphoid surface antigens</span></td>
+              <td>95% B-cell: <span class="en">CD19+, CD5+, CD23+</span> (ضعف CD20/79b)</td>
+            </tr>
+            <tr>
+              <td><strong>مفتاح سريري للامتحان</strong></td>
+              <td>افحص <span class="en">DIC (PT/APTT/D-dimer)</span> و <span class="en">Echo</span></td>
+              <td>تضخم طحال ضخم؛ <span class="en">Lymphadenopathy</span> = <span class="en">Blast crisis</span></td>
+              <td>أكثر سرطان شيوعاً بالأطفال</td>
+              <td>أكثر لوكيميا شيوعاً؛ تضخم عقد غير مؤلم ونقص مناعة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">🔬 2. مقارنة كريات الدم البيضاء الخمسة <span class="en">5 Mature WBCs</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخلية</th>
+              <th>الحجم والشكل</th>
+              <th>حد الارتفاع / النقص</th>
+              <th>أهم الأسباب بالمحاضرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="en">Neutrophil</span></td>
+              <td>10–14 µm، نواة 2–5 فصوص</td>
+              <td>نقص: <span class="en">&lt;1.5</span> | شديد: <span class="en">&lt;0.5</span></td>
+              <td>ارتفاع: بكتيريا، MI، نقرس، ستيرويد، حمل. نقص: فيروس، <strong>تيفوئيد</strong>، مناعي.</td>
+            </tr>
+            <tr>
+              <td><span class="en">Eosinophil</span></td>
+              <td>أكبر بشوية من العدلة، فصين، حبيبات حمراء</td>
+              <td>ارتفاع: <span class="en">&gt;0.4 ×10⁹/L</span></td>
+              <td>طفيليات (Ascaris/Hookworm)، حساسية، جلدية، ربو/ABPA، Hodgkin's، Sarcoidosis.</td>
+            </tr>
+            <tr>
+              <td><span class="en">Basophil</span></td>
+              <td>حبيبات سوداء كبيرة (هستامين/هيبارين/MPO)</td>
+              <td>طبيعي: <span class="en">&lt;1 ×10⁹/L</span></td>
+              <td>ترتفع بشكل ملحوظ في <strong><span class="en">CML</span></strong> (دورها الفسيولوجي غير معروف).</td>
+            </tr>
+            <tr>
+              <td><span class="en">Monocyte</span></td>
+              <td><strong>الأكبر (12–20 µm)</strong>، نواة كلوية + فجوات</td>
+              <td>ارتفاع: <span class="en">&gt;0.8 ×10⁹/L</span></td>
+              <td>السل <span class="en">TB</span>، <span class="en">Infective endocarditis</span>، <span class="en">CMML</span>.</td>
+            </tr>
+            <tr>
+              <td><span class="en">Lymphocyte</span></td>
+              <td>صغيرة (أكبر بشوية من RBC)، سايتوبلازم رقيق</td>
+              <td>ارتفاع: <span class="en">&gt;5 ×10⁹/L</span></td>
+              <td>فيروسات (<span class="en">EBV, CMV, HIV</span>)، <span class="en">TB</span>، <span class="en">Toxoplasmosis</span>، <span class="en">CLL</span>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-heading">🧭 3. مخطط القرار التشخيصي السريع <span class="en">Diagnostic Algorithm</span></h2>
+      <div class="svg-box" style="margin-bottom:24px;">
+        <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="max-height:260px;">
+          <rect x="275" y="10" width="210" height="36" rx="10" fill="#0284c7"></rect>
+          <text x="380" y="33" fill="#fff" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle">Abnormal WBC Count (CBC)</text>
+          <path d="M380 46 L160 76 M380 46 L560 76" stroke="#64748b" stroke-width="2"></path>
+          <!-- Left: Leukopenia -->
+          <rect x="55" y="76" width="210" height="34" rx="10" fill="#be123c"></rect>
+          <text x="160" y="97" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Neutropenia (&lt;1.5 ×10⁹/L)</text>
+          <path d="M160 110 L160 138" stroke="#fb7185" stroke-width="2"></path>
+          <rect x="30" y="138" width="260" height="66" rx="10" fill="#2a121b" stroke="#fb7185"></rect>
+          <text x="160" y="158" fill="#fda4af" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">&lt; 0.5 = Severe (Pneumonia / Sepsis)</text>
+          <text x="160" y="176" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Causes: Viral • Typhoid • Immune • Aplasia</text>
+          <text x="160" y="193" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Workup: Film → BM → Neutrophil Abs</text>
+          <!-- Right: Leukocytosis -->
+          <rect x="455" y="76" width="210" height="34" rx="10" fill="#0d9488"></rect>
+          <text x="560" y="97" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Leukaemia Suspected (Film)</text>
+          <path d="M510 110 L410 138 M610 110 L650 138" stroke="#2dd4bf" stroke-width="2"></path>
+          <rect x="310" y="138" width="205" height="66" rx="10" fill="#1e132d" stroke="#a78bfa"></rect>
+          <text x="412" y="158" fill="#a78bfa" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Blasts Present (BM &gt;20%)</text>
+          <text x="412" y="176" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Auer Rods (M2/M3) → AML</text>
+          <text x="412" y="193" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Child 1–5y, No Auer → ALL</text>
+
+          <rect x="530" y="138" width="215" height="66" rx="10" fill="#10253a" stroke="#38bdf8"></rect>
+          <text x="637" y="158" fill="#38bdf8" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Mature Cells Dominant</text>
+          <text x="637" y="176" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">WBC&gt;100 + ↑Baso + t(9;22) → CML</text>
+          <text x="637" y="193" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle">Lymph&gt;5 + CD19/5/23 → CLL</text>
+        </svg>
+      </div>
+
+      <h2 class="section-heading">🔐 4. خزنة الأرقام والنسب الامتحانية <span class="en">High-Yield Numbers Vault</span></h2>
+      <div class="numbers-grid">
+        <div class="num-card"><div class="num-val">4.0 – 10.5</div><div class="num-label">الـ WBC الطبيعي (×10³/µL)</div></div>
+        <div class="num-card"><div class="num-val">&lt; 1.5 ×10⁹/L</div><div class="num-label">تعريف Neutropenia</div></div>
+        <div class="num-card"><div class="num-val">&lt; 0.5 ×10⁹/L</div><div class="num-label">Severe Neutropenia</div></div>
+        <div class="num-card"><div class="num-val">&gt; 0.4 ×10⁹/L</div><div class="num-label">تعريف Eosinophilia</div></div>
+        <div class="num-card"><div class="num-val">&lt; 1 ×10⁹/L</div><div class="num-label">الـ Basophils الطبيعي</div></div>
+        <div class="num-card"><div class="num-val">&gt; 0.8 ×10⁹/L</div><div class="num-label">تعريف Monocytosis</div></div>
+        <div class="num-card"><div class="num-val">&gt; 5 ×10⁹/L</div><div class="num-label">Lymphocytosis &amp; CLL Cutoff</div></div>
+        <div class="num-card"><div class="num-val">12 – 20 µm</div><div class="num-label">قطر Monocyte (الأكبر)</div></div>
+        <div class="num-card"><div class="num-val">10 – 14 µm</div><div class="num-label">قطر Neutrophil (2–5 فصوص)</div></div>
+        <div class="num-card"><div class="num-val">2–3 (up to 6)</div><div class="num-label">نويات Myeloblast</div></div>
+        <div class="num-card"><div class="num-val">&gt; 20%</div><div class="num-label">نسبة Blasts بالنخاع للـ AML</div></div>
+        <div class="num-card"><div class="num-val">10 / 100,000</div><div class="num-label">معدل حدوث اللوكيميا سنوياً</div></div>
+        <div class="num-card"><div class="num-val">1 – 5 yrs</div><div class="num-label">ذروة ALL بالأطفال</div></div>
+        <div class="num-card"><div class="num-val">14% | 40–60y</div><div class="num-label">نسبة وعمر CML</div></div>
+        <div class="num-card"><div class="num-val">95% / 5%</div><div class="num-label">Ph Chromosome (Cyto / Mol)</div></div>
+        <div class="num-card"><div class="num-val">75% / 25%</div><div class="num-label">CML Blast Crisis (Myel/Lym)</div></div>
+        <div class="num-card"><div class="num-val">&gt; 100 ×10⁹/L</div><div class="num-label">WBC المعتاد في CML</div></div>
+        <div class="num-card"><div class="num-val">95% B-Cell</div><div class="num-label">أصل خلايا CLL (65–67y)</div></div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: بطاقات الحفظ (24 INTERACTIVE FLIP FLASHCARDS)
+         ================================================================ -->
+    <section id="tab-flashcards" class="section-panel">
+      <div class="fc-toolbar">
+        <div class="fc-filters" id="fcFilters">
+          <button type="button" class="filter-pill active" onclick="filterFlashcards('all', this)">الكل (24)</button>
+          <button type="button" class="filter-pill" onclick="filterFlashcards('normal', this)">خلايا طبيعية</button>
+          <button type="button" class="filter-pill" onclick="filterFlashcards('acute', this)">اللوكيميا الحادة</button>
+          <button type="button" class="filter-pill" onclick="filterFlashcards('chronic', this)">اللوكيميا المزمنة</button>
+          <button type="button" class="filter-pill" onclick="filterFlashcards('numbers', this)">أرقام وعلامات</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="score-badge" id="fcCounter">تمت مراجعة: <span>0 / 24</span></span>
+          <button type="button" class="btn btn-theme" onclick="shuffleFlashcards()">🔀 خلط</button>
+          <button type="button" class="btn btn-theme" onclick="resetFlashcards()">🔄 إعادة</button>
+        </div>
+      </div>
+      <div class="fc-grid" id="fcGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: الاختبار الشامل (40 ACADEMIC ENGLISH MCQs)
+         ================================================================ -->
+    <section id="tab-quiz" class="section-panel">
+      <div class="quiz-dashboard">
+        <div class="quiz-top-row">
+          <div class="quiz-score-box">
+            <div class="score-badge">الدرجة: <span id="quizScore">0 / 40</span></div>
+            <div class="score-badge">المُجاب: <span id="quizAnswered">0 / 40</span></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-theme" id="wrongFilterBtn" onclick="toggleWrongOnly()">🔍 مراجعة الأخطاء فقط</button>
+            <button type="button" class="btn btn-download" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quizProgress" style="width: 0%;"></div></div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PERSISTENT FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="repo-badge">📚 مستودع الملخصات</span>
+      <div class="footer-text">
+        علي السجاد<br>
+        والله ولي التوفيق .. نسألكم الدعاء
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* -------------------- 1. THEME & TABS -------------------- */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeToggleBtn').textContent = isDark ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري';
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------- 2. STANDALONE DOWNLOAD (p10.html) -------------------- */
+    function downloadStandaloneHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      // Clean transient rendered containers so the downloaded file boots cleanly
+      const fcGrid = clone.querySelector('#fcGrid');
+      if (fcGrid) fcGrid.innerHTML = '';
+      const qCont = clone.querySelector('#quizContainer');
+      if (qCont) qCont.innerHTML = '';
+      const qScore = clone.querySelector('#quizScore');
+      if (qScore) qScore.textContent = '0 / 40';
+      const qAns = clone.querySelector('#quizAnswered');
+      if (qAns) qAns.textContent = '0 / 40';
+      const qProg = clone.querySelector('#quizProgress');
+      if (qProg) qProg.style.width = '0%';
+      // Ensure dark mode default and lecture tab active on boot
+      clone.setAttribute('data-theme', 'dark');
+      const tBtn = clone.querySelector('#themeToggleBtn');
+      if (tBtn) tBtn.textContent = '☀️ الوضع النهاري';
+      clone.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      const lec = clone.querySelector('#tab-lecture');
+      if (lec) lec.classList.add('active');
+      clone.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'p10.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* -------------------- 3. FLASHCARDS DATA (24 CARDS) -------------------- */
+    const flashcardsData = [
+      { id: 1, cat: 'normal', term: 'Myeloblast vs Lymphoblast', sub: 'الفرق بين الخليتين الجذعيتين', ans: 'الـ Myeloblast أكبر وعنده نويات بارزة أكثر (2–3 وتوصل لـ 6) بدون حبيبات نموذجية؛ بينما الـ Lymphoblast أصغر ونوياته أقل.' },
+      { id: 2, cat: 'normal', term: 'Neutrophil Morphology', sub: 'مواصفات العدلات', ans: 'أكثر WBC شيوعاً بالبالغين، قطرها 10–14 µm، نواتها متعددة الفصوص (2–5 segments) وبسايتوبلازمها حبيبات.' },
+      { id: 3, cat: 'normal', term: 'Neutrophil Leukocytosis Causes', sub: 'أسباب ارتفاع العدلات', ans: '7 مجموعات (B-T-I-D-H-P-M): بكتيريا، موت أنسجة (MI)، التهاب (نقرس/RA)، أدوية (ستيرويد/ليثيوم)، دموية، فسيولوجية (حمل/رياضة)، وأيضية (فشل كلوي/حماض).' },
+      { id: 4, cat: 'numbers', term: 'Neutropenia & Severe Neutropenia', sub: 'أرقام نقص العدلات', ans: 'نقص العدلات < 1.5 ×10⁹/L. أما النقص الشديد < 0.5 ×10⁹/L ويسبب التهابات قاتلة مثل Pneumonia و Septicaemia وتقرحات فم.' },
+      { id: 5, cat: 'normal', term: 'Typhoid Exam Trap', sub: 'لوفة التيفوئيد بالامتحان', ans: 'التيفوئيد (عدوى بكتيرية شديدة) يسبب Neutropenia عكس باقي الالتهابات البكتيرية اللي ترفع العدلات!' },
+      { id: 6, cat: 'normal', term: 'Eosinophil & Eosinophilia', sub: 'الحمضات وارتفاعها', ans: 'نواة ثنائية الفصوص وحبيبات حمراء كبيرة غامقة. ارتفاعها > 0.4 ×10⁹/L يصير بالطفيليات، الحساسية، الجلدية، الربو/ABPA، Hodgkin، و Sarcoidosis.' },
+      { id: 7, cat: 'normal', term: 'Basophil Granules & Disease', sub: 'القعدات ومحتوى حبيباتها', ans: 'حبيبات سوداء كبيرة تحتوي Histamine و Heparin و Myeloperoxidase. عددها < 1 ×10⁹/L وترتفع بقوة في CML.' },
+      { id: 8, cat: 'normal', term: 'Largest WBC (Monocyte)', sub: 'أكبر كرية دم بيضاء', ans: 'الـ Monocyte (قطرها 12–20 µm)، نواة كلوية وفجوات بالسايتوبلازم. ارتفاعها > 0.8 يصير بالسل TB و Infective endocarditis و CMML.' },
+      { id: 9, cat: 'normal', term: 'Lymphocytes (T vs B) & Lymphocytosis', sub: 'اللمفاويات وارتفاعها', ans: 'T-cells للمناعة الخلوية، B-cells للخلطية. ارتفاعها > 5 ×10⁹/L يصير بـ EBV, CMV, HIV, TB, Toxoplasmosis و CLL.' },
+      { id: 10, cat: 'acute', term: 'Bone Marrow Failure Triad', sub: 'ثلاثية فشل نخاع العظم', ans: 'استبدال النخاع بالـ Blasts يسبب: Anaemia (فقر دم) + Neutropenia (التهابات) + Thrombocytopenia (نزف).' },
+      { id: 11, cat: 'acute', term: 'Organ Infiltration in Leukaemia', sub: 'الأعضاء المرتشحة باللوكيميا', ans: 'الكبد (Liver)، الطحال (Spleen)، العقد اللمفاوية (Lymph nodes)، السحايا (Meninges)، والغدد التناسلية (Gonads).' },
+      { id: 12, cat: 'numbers', term: 'Leukaemia Male:Female Ratios', sub: 'نسب الذكور للإناث', ans: 'الذكور أكثر دائماً: Acute (3:2) | CLL (2:1) | CML (1.3:1). ومعدل الحدوث العام 10 لكل 100,000 سنوياً.' },
+      { id: 13, cat: 'acute', term: 'Leukaemia Risk Factors', sub: 'عوامل خطورة اللوكيميا', ans: '1. إشعاع مؤين (قنابل اليابان/أشعة الجنين) 2. Alkylating agents وبنزين 3. فيروس HTLV-1 (باليابان) 4. وراثة (توأم متطابق و Down syndrome).' },
+      { id: 14, cat: 'acute', term: 'Auer Rods', sub: 'عصيات أور', ans: 'تراكيب إبرية بالسايتوبلازم تشخّص AML وتحديداً النوعين M2 و M3.' },
+      { id: 15, cat: 'numbers', term: 'AML Blast Cutoff & Age', sub: 'شرط تشخيص AML وعمره', ans: 'نسبة Blasts بنخاع العظم > 20% (غالباً توصل 100%). متوسط العمر 65 سنة، وقد تكون de novo أو secondary.' },
+      { id: 16, cat: 'acute', term: 'AML Coagulation & Cardiac Workup', sub: 'فحوصات التخثر والقلب بالـ AML', ans: 'نفحص Coagulation profile لاستبعاد DIC (↑PT/APTT/D-dimer, ↓Fibrinogen)، ونسوي ECG و Echo لتقييم البطين الأيسر قبل الكيمياوي.' },
+      { id: 17, cat: 'chronic', term: 'Philadelphia Chromosome', sub: 'كروموسوم فيلادلفيا', ans: 'انتقال t(9;22) يميّز CML؛ يظهر بـ 95% cytogenetically و 5% molecularly (يُفحص بـ FISH أو RT-PCR).' },
+      { id: 18, cat: 'chronic', term: 'CML Blast Crisis', sub: 'أزمة الأرومات بالـ CML', ans: 'تحول الـ CML إلى لوكيميا حادة: 75% myeloid و 25% lymphoid، بمتوسط وفاة 3–4 سنوات. تضخم العقد بالـ CML علامة إنذار لها!' },
+      { id: 19, cat: 'chronic', term: 'CML Retinal Haemorrhage & Headache', sub: 'سبب الصداع ونزف الشبكية بالـ CML', ans: 'الصداع سببه Hyperleucocytosis (WBC > 100)، ونزف الشبكية سببه Leucostasis (انسداد الأوعية الدقيقة بالكريات البيض).' },
+      { id: 20, cat: 'acute', term: 'ALL Peak Age & Morphology', sub: 'اللوكيميا اللمفاوية الحادة', ans: 'أكثر سرطان شيوعاً بالأطفال (ذروة 1–5 سنوات). خلايا Lymphoblasts كبيرة بكروماتين ناعم ونويات وبدون Auer rods.' },
+      { id: 21, cat: 'chronic', term: 'CLL Origin & Diagnostic Cutoff', sub: 'أصل CLL وشرط تشخيصه', ans: 'أكثر لوكيميا شيوعاً، تصيب كبار السن (65–67 سنة)، 95% B-cell، وشرط التشخيص Lymphocytosis > 5 ×10⁹/L مع لمفاويات ناضجة بدون Blasts.' },
+      { id: 22, cat: 'chronic', term: 'CLL Immunophenotyping', sub: 'العلامات المناعية للـ CLL', ans: 'قوية: CD19+, CD5+, CD23+. ضعيفة: CD20, CD79b و surface Ig (kappa & lambda). والـ FISH للإنذار فقط.' },
+      { id: 23, cat: 'numbers', term: 'Geographical Variation of CLL', sub: 'التوزيع الجغرافي للـ CLL', ans: 'الـ CLL نادر بشكل لافت عند الصينيين والأعراق القريبة منهم (Chinese and related races).' },
+      { id: 24, cat: 'normal', term: 'Bone Marrow Micro-Architecture', sub: 'تركيب نخاع العظم الطبيعي', ans: 'يتكون من Bony trabecula، Vascular sinusoid، Fat cells، Megakaryocytes، Erythroid nest، Blasts/progenitors، Myelocytes، Neutrophils، و Lymphocytes.' }
+    ];
+
+    let currentFcList = [...flashcardsData];
+    let studiedSet = new Set();
+
+    function renderFlashcards() {
+      const grid = document.getElementById('fcGrid');
+      grid.innerHTML = currentFcList.map(fc => `
+        <div class="fc-card" onclick="flipCard(this, ${fc.id})">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <span class="fc-cat">📌 ${fc.cat.toUpperCase()}</span>
+              <div>
+                <div class="fc-term">${fc.term}</div>
+                <div class="fc-ar-sub">${fc.sub}</div>
+              </div>
+              <div class="fc-hint">اضغط لقلب البطاقة ↻</div>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-cat" style="color:var(--accent-teal);">✅ الإجابة والزبدة</span>
+              <div class="fc-answer">${fc.ans}</div>
+              <div class="fc-hint">اضغط للعودة ↺</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function flipCard(el, id) {
+      el.classList.toggle('flipped');
+      studiedSet.add(id);
+      document.getElementById('fcCounter').innerHTML = `تمت مراجعة: <span>${studiedSet.size} / ${flashcardsData.length}</span>`;
+    }
+
+    function filterFlashcards(cat, btn) {
+      document.querySelectorAll('#fcFilters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFcList = cat === 'all' ? [...flashcardsData] : flashcardsData.filter(f => f.cat === cat);
+      renderFlashcards();
+    }
+
+    function shuffleFlashcards() {
+      currentFcList.sort(() => Math.random() - 0.5);
+      renderFlashcards();
+    }
+
+    function resetFlashcards() {
+      studiedSet.clear();
+      document.getElementById('fcCounter').innerHTML = `تمت مراجعة: <span>0 / ${flashcardsData.length}</span>`;
+      document.querySelectorAll('.fc-card').forEach(c => c.classList.remove('flipped'));
+    }
+
+    /* -------------------- 4. 40 ACADEMIC ENGLISH MCQs -------------------- */
+    const mcqData = [
+      {
+        q: "1. According to the normal peripheral blood reference values, what is the normal WBC count range?",
+        opts: ["1.5 – 4.0 ×10³/µL", "4.0 – 10.5 ×10³/µL", "10.5 – 15.0 ×10³/µL", "140 – 415 ×10³/µL"],
+        ans: 1,
+        tr: "حسب القيم الطبيعية للدم المحيطي، ما هو المدى الطبيعي لعدد كريات الدم البيضاء (WBC)؟",
+        rat: "المدى الطبيعي للـ WBC بجدول سلايد 4 هو 4.0 إلى 10.5 ×10³/µL (أما 140–415 فهي الصفيحات)."
+      },
+      {
+        q: "2. Which of the following represents the normal percentage range of Neutrophils in peripheral blood?",
+        opts: ["4 – 13%", "14 – 46%", "40 – 74%", "0 – 7%"],
+        ans: 2,
+        tr: "أي مما يلي يمثل النسبة المئوية الطبيعية للعدلات (Neutrophils) في الدم المحيطي؟",
+        rat: "العدلات هي الأكثر شيوعاً ونسبتها الطبيعية 40–74% (المطلق 1.8–7.8)."
+      },
+      {
+        q: "3. What is the normal reference interval for Platelets in a standard CBC?",
+        opts: ["79 – 97 ×10³/µL", "12.6 – 17.7 ×10³/µL", "140 – 415 ×10³/µL", "37.5 – 51.0 ×10³/µL"],
+        ans: 2,
+        tr: "ما هو المدى الطبيعي للصفيحات الدموية (Platelets) في فحص CBC؟",
+        rat: "الصفيحات الطبيعية هي 140–415 ×10³/µL، بينما 79–97 هي MCV و 12.6–17.7 هي الهيموغلوبين."
+      },
+      {
+        q: "4. Which morphological feature best distinguishes a myeloblast from a lymphoblast?",
+        opts: ["Myeloblasts are smaller with fewer nucleoli", "Myeloblasts have prominent nucleoli (2–3, up to 6) and are slightly larger", "Myeloblasts contain abundant black cytoplasmic granules", "Lymphoblasts contain up to 6 prominent nucleoli"],
+        ans: 1,
+        tr: "ما هي الصفة الشكلية التي تميّز الـ Myeloblast عن الـ Lymphoblast؟",
+        rat: "الـ Myeloblast أكبر بشوية وعنده نويات بارزة أكثر (عادةً 2–3 وممكن توصل 6)، وما بيه حبيبات نموذجية."
+      },
+      {
+        q: "5. Which cells arise directly from the Common Lymphoid Progenitor?",
+        opts: ["Neutrophils and Monocytes", "Erythrocytes and Platelets", "T Lymphocytes and B Lymphocytes", "Basophils and Eosinophils"],
+        ans: 2,
+        tr: "أي خلايا تنشأ مباشرة من الـ Common Lymphoid Progenitor؟",
+        rat: "المسار اللمفاوي ينطي Lymphoblast ومنه T Lymphocyte و B Lymphocyte فقط."
+      },
+      {
+        q: "6. How do monocytes enter the peripheral blood from the bone marrow?",
+        opts: ["By passive diffusion across bony trabeculae", "They are motile cells migrating through bone marrow sinusoids", "By rupturing megakaryocytes", "They are produced exclusively in the spleen"],
+        ans: 1,
+        tr: "كيف تدخل الوحيدات (Monocytes) إلى الدم المحيطي من نخاع العظم؟",
+        rat: "الـ Monocytes خلايا متحركة (motile) تعبر للدم عبر الـ bone marrow sinusoids وتتحول بالأنسجة لـ macrophages."
+      },
+      {
+        q: "7. What is the typical diameter and nuclear structure of a mature neutrophil?",
+        opts: ["12–20 µm with a kidney-shaped nucleus", "10–14 µm with a multilobular nucleus (2–5 segments)", "7–8 µm with a dark central round nucleus", "15–22 µm with a bilobed nucleus"],
+        ans: 1,
+        tr: "ما هو القطر النموذجي وشكل النواة للعدلة الناضجة (Neutrophil)؟",
+        rat: "قطر العدلة 10–14 µm ونواتها متعددة الفصوص (2–5 فصوص)."
+      },
+      {
+        q: "8. A patient presents with acute myocardial infarction (MI) and a WBC count of 16 ×10⁹/L (85% neutrophils). Which category of neutrophil leukocytosis explains this?",
+        opts: ["Physiological", "Tissue necrosis", "Metabolic", "Drug-induced"],
+        ans: 1,
+        tr: "مريض لديه جلطة قلبية حادة (MI) وارتفاع بالعدلات. أي فئة من أسباب ارتفاع العدلات تفسر ذلك؟",
+        rat: "الجلطة القلبية (Myocardial infarction) هي المثال الكلاسيكي بالملزمة على Tissue necrosis كسبب لارتفاع العدلات."
+      },
+      {
+        q: "9. Which pair of drugs is specifically listed as a cause of neutrophil leukocytosis?",
+        opts: ["Aspirin and Warfarin", "Corticosteroids and Lithium", "Penicillin and Metformin", "Heparin and Histamine"],
+        ans: 1,
+        tr: "أي زوج من الأدوية مذكور تحديداً كسبب لارتفاع العدلات (Neutrophil leukocytosis)؟",
+        rat: "الأدوية المذكورة بسلايد 7 هي Corticosteroids و Lithium."
+      },
+      {
+        q: "10. Neutropenia is strictly defined as a circulatory neutrophil count below:",
+        opts: ["4.0 ×10⁹/L", "1.5 ×10⁹/L", "0.8 ×10⁹/L", "0.5 ×10⁹/L"],
+        ans: 1,
+        tr: "يُعرّف نقص العدلات (Neutropenia) بدقة بأنه هبوط عدد العدلات بالدم لأقل من:",
+        rat: "تعريف Neutropenia هو < 1.5 ×10⁹/L، أما < 0.5 فهو Severe neutropenia."
+      },
+      {
+        q: "11. Which bacterial infection is a classic cause of NEUTROPENIA rather than neutrophil leukocytosis?",
+        opts: ["Staphylococcal abscess", "Pneumococcal pneumonia", "Typhoid fever", "Acute appendicitis"],
+        ans: 2,
+        tr: "أي عدوى بكتيرية تُعد سبباً كلاسيكياً لنقص العدلات (Neutropenia) بدلاً من ارتفاعها؟",
+        rat: "لوفة امتحان مهمة! التيفوئيد (Typhoid) عدوى بكتيرية شديدة تسبب Neutropenia."
+      },
+      {
+        q: "12. An absolute neutrophil count of < 0.5 ×10⁹/L is classified as 'severe' neutropenia and commonly presents with:",
+        opts: ["Retinal haemorrhage and splenomegaly", "Life-threatening pneumonia, septicaemia, and mouth ulceration", "Painless lymphadenopathy only", "Bronchial asthma and urticaria"],
+        ans: 1,
+        tr: "العدد المطلق للعدلات أقل من 0.5 ×10⁹/L يُصنّف كـ Severe neutropenia ويظهر عادةً بـ:",
+        rat: "النقص الشديد (<0.5) يسبب التهابات قاتلة مثل Pneumonia و Septicaemia، وتقرحات الفم (Mouth ulceration) شائعة."
+      },
+      {
+        q: "13. In investigating a patient with marked neutropenia, what is the primary purpose of performing a bone marrow examination?",
+        opts: ["To measure serum urate levels", "To distinguish depressed production from increased destruction", "To detect Auer rods in eosinophils", "To confirm Philadelphia chromosome"],
+        ans: 1,
+        tr: "عند فحص مريض بنقص عدلات شديد، ما الهدف الأساسي من فحص نخاع العظم؟",
+        rat: "فحص نخاع العظم يحدد هل السبب ضعف إنتاج (depressed production) أم زيادة تكسير (increased destruction)."
+      },
+      {
+        q: "14. Eosinophilia is defined as a peripheral blood eosinophil count greater than:",
+        opts: ["0.2 ×10⁹/L", "0.4 ×10⁹/L", "0.8 ×10⁹/L", "1.5 ×10⁹/L"],
+        ans: 1,
+        tr: "يُعرّف ارتفاع الحمضات (Eosinophilia) بأنه زيادة عددها بالدم المحيطي لأكثر من:",
+        rat: "الحد التشخيصي للـ Eosinophilia هو > 0.4 ×10⁹/L."
+      },
+      {
+        q: "15. Which of the following skin disorders is listed as a cause of eosinophilia?",
+        opts: ["Psoriasis", "Pemphigus", "Vitiligo", "Melanoma"],
+        ans: 1,
+        tr: "أي من الأمراض الجلدية التالية مذكور كسبب لارتفاع الحمضات (Eosinophilia)؟",
+        rat: "الأمراض الجلدية المذكورة بسلايد 10 هي: Urticaria و Pemphigus و Eczema."
+      },
+      {
+        q: "16. All of the following are causes of eosinophilia EXCEPT:",
+        opts: ["Strongyloides and Hookworm", "Hodgkin's lymphoma", "Allergic bronchopulmonary aspergillosis (ABPA)", "Infective endocarditis"],
+        ans: 3,
+        tr: "كل مما يلي يُعد من أسباب ارتفاع الحمضات (Eosinophilia) ما عدا:",
+        rat: "الـ Infective endocarditis يسبب Monocytosis وليس Eosinophilia."
+      },
+      {
+        q: "17. Basophil cytoplasmic granules are large and black, and they characteristically contain:",
+        opts: ["Auer rods and fibrinogen", "Histamine, heparin, and myeloperoxidase", "Kappa and lambda light chains", "Erythropoietin and iron"],
+        ans: 1,
+        tr: "حبيبات القعدات (Basophils) كبيرة وسوداء، وتحتوي بشكل مميز على:",
+        rat: "حبيبات الـ Basophils تحتوي على Histamine و Heparin وإنزيمات مثل Myeloperoxidase."
+      },
+      {
+        q: "18. Basophils are normally few (<1 ×10⁹/L), but they are significantly increased in which haematological malignancy?",
+        opts: ["Acute lymphoblastic leukaemia (ALL)", "Chronic lymphocytic leukaemia (CLL)", "Chronic myeloid leukaemia (CML)", "Hodgkin's lymphoma"],
+        ans: 2,
+        tr: "القعدات عادةً قليلة (<1)، لكنها ترتفع بشكل ملحوظ في أي ورم دموي خبيث؟",
+        rat: "ارتفاع الـ Basophils علامة مميزة جداً لـ Chronic myeloid leukaemia (CML)."
+      },
+      {
+        q: "19. Which white blood cell is the LARGEST in peripheral blood (12–20 µm) with a kidney-shaped nucleus and cytoplasmic vacuoles?",
+        opts: ["Neutrophil", "Eosinophil", "Monocyte", "Lymphocyte"],
+        ans: 2,
+        tr: "أي كرية دم بيضاء هي الأكبر في الدم المحيطي (12–20 µm) بنواة كلوية وفجوات بالسايتوبلازم؟",
+        rat: "الـ Monocyte هي أكبر كرية دم بيضاء (12–20 µm) ونواتها كلوية وسايتوبلازمها وفير بيه فجوات."
+      },
+      {
+        q: "20. Monocytosis (> 0.8 ×10⁹/L) is classically associated with which triad of conditions?",
+        opts: ["EBV, CMV, and HIV", "Tuberculosis, infective endocarditis, and CMML", "Asthma, hay fever, and eczema", "Gout, pregnancy, and acidosis"],
+        ans: 1,
+        tr: "يرتبط ارتفاع الوحيدات (Monocytosis > 0.8) كلاسيكياً بأي ثلاثية من الحالات؟",
+        rat: "أسباب Monocytosis بسلايد 12: السل (TB)، التهاب شغاف القلب (Infective endocarditis)، و CMML."
+      },
+      {
+        q: "21. Regarding circulating lymphocytes, which statement is CORRECT?",
+        opts: ["T cells mediate humoral immunity and B cells mediate cellular immunity", "T cells mediate cellular immunity and B cells mediate humoral immunity", "They are twice the size of monocytes", "They have abundant cytoplasm packed with red granules"],
+        ans: 1,
+        tr: "بخصوص اللمفاويات بالدم، أي عبارة صحيحة؟",
+        rat: "خلايا T مسؤولة عن المناعة الخلوية (cellular)، وخلايا B مسؤولة عن المناعة الخلطية (humoral)."
+      },
+      {
+        q: "22. Lymphocytosis (> 5 ×10⁹/L) occurs in response to all of the following EXCEPT:",
+        opts: ["EBV, CMV, and HIV infections", "Tuberculosis and toxoplasmosis", "Chronic lymphocytic leukaemia (CLL)", "Acute myocardial infarction"],
+        ans: 3,
+        tr: "يحدث ارتفاع اللمفاويات (> 5) استجابةً لكل مما يلي ما عدا:",
+        rat: "الجلطة القلبية (MI) ترفع العدلات (Neutrophils) وليس اللمفاويات."
+      },
+      {
+        q: "23. Bone marrow malignancies are classified according to three main criteria:",
+        opts: ["Age, sex, and race", "Presentation (acute/chronic), tissue distribution, and histogenesis (myeloid/lymphoid)", "WBC count, platelet count, and Hb level", "Fever, weight loss, and night sweats"],
+        ans: 1,
+        tr: "تُصنّف أورام نخاع العظم الخبيثة وفقاً لثلاثة معايير رئيسية هي:",
+        rat: "حسب سلايد 14: Presentation (acute/chronic) و Tissue distribution و Histogenesis (myeloid/lymphoid)."
+      },
+      {
+        q: "24. What is the most important consequence of bone marrow replacement by leukaemic cells, particularly in acute leukaemias?",
+        opts: ["Polycythaemia", "Bone marrow failure (anaemia, neutropenia, thrombocytopenia)", "Thrombocytosis", "Hypoglycaemia"],
+        ans: 1,
+        tr: "ما هي النتيجة الأهم لاستبدال نخاع العظم بالخلايا اللوكيمية، خصوصاً في اللوكيميا الحادة؟",
+        rat: "فشل نخاع العظم (Bone marrow failure) مما يؤدي إلى فقر دم، نقص عدلات، ونقص صفيحات."
+      },
+      {
+        q: "25. In leukaemia diagnosis, how are the lineage and degree of maturity of the leukaemic clone assessed?",
+        opts: ["By serum urate and liver enzymes", "By expression of cytosolic enzymes and surface antigens", "By chest X-ray and ECG", "By erythrocyte sedimentation rate"],
+        ans: 1,
+        tr: "في تشخيص اللوكيميا، كيف يتم تقييم سلالة ودرجة نضج الخلايا اللوكيمية؟",
+        rat: "يتم تقييمها عبر تعبير الإنزيمات السايتوسولية (cytosolic enzymes) والمستضدات السطحية (surface antigens)."
+      },
+      {
+        q: "26. What is the approximate annual incidence of all types of leukaemia in the population?",
+        opts: ["1 / 100,000 per annum", "10 / 100,000 per annum", "100 / 100,000 per annum", "50 / 100,000 per annum"],
+        ans: 1,
+        tr: "ما هو معدل الحدوث السنوي التقريبي لجميع أنواع اللوكيميا في السكان؟",
+        rat: "معدل الحدوث هو تقريباً 10 لكل 100,000 سنوياً (أقل بشوية من نصفها حالات حادة)."
+      },
+      {
+        q: "27. Which leukaemia shows a striking geographical rarity in Chinese and related races?",
+        opts: ["AML", "CML", "ALL", "CLL"],
+        ans: 3,
+        tr: "أي نوع من اللوكيميا يُظهر ندرة جغرافية لافتة عند الصينيين والأعراق القريبة منهم؟",
+        rat: "الـ CLL نادر بشكل لافت عند الصينيين والأعراق القريبة منهم (سلايد 17)."
+      },
+      {
+        q: "28. What is the Male:Female ratio in Chronic Lymphocytic Leukaemia (CLL)?",
+        opts: ["1:1", "1.3:1", "3:2", "2:1"],
+        ans: 3,
+        tr: "ما هي نسبة إصابة الذكور إلى الإناث في اللوكيميا اللمفاوية المزمنة (CLL)؟",
+        rat: "النسبة بالـ CLL هي 2:1 (بينما Acute هي 3:2، و CML هي 1.3:1)."
+      },
+      {
+        q: "29. Exposure to alkylating agents and industrial benzene is particularly associated with an increased risk of:",
+        opts: ["Myeloid leukaemia (usually after a latent period of several years)", "Hodgkin's lymphoma only", "Autoimmune neonatal neutropenia", "Tropical pulmonary eosinophilia"],
+        ans: 0,
+        tr: "التعرض لعوامل الألكلة (Alkylating agents) والبنزين الصناعي يرتبط خصوصاً بزيادة خطر:",
+        rat: "ترتبط بـ Myeloid leukaemia عادةً بعد فترة كمون عدة سنوات (سلايد 18)."
+      },
+      {
+        q: "30. What is the median age at presentation for Acute Myeloblastic Leukaemia (AML)?",
+        opts: ["5 years", "30 years", "45 years", "65 years"],
+        ans: 3,
+        tr: "ما هو متوسط العمر عند تشخيص اللوكيميا النخاعية الحادة (AML)؟",
+        rat: "متوسط العمر بالـ AML هو 65 سنة (وتبدأ بالارتفاع القوي فوق عمر 50 سنة)."
+      },
+      {
+        q: "31. On a bone marrow aspirate, what percentage of blast cells is required to diagnose AML?",
+        opts: ["> 5%", "> 10%", "> 20%", "> 50%"],
+        ans: 2,
+        tr: "في رشفة نخاع العظم، ما هي نسبة خلايا الـ Blast المطلوبة لتشخيص AML؟",
+        rat: "شرط التشخيص هو استبدال النخاع بـ Blast cells > 20% (وغالباً توصل لـ 100%)."
+      },
+      {
+        q: "32. The presence of Auer rods on a peripheral blood film is consistent with a diagnosis of:",
+        opts: ["ALL", "CLL", "AML (M2/M3)", "Chronic phase CML"],
+        ans: 2,
+        tr: "وجود عصيات أور (Auer rods) في مسحة الدم المحيطي يتوافق مع تشخيص:",
+        rat: "الـ Auer rods علامة كلاسيكية تشخص AML وتحديداً النوعين M2 و M3."
+      },
+      {
+        q: "33. Why is a coagulation profile (PT, APTT, fibrinogen, D-dimers) performed during the workup of AML?",
+        opts: ["To assess left ventricular function", "To exclude coagulopathy/DIC (raised PT/APTT, low fibrinogen, high FDPs)", "To detect Philadelphia chromosome", "To measure serum urate"],
+        ans: 1,
+        tr: "لماذا يُجرى فحص التخثر (PT, APTT, fibrinogen, D-dimers) أثناء تقييم مريض AML؟",
+        rat: "لاستبعاد اضطراب التخثر المنتشر (DIC) حيث يرتفع PT/APTT/D-dimer وينخفض الـ Fibrinogen."
+      },
+      {
+        q: "34. Chronic Myeloid Leukaemia (CML) is defined by the Philadelphia chromosome t(9;22), which is detected cytogenetically in ___ and molecularly in ___ of cases:",
+        opts: ["50% / 50%", "75% / 25%", "95% / 5%", "80% / 20%"],
+        ans: 2,
+        tr: "تُعرّف CML بكروموسوم فيلادلفيا t(9;22) الذي يُكشف وراثياً خلوياً بـ ___ وجزيئياً بـ ___ من الحالات:",
+        rat: "95% يُكشف cytogenetically و 5% يُكشف molecularly (عبر FISH أو RT-PCR)."
+      },
+      {
+        q: "35. A 52-year-old patient with CML develops sudden generalized lymphadenopathy. According to the lecture, what does lymphadenopathy suggest in CML?",
+        opts: ["Normal chronic phase", "Complete remission", "Transformation to blast crisis", "Iron deficiency anaemia"],
+        ans: 2,
+        tr: "مريض CML عمره 52 سنة ظهر عنده تضخم عقد لمفاوية معمم. حسب المحاضرة، على ماذا يدل ذلك؟",
+        rat: "تضخم العقد غير شائع بالـ CML، وظهوره علامة خطر تدل على التحول إلى Blast crisis!"
+      },
+      {
+        q: "36. What is the underlying mechanism of retinal haemorrhage in a patient with CML and WBC > 100 ×10⁹/L?",
+        opts: ["Autoimmune haemolysis", "Leucostasis", "Vitamin K deficiency", "Neutropenia"],
+        ans: 1,
+        tr: "ما هي الآلية الكامنة وراء نزف الشبكية (Retinal haemorrhage) في مريض CML بـ WBC > 100؟",
+        rat: "نزف الشبكية بالـ CML سببه Leucostasis (تكدس الكريات البيض بالأوعية الدقيقة للشبكية)."
+      },
+      {
+        q: "37. Which leukaemia is the commonest malignancy in childhood with a peak incidence between 1 and 5 years of age?",
+        opts: ["AML", "CML", "ALL", "CLL"],
+        ans: 2,
+        tr: "أي لوكيميا هي الورم الخبيث الأكثر شيوعاً في الطفولة مع ذروة بين عمر 1 و 5 سنوات؟",
+        rat: "الـ ALL هي أكثر سرطان شيوعاً بالأطفال وذروتها 1–5 سنوات."
+      },
+      {
+        q: "38. A 67-year-old asymptomatic man has an incidental WBC of 42 ×10⁹/L with 85% small, mature-appearing lymphocytes and NO blasts. What is the most likely diagnosis?",
+        opts: ["AML", "ALL", "CML", "CLL"],
+        ans: 3,
+        tr: "رجل عمره 67 سنة بدون أعراض، عنده WBC مرتفع مع 85% لمفاويات صغيرة ناضجة وبدون Blasts. ما التشخيص الأرجح؟",
+        rat: "الـ CLL يصيب كبار السن (65–67 سنة)، غالباً يُكتشف بالصدفة، واللمفاويات ناضجة (>5) بدون Blasts."
+      },
+      {
+        q: "39. Which immunophenotyping profile is characteristic of Chronic Lymphocytic Leukaemia (CLL)?",
+        opts: ["CD19+, CD5+, CD23+ B cells with weak CD20 and CD79b", "CD3+, CD4+, CD8+ T cells with strong CD20", "Auer rods positive with t(9;22)", "Myeloperoxidase positive blasts > 20%"],
+        ans: 0,
+        tr: "أي نمط مناعي سطحي (Immunophenotyping) يميّز اللوكيميا اللمفاوية المزمنة (CLL)؟",
+        rat: "خلايا B موجبة بقوة لـ CD19+, CD5+, CD23+ مع تعبير ضعيف لـ CD20 و CD79b و surface Ig."
+      },
+      {
+        q: "40. In the normal structure of bone marrow (Slide 29), which large multinucleated cell is responsible for platelet production alongside erythroid 'nests' and bony trabeculae?",
+        opts: ["Fat cell", "Megakaryocyte", "Vascular sinusoid", "Basophil"],
+        ans: 1,
+        tr: "في التركيب الطبيعي لنخاع العظم (سلايد 29)، أي خلية كبيرة مسؤولة عن إنتاج الصفيحات بجانب عش الكريات الحمر والعارضة العظمية؟",
+        rat: "الـ Megakaryocyte هي الخلية العملاقة بنخاع العظم المسؤولة عن إنتاج الصفيحات الدموية."
+      }
+    ];
+
+    let userAnswers = {};
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+      let html = '';
+      let visibleCount = 0;
+
+      mcqData.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isAnswered = chosen !== undefined;
+        const isWrong = isAnswered && chosen !== item.ans;
+
+        if (showWrongOnly && !isWrong) return;
+        visibleCount++;
+
+        html += `
+          <div class="mcq-card" id="mcq-${idx}">
+            <div class="mcq-header">
+              <span class="mcq-num">Question ${idx + 1} / 40</span>
+              <button type="button" class="btn-translate" onclick="toggleTranslation(${idx})">🌐 ترجمة السؤال</button>
+            </div>
+            <div class="mcq-stem">${item.q}</div>
+            <div class="mcq-translation" id="tr-${idx}">
+              <strong>الترجمة:</strong> ${item.tr}
+            </div>
+            <div class="mcq-options">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'mcq-opt';
+                if (isAnswered) {
+                  if (oIdx === item.ans) cls += ' correct';
+                  else if (oIdx === chosen) cls += ' wrong';
+                }
+                return `
+                  <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectOption(${idx}, ${oIdx})">
+                    <span class="opt-letter">${letters[oIdx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="mcq-rationale ${isAnswered ? 'show' : ''}">
+              <strong>${isAnswered ? (chosen === item.ans ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة! ') : ''}التوضيح بالعراقي:</strong> ${item.rat}
+            </div>
+          </div>
+        `;
+      });
+
+      if (showWrongOnly && visibleCount === 0) {
+        html = `<div class="mcq-card" style="text-align:center; padding:32px;">
+          <h3 style="color:var(--accent-emerald); margin-bottom:8px;">🎉 عاشت إيدك! ماكو أي أخطاء حالياً للمراجعة.</h3>
+          <button type="button" class="btn btn-download" onclick="toggleWrongOnly()">عرض جميع الأسئلة (40)</button>
+        </div>`;
+      }
+
+      container.innerHTML = html;
+      updateQuizStats();
+    }
+
+    function selectOption(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function toggleTranslation(idx) {
+      const el = document.getElementById('tr-' + idx);
+      if (el) el.classList.toggle('show');
+    }
+
+    function updateQuizStats() {
+      const answered = Object.keys(userAnswers).length;
+      let score = 0;
+      for (const [k, v] of Object.entries(userAnswers)) {
+        if (mcqData[k].ans === v) score++;
+      }
+      document.getElementById('quizScore').textContent = `${score} / 40`;
+      document.getElementById('quizAnswered').textContent = `${answered} / 40`;
+      document.getElementById('quizProgress').style.width = `${(answered / 40) * 100}%`;
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('wrongFilterBtn');
+      btn.textContent = showWrongOnly ? '📋 عرض جميع الأسئلة' : '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      showWrongOnly = false;
+      document.getElementById('wrongFilterBtn').textContent = '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------- 5. INITIALIZE ON LOAD -------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFlashcards();
+      renderQuiz();
+    });
+  </script>
+
+</body></html>
