@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>مقدمة في علم الأمراض العام | د. كريم الجشعمي - مستودع الملخصات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       CSS VARIABLES & THEME SYSTEM (DARK DEFAULT / LIGHT MODE)
+       ========================================================= */
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0d1629;
+      --bg-card: #111d35;
+      --bg-card-elevated: #162544;
+      --bg-glass: rgba(13, 22, 41, 0.88);
+      --border-subtle: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-cyan-glow: rgba(6, 182, 212, 0.35);
+      --accent-emerald: #10b981;
+      --accent-indigo: #6366f1;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --en-bg: rgba(6, 182, 212, 0.14);
+      --en-text: #67e8f9;
+      --en-border: rgba(6, 182, 212, 0.32);
+      --trap-bg: rgba(244, 63, 94, 0.11);
+      --trap-border: rgba(244, 63, 94, 0.45);
+      --trap-text: #fda4af;
+      --mnem-bg: rgba(16, 185, 129, 0.11);
+      --mnem-border: rgba(16, 185, 129, 0.45);
+      --mnem-text: #6ee7b7;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-glow: 0 0 24px rgba(6, 182, 212, 0.22);
+      --svg-bg: #091224;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #f8fafc;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-cyan-glow: rgba(2, 132, 199, 0.25);
+      --accent-emerald: #059669;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --en-bg: rgba(2, 132, 199, 0.1);
+      --en-text: #0369a1;
+      --en-border: rgba(2, 132, 199, 0.28);
+      --trap-bg: rgba(225, 29, 72, 0.08);
+      --trap-border: rgba(225, 29, 72, 0.4);
+      --trap-text: #be123c;
+      --mnem-bg: rgba(5, 150, 105, 0.08);
+      --mnem-border: rgba(5, 150, 105, 0.4);
+      --mnem-text: #047857;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 18px rgba(2, 132, 199, 0.16);
+      --svg-bg: #0c172c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* English Medical Term Inline Styling */
+    .en-term {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.04rem 0.45rem;
+      border-radius: 0.45rem;
+      font-weight: 600;
+      font-size: 0.9em;
+      margin: 0 0.15rem;
+      line-height: 1.45;
+      vertical-align: baseline;
+    }
+
+    .en-block {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* =========================================================
+       FIXED / STICKY TOP HEADER & NAVIGATION
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #06b6d4, #4f46e5);
+      box-shadow: 0 0 18px var(--accent-cyan-glow);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .credit-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .lecturer-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-theme {
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-theme:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 1 0 auto;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 1rem;
+      border-radius: 0.75rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(99, 102, 241, 0.22));
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & HERO BANNER
+       ========================================================= */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-elevated) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.35rem;
+      padding: 1.6rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .meta-chip {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.65rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Section Visibility */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
+       SECTION 1: LECTURE CARDS + 3D INLINE SVG
+       ========================================================= */
+    .lecture-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+
+    .lecture-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-num {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #06b6d4, #4f46e5);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--accent-cyan-glow);
+    }
+
+    .card-title-wrap h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .slide-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card-content li {
+      position: relative;
+      padding-right: 1.35rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .card-content li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0.1rem;
+      color: var(--accent-cyan);
+      font-size: 0.72rem;
+    }
+
+    .card-content strong {
+      color: var(--text-primary);
+    }
+
+    .svg-frame {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.05rem;
+      padding: 0.75rem;
+      box-shadow: inset 0 0 28px rgba(6, 182, 212, 0.12), 0 8px 22px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      max-height: 310px;
+      border-radius: 0.75rem;
+      display: block;
+    }
+
+    .svg-caption {
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Callout Boxes: Exam Trap & Mnemonic */
+    .callout {
+      margin-top: 0.95rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+
+    .callout-trap {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      color: var(--text-primary);
+    }
+
+    .callout-trap .callout-title {
+      color: var(--trap-text);
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .callout-mnem {
+      background: var(--mnem-bg);
+      border: 1px solid var(--mnem-border);
+      color: var(--text-primary);
+    }
+
+    .callout-mnem .callout-title {
+      color: var(--mnem-text);
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    /* =========================================================
+       SECTION 2: SUMMARY, TABLES & ALGORITHM
+       ========================================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.15rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 0.8rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-elevated);
+      color: var(--accent-cyan);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .highlight-row td {
+      background: rgba(244, 63, 94, 0.1) !important;
+    }
+
+    /* Algorithm Flowchart */
+    .algo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1rem 0.5rem;
+    }
+
+    .algo-node {
+      background: var(--bg-card-elevated);
+      border: 2px solid var(--accent-cyan);
+      border-radius: 1rem;
+      padding: 0.85rem 1.35rem;
+      text-align: center;
+      font-weight: 800;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .algo-decision {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(99, 102, 241, 0.16));
+      border-color: var(--accent-amber);
+    }
+
+    .algo-arrow {
+      font-size: 1.35rem;
+      color: var(--accent-cyan);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .algo-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    @media (max-width: 700px) {
+      .algo-branches {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .branch-yes {
+      background: rgba(16, 185, 129, 0.1);
+      border: 2px solid var(--accent-emerald);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    .branch-no {
+      background: rgba(244, 63, 94, 0.1);
+      border: 2px solid var(--accent-rose);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+
+    /* =========================================================
+       SECTION 3: INTERACTIVE 3D FLIP FLASHCARDS
+       ========================================================= */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .fc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-cyan);
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+    }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .fc-scene {
+      perspective: 1100px;
+      height: 235px;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.15rem;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-card-elevated));
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, #0d2b3e, #122140);
+      color: #f1f5f9;
+      transform: rotateY(180deg);
+      border-color: var(--accent-emerald);
+    }
+
+    [data-theme="light"] .fc-back {
+      background: linear-gradient(145deg, #ecfdf5, #e0f2fe);
+      color: #0f172a;
+    }
+
+    .fc-cat-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    .fc-en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .fc-ar-sub {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .fc-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .fc-answer {
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.65;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    /* =========================================================
+       SECTION 4: 40 MCQ INTERACTIVE EXAM
+       ========================================================= */
+    .quiz-dashboard {
+      position: sticky;
+      top: 112px;
+      z-index: 90;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.15rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-score-pill {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.35rem 0.85rem;
+      border-radius: 0.7rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-card-elevated);
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.15rem;
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .btn-translate {
+      background: var(--bg-card-elevated);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-strong);
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.65rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-translate:hover {
+      background: var(--accent-cyan);
+      color: #fff;
+    }
+
+    .q-text-en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .q-trans-box {
+      display: none;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      border-radius: 0.8rem;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .q-trans-box.show {
+      display: block;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.8rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      transform: translateX(-2px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 0.45rem;
+      background: rgba(6, 182, 212, 0.16);
+      color: var(--accent-cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: var(--text-primary);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: #f43f5e;
+      color: var(--text-primary);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: #f43f5e;
+      color: #fff;
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .footer-dua {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    /* Toast Notification (No alert() used) */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      padding: 0.7rem 1.35rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       FIXED / STICKY TOP HEADER
+       ========================================================= -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="pill-badge">🧬 مستودع الملخصات</span>
+        <span class="credit-text">تم الإعداد بواسطة علي السجاد</span>
+        <div class="lecturer-sub">المحاضر: الدكتور كريم الجشعمي (<span dir="ltr" style="font-family:Inter,sans-serif;">Prof. Dr. Karim Al-Jashamy</span>)</div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn btn-theme" type="button" aria-label="تبديل الوضع الليلي والنهاري">☀️ الوضع النهاري</button>
+        <button id="downloadHtmlBtn" class="btn btn-download" type="button">⬇️ تحميل ملف HTML</button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar" aria-label="أقسام المحاضرة">
+      <div class="nav-inner">
+        <button class="nav-tab active" data-target="sec-explain" type="button">📖 القسم الأول: الشرح المصوّر</button>
+        <button class="nav-tab" data-target="sec-summary" type="button">⚡ القسم الثاني: الزبدة والمقارنات</button>
+        <button class="nav-tab" data-target="sec-flashcards" type="button">🃏 القسم الثالث: بطاقات الحفظ (24)</button>
+        <button class="nav-tab" data-target="sec-quiz" type="button">📝 القسم الرابع: الاختبار الشامل (40 MCQ)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <h1 class="hero-title">1. Introduction to the General (Basic) Pathology</h1>
+      <p style="color:var(--text-secondary); font-weight:700;">مقدمة في علم الأمراض العام — شرح مبسط ومركّز باللهجة العراقية يغطي 100% من المحتوى العلمي الصافي (السلايدات 4 – 14) مع رسومات 3D توضيحية واختبار شامل.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">🧬 General (Basic) Pathology</span>
+        <span class="meta-chip">👨‍⚕️ Prof. Dr. Karim Al-Jashamy (PhD Pathologist)</span>
+        <span class="meta-chip">📚 Core Scientific Content (Slides 4 – 14)</span>
+        <span class="meta-chip">🎯 40 Exam MCQs + 24 Flashcards</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: الشرح المصوّر (9 CARDS + 9 3D INLINE SVGs)
+         ========================================================= -->
+    <section id="sec-explain" class="tab-section active">
+      <div class="section-heading">
+        <h2>📖 القسم الأول: الشرح المصوّر للمحتوى العلمي (Slides 4 – 14)</h2>
+        <span class="meta-chip">9 بطاقات علمية + 9 رسومات 3D مجسّمة</span>
+      </div>
+
+      <!-- CARD 1 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">1</div>
+          <div class="card-title-wrap">
+            <h3>تعريف علم الأمراض ومؤسسه والخلية الحية</h3>
+            <span class="slide-tag">Slide 4 | Pathology, Virchow &amp; Cellular Basis</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>ما هو <span dir="ltr" class="en-term">Pathology</span>؟</strong> هو "الدراسة العلمية للمرض" (<span dir="ltr" class="en-term">Scientific Study of Disease</span>) أو دراسة أي شي غير طبيعي (<span dir="ltr" class="en-term">abnormal or wrong</span>)، ومساره: <span dir="ltr" class="en-term">Normal → Abnormal → Treat</span>.</li>
+              <li><strong>التعريف الدقيق:</strong> دراسة التغيرات <strong>التركيبية والوظيفية</strong> (<span dir="ltr" class="en-term">structural and functional abnormalities</span>) اللي تظهر كأمراض بالأعضاء والأجهزة.</li>
+              <li><strong>النظريات القديمة (<span dir="ltr" class="en-term">Classic theories</span>):</strong> جانوا يعتقدون المرض سببه خلل أو تأثيرات ضارة في <strong>الأخلاط</strong> (<span dir="ltr" class="en-term">imbalances or noxious effects of humors</span>) على أعضاء معينة.</li>
+              <li><strong>علم الأمراض الحديث:</strong> بالقرن الـ 19 (<span dir="ltr" class="en-term">19th century</span>)، العالم <strong>رودولف فيرخو</strong> (<span dir="ltr" class="en-term">Rudolf Virchow</span>) الملقب بـ <strong>أبو الباثولوجي الحديث</strong> (<span dir="ltr" class="en-term">father of modern pathology</span>) أثبت إن إصابة أصغر وحدة حية بالجسم — وهي <strong>الخلية</strong> (<span dir="ltr" class="en-term">the cell</span>) — هي أساس كل الأمراض. واليوم تطور هذا المفهوم ليشمل الطبيعة الجزيئية (<span dir="ltr" class="en-term">molecular nature</span>).</li>
+              <li><strong>بقاء الخلية والحاجز الواقي:</strong> الخلية الحية لازم تنتج <strong>طاقة</strong> (<span dir="ltr" class="en-term">energy</span>) وتصرف أغلبها حتى تبني حاجز بين بيئتها الداخلية (<span dir="ltr" class="en-term">internal milieu</span>) والبيئة الخارجية العدائية (<span dir="ltr" class="en-term">hostile environment</span>) عن طريق 3 أدوات: <span dir="ltr" class="en-term">plasma membrane</span>، <span dir="ltr" class="en-term">ion pumps</span>، و<span dir="ltr" class="en-term">receptor molecules</span>.</li>
+              <li><strong>التكيف والموت:</strong> الخلية لازم تتكيف وية الظروف الصعبة مثل الحرارة (<span dir="ltr" class="en-term">temperature</span>)، تركيز الأملاح (<span dir="ltr" class="en-term">solute concentrations</span>)، الأوكسجين (<span dir="ltr" class="en-term">oxygen supply</span>)، والمواد الضارة (<span dir="ltr" class="en-term">noxious agents</span>). وإذا تجاوزت الإصابة <strong>قدرة الخلية على التكيف</strong> (<span dir="ltr" class="en-term">adaptive capacity</span>)، <strong>تموت الخلية</strong>!</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              لا تخربط بين <strong>النظريات القديمة</strong> (خلل بالأخلاط <span dir="ltr" class="en-term">humors</span>) وبين نظرية <strong>Rudolf Virchow</strong> بالقرن الـ 19 (إصابة <strong>الخلية</strong> <span dir="ltr" class="en-term">the cell</span> هي أساس كل مرض).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Cutaway Eukaryotic Cell">
+              <defs>
+                <radialGradient id="g2-bg" cx="50%" cy="50%" r="65%">
+                  <stop offset="0%" stop-color="#1a2744"></stop>
+                  <stop offset="100%" stop-color="#070d19"></stop>
+                </radialGradient>
+                <radialGradient id="g2-shell" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop>
+                  <stop offset="60%" stop-color="#0369a1"></stop>
+                  <stop offset="100%" stop-color="#0c4a6e"></stop>
+                </radialGradient>
+                <radialGradient id="g2-atp" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#fef08a"></stop>
+                  <stop offset="60%" stop-color="#f59e0b"></stop>
+                  <stop offset="100%" stop-color="#b45309"></stop>
+                </radialGradient>
+                <radialGradient id="g2-haz" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fda4af"></stop>
+                  <stop offset="60%" stop-color="#e11d48"></stop>
+                  <stop offset="100%" stop-color="#881337"></stop>
+                </radialGradient>
+                <filter id="sh2"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="url(#g2-bg)"></rect>
+              <text x="210" y="24" fill="#fda4af" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Hostile Environment (Temp • Low O2 • Noxious Agents)</text>
+              <!-- Incoming hazard spheres -->
+              <g filter="url(#sh2)">
+                <circle cx="52" cy="86" r="16" fill="url(#g2-haz)"></circle>
+                <text x="52" y="90" fill="#fff" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle">Temp</text>
+                <path d="M 74 94 L 116 112" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"></path>
+
+                <circle cx="368" cy="88" r="16" fill="url(#g2-haz)"></circle>
+                <text x="368" y="92" fill="#fff" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle">Low O2</text>
+                <path d="M 346 96 L 304 114" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"></path>
+
+                <circle cx="58" cy="215" r="16" fill="url(#g2-haz)"></circle>
+                <text x="58" y="219" fill="#fff" font-family="Inter,sans-serif" font-size="8" font-weight="800" text-anchor="middle">Toxin</text>
+                <path d="M 78 206 L 122 186" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="4 3"></path>
+              </g>
+              <!-- 3D Cutaway Cell -->
+              <g filter="url(#sh2)" transform="translate(210,152)">
+                <circle cx="0" cy="0" r="82" fill="url(#g2-shell)" stroke="#67e8f9" stroke-width="4"></circle>
+                <circle cx="0" cy="0" r="68" fill="#0f2942"></circle>
+                <!-- Glossy highlight -->
+                <ellipse cx="-26" cy="-42" rx="28" ry="12" fill="#fff" opacity="0.22" transform="rotate(-22 -26 -42)"></ellipse>
+                <!-- ATP Core -->
+                <circle cx="0" cy="0" r="28" fill="url(#g2-atp)"></circle>
+                <text x="0" y="3" fill="#451a03" font-family="Inter,sans-serif" font-size="11" font-weight="900" text-anchor="middle">ATP</text>
+                <text x="0" y="15" fill="#451a03" font-family="Inter,sans-serif" font-size="8" font-weight="800" text-anchor="middle">Energy</text>
+                <text x="0" y="52" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle">Internal Milieu</text>
+                <!-- Ion Pump embedded -->
+                <rect x="68" y="-14" width="22" height="28" rx="7" fill="#10b981" stroke="#a7f3d0" stroke-width="2"></rect>
+                <!-- Receptor embedded -->
+                <path d="M -78 -10 L -94 -18 M -78 -10 L -94 -2" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"></path>
+              </g>
+              <text x="355" y="156" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">Ion Pumps</text>
+              <text x="68" y="148" fill="#fcd34d" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">Receptors</text>
+              <text x="210" y="268" fill="#67e8f9" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Plasma Membrane Barrier (Virchow: Cell = Basis of Disease)</text>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: الخلية الحية، الغشاء البلازمي، مضخات الأيونات، وطاقة ATP</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">2</div>
+          <div class="card-title-wrap">
+            <h3>نطاق علم الأمراض وفروع الباثولوجي السريري</h3>
+            <span class="slide-tag">Slide 5 | Scope of Pathology &amp; 9 Clinical Subdivisions</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>النطاقات الأربعة الرئيسية (<span dir="ltr" class="en-term">Scope of Pathology</span>):</strong>
+                <span dir="ltr" class="en-term">Basic Pathology</span> (الأساسي)، <span dir="ltr" class="en-term">Systemic Pathology</span> (الجهازي)، <span dir="ltr" class="en-term">Clinical Pathology</span> (السريري)، و<span dir="ltr" class="en-term">Experimental Pathology</span> (التجريبي).
+              </li>
+              <li><strong>الفروع الـ 9 للباثولوجي السريري (<span dir="ltr" class="en-term">Subdivisions of Clinical Pathology</span>) واختصاصي كل فرع:</strong>
+                <br>1) <span dir="ltr" class="en-term">Histopathology</span> ← <span dir="ltr" class="en-term">Histopathologist</span> (علم الأنسجة المرضية)
+                <br>2) <span dir="ltr" class="en-term">Cytopathology</span> ← <span dir="ltr" class="en-term">Cytologist</span> (علم الخلايا المرضية)
+                <br>3) <span dir="ltr" class="en-term">Haematology</span> ← <span dir="ltr" class="en-term">Haematologist</span> (علم أمراض الدم)
+                <br>4) <span dir="ltr" class="en-term">Microbiology</span> ← <span dir="ltr" class="en-term">Microbiologist</span> (الأحياء المجهرية)
+                <br>5) <span dir="ltr" class="en-term">Immunology</span> ← <span dir="ltr" class="en-term">Immunologist</span> (علم المناعة)
+                <br>6) <span dir="ltr" class="en-term">Chemical Pathology</span> ← <span dir="ltr" class="en-term">Biochemist</span> (الباثولوجي الكيميائي)
+                <br>7) <span dir="ltr" class="en-term">Genetics</span> ← <span dir="ltr" class="en-term">Geneticist</span> (علم الوراثة)
+                <br>8) <span dir="ltr" class="en-term">Toxicology</span> ← <span dir="ltr" class="en-term">Toxicologist</span> (علم السموم)
+                <br>9) <span dir="ltr" class="en-term">Forensic Pathology</span> ← <span dir="ltr" class="en-term">Forensic Pathologist</span> (الطب العدلي)
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان قوية:</span>
+              انتبه كلش زين! اختصاصي <span dir="ltr" class="en-term">Chemical Pathology</span> بالملزمة اسمه <span dir="ltr" class="en-term">Biochemist</span> (مو Chemical Pathologist)، واختصاصي <span dir="ltr" class="en-term">Cytopathology</span> اسمه <span dir="ltr" class="en-term">Cytologist</span>.
+            </div>
+            <div class="callout callout-mnem">
+              <span class="callout-title">💡 طريقة حفظ (Mnemonic):</span>
+              احفظ الفروع الـ 9 بحروف: <strong>H-C-H-M-I-C-G-T-F</strong> (هستو، سايتو، هيماتو، مايكرو، إميونو، كيميكال، جينتكس، توكسيكو، فورنسك).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Scope and 9 Subdivisions of Clinical Pathology">
+              <defs>
+                <radialGradient id="g3-hub" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#818cf8"></stop>
+                  <stop offset="100%" stop-color="#312e81"></stop>
+                </radialGradient>
+                <linearGradient id="g3-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0ea5e9"></stop>
+                  <stop offset="100%" stop-color="#0369a1"></stop>
+                </linearGradient>
+                <linearGradient id="g3-warn" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f43f5e"></stop>
+                  <stop offset="100%" stop-color="#9f1239"></stop>
+                </linearGradient>
+                <filter id="sh3"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081122"></rect>
+              <!-- 4 Scope Orbit Pills -->
+              <g font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">
+                <rect x="16" y="14" width="88" height="24" rx="12" fill="#1e293b" stroke="#38bdf8"></rect>
+                <text x="60" y="30" fill="#7dd3fc">Basic</text>
+                <rect x="114" y="14" width="90" height="24" rx="12" fill="#1e293b" stroke="#34d399"></rect>
+                <text x="159" y="30" fill="#6ee7b7">Systemic</text>
+                <rect x="214" y="14" width="90" height="24" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="2"></rect>
+                <text x="259" y="30" fill="#e0e7ff">Clinical ★</text>
+                <rect x="314" y="14" width="90" height="24" rx="12" fill="#1e293b" stroke="#f59e0b"></rect>
+                <text x="359" y="30" fill="#fcd34d">Experimental</text>
+              </g>
+              <!-- Center Hub -->
+              <g filter="url(#sh3)" transform="translate(210,158)">
+                <circle cx="0" cy="0" r="36" fill="url(#g3-hub)" stroke="#a5b4fc" stroke-width="2.5"></circle>
+                <text x="0" y="-3" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle">Clinical</text>
+                <text x="0" y="11" fill="#c7d2fe" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">9 Branches</text>
+              </g>
+              <!-- 9 Capsules -->
+              <g filter="url(#sh3)" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" text-anchor="middle" fill="#fff">
+                <rect x="18" y="64" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="73" y="81">1. Histopathology</text>
+                <rect x="155" y="58" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="210" y="75">2. Cytopathology</text>
+                <rect x="292" y="64" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="347" y="81">3. Haematology</text>
+
+                <rect x="14" y="116" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="69" y="133">4. Microbiology</text>
+                <rect x="296" y="116" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="351" y="133">5. Immunology</text>
+
+                <rect x="14" y="170" width="116" height="32" rx="10" fill="url(#g3-warn)"></rect><text x="72" y="184">6. Chemical Path.</text><text x="72" y="196" font-size="7.5" fill="#ffe4e6">(Biochemist!)</text>
+                <rect x="296" y="170" width="110" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="351" y="187">7. Genetics</text>
+
+                <rect x="65" y="232" width="120" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="125" y="249">8. Toxicology</text>
+                <rect x="235" y="232" width="126" height="28" rx="10" fill="url(#g3-cap)"></rect><text x="298" y="249">9. Forensic Path.</text>
+              </g>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: النطاقات الأربعة والفروع التسعة للباثولوجي السريري</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">3</div>
+          <div class="card-title-wrap">
+            <h3>تعلم الباثولوجي والتشخيص وأركان دراسة المرض</h3>
+            <span class="slide-tag">Slide 6 | Learning Pathology, Diagnosis &amp; 7 Pillars</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>شجرة تعلم الباثولوجي:</strong>
+                <br>• <span dir="ltr" class="en-term">General Pathology</span> (الجذع): التغيرات المشتركة بكل الأنسجة، مثل: <span dir="ltr" class="en-term">Inflammation</span>، <span dir="ltr" class="en-term">cancer</span>، <span dir="ltr" class="en-term">ageing</span>.
+                <br>• <span dir="ltr" class="en-term">Systemic Pathology</span> (الأغصان): التغيرات الخاصة بأعضاء معينة، مثل: <span dir="ltr" class="en-term">Goiter</span> (تضخم الدرقية)، <span dir="ltr" class="en-term">pneumonia</span> (ذات الرئة)، <span dir="ltr" class="en-term">breast cancer</span> (سرطان الثدي).
+              </li>
+              <li><strong>التشخيص المرضي (<span dir="ltr" class="en-term">Pathological Diagnosis</span>):</strong>
+                <br>هو الاسم الرسمي لمرض المريض (<span dir="ltr" class="en-term">formal name(s)</span>)، وعملية تحديد المرض اعتماداً على: أعراض المريض (<span dir="ltr" class="en-term">symptoms</span>)، فحص الطبيب (<span dir="ltr" class="en-term">findings</span>)، الفحوصات النسيجية (<span dir="ltr" class="en-term">Histopathological investigations</span>)، والتحاليل المختبرية (<span dir="ltr" class="en-term">laboratory tests</span>).
+              </li>
+              <li><strong>شنو نحتاج حتى نطلع تشخيص؟ (متطلبين):</strong> (1) نظام تصنيف (<span dir="ltr" class="en-term">system of classification</span>) يعطينا الأسماء والتعاريف والمعايير، (2) وسائل للتأكد (<span dir="ltr" class="en-term">means to ascertain</span>) من وجود صفات المرض بالمريض نفسه.</li>
+              <li><strong>أركان دراسة أي مرض (7 أركان):</strong>
+                <span dir="ltr" class="en-term">Etiology</span> (الأسباب)، <span dir="ltr" class="en-term">Epidemiology</span> (الوبائيات)، <span dir="ltr" class="en-term">Pathogenesis</span> (تطور المرض خطوة بخطوة)، <span dir="ltr" class="en-term">Morphology</span> (التغيرات التركيبية <span dir="ltr" class="en-term">Structural Changes</span>)، <span dir="ltr" class="en-term">Clinical Significance</span> (التغيرات الوظيفية <span dir="ltr" class="en-term">Functional Changes</span>)، <span dir="ltr" class="en-term">Complications</span> (المضاعفات)، <span dir="ltr" class="en-term">Prevention</span> (الوقاية) و<span dir="ltr" class="en-term">Management</span> (العلاج).
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              كلمة <span dir="ltr" class="en-term">Cancer</span> وحدها تندرج تحت <strong>General Pathology</strong>، بس <span dir="ltr" class="en-term">Breast cancer</span> (عضو محدد) تندرج تحت <strong>Systemic Pathology</strong>! وهمين لا تخربط: <span dir="ltr" class="en-term">Morphology</span> = <strong>Structural</strong>، أما <span dir="ltr" class="en-term">Clinical Significance</span> = <strong>Functional</strong>.
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Anatomical Pathology Tree">
+              <defs>
+                <linearGradient id="g4-trunk" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#78350f"></stop>
+                  <stop offset="45%" stop-color="#b45309"></stop>
+                  <stop offset="100%" stop-color="#451a03"></stop>
+                </linearGradient>
+                <radialGradient id="g4-leaf" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#34d399"></stop>
+                  <stop offset="65%" stop-color="#059669"></stop>
+                  <stop offset="100%" stop-color="#064e3b"></stop>
+                </radialGradient>
+                <filter id="sh4"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081326"></rect>
+              <!-- Canopy -->
+              <g filter="url(#sh4)">
+                <circle cx="210" cy="88" r="64" fill="url(#g4-leaf)"></circle>
+                <circle cx="138" cy="108" r="46" fill="url(#g4-leaf)"></circle>
+                <circle cx="282" cy="108" r="46" fill="url(#g4-leaf)"></circle>
+              </g>
+              <!-- Trunk -->
+              <path d="M 184 252 Q 194 195 190 142 L 230 142 Q 226 195 236 252 Z" fill="url(#g4-trunk)" filter="url(#sh4)"></path>
+              <!-- Organ Badges on Canopy -->
+              <g font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">
+                <rect x="148" y="34" width="124" height="24" rx="12" fill="#0f172a" stroke="#6ee7b7"></rect>
+                <text x="210" y="50" fill="#6ee7b7">Systemic Pathology</text>
+
+                <rect x="82" y="96" width="76" height="24" rx="8" fill="#0284c7"></rect>
+                <text x="120" y="112" fill="#fff">Goiter</text>
+
+                <rect x="168" y="80" width="84" height="24" rx="8" fill="#4f46e5"></rect>
+                <text x="210" y="96" fill="#fff">Pneumonia</text>
+
+                <rect x="256" y="96" width="96" height="24" rx="8" fill="#e11d48"></rect>
+                <text x="304" y="112" fill="#fff">Breast Cancer</text>
+              </g>
+              <!-- Trunk Label -->
+              <rect x="115" y="196" width="190" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"></rect>
+              <text x="210" y="214" fill="#fcd34d" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">General Pathology (Trunk)</text>
+              <text x="210" y="230" fill="#e2e8f0" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle">Inflammation • Cancer • Ageing</text>
+              <text x="210" y="274" fill="#94a3b8" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">Diagnosis = Classification System + Ascertaining Means</text>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: شجرة الباثولوجي (الجذع عام General والأغصان أعضاء Systemic)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">4</div>
+          <div class="card-title-wrap">
+            <h3>الأسباب متعددة العوامل وتصنيف الأمراض</h3>
+            <span class="slide-tag">Slide 7 | Multifactorial Etiology &amp; Classification</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>الأسباب متعددة العوامل (<span dir="ltr" class="en-term">Multifactorial Etiology</span>):</strong> الأمراض تصير بسبب عوامل داخلية أو خارجية. هسه ماكو شي اسمه "سبب واحد فقط" (<span dir="ltr" class="en-term">No more one cause</span>)، بل العوامل الوراثية تأثر على الأمراض المكتسبة، والبيئة الها تأثير عميق على الأمراض الوراثية.</li>
+              <li><strong>العوامل البيئية الـ 6 (<span dir="ltr" class="en-term">Environmental agents</span>):</strong>
+                <span dir="ltr" class="en-term">Physical</span> (فيزيائية)، <span dir="ltr" class="en-term">Chemical</span> (كيميائية)، <span dir="ltr" class="en-term">Nutritional</span> (غذائية)، <span dir="ltr" class="en-term">Infections</span> (عدوى)، <span dir="ltr" class="en-term">Immunological</span> (مناعية)، <span dir="ltr" class="en-term">Psychological</span> (نفسية).
+              </li>
+              <li><strong>العوامل الوراثية الـ 2 (<span dir="ltr" class="en-term">Genetic Factors</span>):</strong> العمر (<span dir="ltr" class="en-term">Age</span>) والجينات (<span dir="ltr" class="en-term">Genes</span>).</li>
+              <li><strong>تصنيف الأمراض (<span dir="ltr" class="en-term">Classification of Diseases</span>):</strong>
+                <br>1) <span dir="ltr" class="en-term">Developmental</span> — وراثية وخلقية (<span dir="ltr" class="en-term">genetic, congenital</span>).
+                <br>2) <span dir="ltr" class="en-term">Inflammatory</span> — إصابات، عدوى، مناعة (<span dir="ltr" class="en-term">Trauma, infections, immune</span>).
+                <br>3) <span dir="ltr" class="en-term">Neoplastic</span> — أورام وسرطانات (<span dir="ltr" class="en-term">tumors, cancers</span>).
+                <br>4) <span dir="ltr" class="en-term">Degenerative</span> — الشيخوخة والتنكس (<span dir="ltr" class="en-term">ageing</span>).
+              </li>
+            </ul>
+            <div class="callout callout-mnem">
+              <span class="callout-title">💡 طريقة حفظ (Mnemonic):</span>
+              تصنيف الأمراض بكلمة <strong>D-I-N-D</strong> (<span dir="ltr" class="en-term">Developmental, Inflammatory, Neoplastic, Degenerative</span>)، والعوامل البيئية الستة بـ <strong>PC-NIIP</strong> (<span dir="ltr" class="en-term">Physical, Chemical, Nutritional, Infections, Immunological, Psychological</span>).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Multifactorial Etiology and Classification">
+              <defs>
+                <linearGradient id="g5-prism" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop>
+                  <stop offset="100%" stop-color="#6366f1"></stop>
+                </linearGradient>
+                <radialGradient id="g5-orb" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#67e8f9"></stop>
+                  <stop offset="100%" stop-color="#0369a1"></stop>
+                </radialGradient>
+                <filter id="sh5"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081224"></rect>
+              <!-- Left: Genetic DNA -->
+              <g transform="translate(24,42)">
+                <rect width="108" height="92" rx="12" fill="#172554" stroke="#818cf8"></rect>
+                <path d="M 32 22 C 76 34, 32 58, 76 70" fill="none" stroke="#38bdf8" stroke-width="3.5"></path>
+                <path d="M 76 22 C 32 34, 76 58, 32 70" fill="none" stroke="#f472b6" stroke-width="3.5"></path>
+                <text x="54" y="85" fill="#e0e7ff" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">Genetic: Age &amp; Genes</text>
+              </g>
+              <!-- Right: 6 Environmental Spheres -->
+              <g font-family="Inter,sans-serif" font-size="8" font-weight="800" text-anchor="middle" fill="#fff">
+                <circle cx="298" cy="48" r="22" fill="url(#g5-orb)"></circle><text x="298" y="51">Physical</text>
+                <circle cx="352" cy="48" r="22" fill="url(#g5-orb)"></circle><text x="352" y="51">Chemical</text>
+                <circle cx="298" cy="98" r="22" fill="url(#g5-orb)"></circle><text x="298" y="101">Nutrition</text>
+                <circle cx="352" cy="98" r="22" fill="url(#g5-orb)"></circle><text x="352" y="101">Infections</text>
+                <circle cx="298" cy="148" r="22" fill="url(#g5-orb)"></circle><text x="298" y="151">Immune</text>
+                <circle cx="352" cy="148" r="22" fill="url(#g5-orb)"></circle><text x="352" y="151">Psych</text>
+              </g>
+              <!-- Center Prism -->
+              <g filter="url(#sh5)" transform="translate(152,66)">
+                <polygon points="52,0 104,48 52,96 0,48" fill="url(#g5-prism)" stroke="#e0f2fe" stroke-width="2"></polygon>
+                <text x="52" y="45" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="900" text-anchor="middle">Multifactorial</text>
+                <text x="52" y="59" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">Etiology</text>
+              </g>
+              <!-- Bottom Pedestals -->
+              <g filter="url(#sh5)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">
+                <rect x="16" y="218" width="90" height="44" rx="10" fill="#0284c7"></rect><text x="61" y="238">Developmental</text><text x="61" y="252" font-size="7.5" fill="#bae6fd">Genetic/Congenital</text>
+                <rect x="116" y="218" width="90" height="44" rx="10" fill="#d97706"></rect><text x="161" y="238">Inflammatory</text><text x="161" y="252" font-size="7.5" fill="#fef3c7">Trauma/Infections</text>
+                <rect x="216" y="218" width="90" height="44" rx="10" fill="#e11d48"></rect><text x="261" y="238">Neoplastic</text><text x="261" y="252" font-size="7.5" fill="#ffe4e6">Tumors/Cancers</text>
+                <rect x="316" y="218" width="88" height="44" rx="10" fill="#059669"></rect><text x="360" y="238">Degenerative</text><text x="360" y="252" font-size="7.5" fill="#d1fae5">Ageing</text>
+              </g>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: تداخل العوامل الوراثية والبيئية وتصنيف الأمراض</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">5</div>
+          <div class="card-title-wrap">
+            <h3>الإمراضية والمورفولوجي والأهمية السريرية</h3>
+            <span class="slide-tag">Slide 8 | Pathogenesis, Morphology &amp; Clinical Significance</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>الإمراضية (<span dir="ltr" class="en-term">Pathogenesis</span>):</strong> هي تسلسل الأحداث (<span dir="ltr" class="en-term">Sequence of events</span>) باستجابة الخلايا والأنسجة للمحفز أو الممرض (<span dir="ltr" class="en-term">stimulus/pathogen</span>)، من أول لحظة تعرض لحد ظهور المرض الكامل، وتشمل الآليات العيانية والمجهرية والجزيئية (<span dir="ltr" class="en-term">Structure, Chemistry, Function</span>).</li>
+              <li><strong>المورفولوجي (<span dir="ltr" class="en-term">Morphology</span>):</strong> هي التغيرات التركيبية والوظيفية المرافقة الها (<span dir="ltr" class="en-term">Structural and associated functional changes</span>) بالخلايا والأنسجة والأعضاء اللي تميّز هذا المرض (عيانياً ومجهرياً).</li>
+              <li><strong>الأهمية السريرية (<span dir="ltr" class="en-term">Clinical Significance</span>):</strong> هي الخلل الوظيفي والأعراض السريرية (<span dir="ltr" class="en-term">Functional derangements and clinical manifestations</span>) الناتجة عن التغيرات المورفولوجية.</li>
+              <li><strong>قاعدة ذهبية:</strong> العلامات والأعراض (<span dir="ltr" class="en-term">Signs and symptoms</span>)، ومسار المرض (<span dir="ltr" class="en-term">course</span>)، ومآله (<span dir="ltr" class="en-term">prognosis</span>) كلها تعتمد على <strong>المورفولوجي</strong> (<span dir="ltr" class="en-term">depend on the morphology</span>).</li>
+            </ul>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Pipeline: Pathogenesis to Morphology to Clinical Significance">
+              <defs>
+                <linearGradient id="g6-s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0ea5e9"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <linearGradient id="g6-s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"></stop><stop offset="100%" stop-color="#b45309"></stop></linearGradient>
+                <linearGradient id="g6-s3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#047857"></stop></linearGradient>
+                <filter id="sh6"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081224"></rect>
+              <!-- Arrows -->
+              <path d="M 134 140 L 154 140" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M 272 140 L 292 140" stroke="#34d399" stroke-width="4" stroke-linecap="round"></path>
+              <!-- Stage 1 -->
+              <g filter="url(#sh6)" transform="translate(18,74)">
+                <rect width="114" height="136" rx="14" fill="url(#g6-s1)"></rect>
+                <circle cx="57" cy="48" r="24" fill="#0c4a6e" stroke="#bae6fd" stroke-width="2"></circle>
+                <path d="M 26 24 L 44 40" stroke="#fda4af" stroke-width="3"></path>
+                <text x="57" y="96" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">1. Pathogenesis</text>
+                <text x="57" y="114" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Sequence of Events</text>
+              </g>
+              <!-- Stage 2 -->
+              <g filter="url(#sh6)" transform="translate(154,74)">
+                <rect width="116" height="136" rx="14" fill="url(#g6-s2)"></rect>
+                <ellipse cx="58" cy="48" rx="30" ry="20" fill="#7c2d12" stroke="#fde68a" stroke-width="2"></ellipse>
+                <circle cx="50" cy="46" r="7" fill="#fb923c"></circle>
+                <circle cx="68" cy="52" r="5" fill="#fb923c"></circle>
+                <text x="58" y="96" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle">2. Morphology</text>
+                <text x="58" y="114" fill="#fef3c7" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Structural Changes</text>
+              </g>
+              <!-- Stage 3 -->
+              <g filter="url(#sh6)" transform="translate(292,74)">
+                <rect width="112" height="136" rx="14" fill="url(#g6-s3)"></rect>
+                <rect x="16" y="24" width="80" height="46" rx="6" fill="#064e3b" stroke="#a7f3d0"></rect>
+                <polyline points="22,48 38,48 44,32 52,62 60,42 66,48 88,48" fill="none" stroke="#34d399" stroke-width="2.5"></polyline>
+                <text x="56" y="96" fill="#fff" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">3. Clinical Sig.</text>
+                <text x="56" y="114" fill="#d1fae5" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Signs &amp; Prognosis</text>
+              </g>
+              <text x="210" y="256" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle">Signs, Symptoms, Course &amp; Prognosis depend on Morphology</text>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: تسلسل المرض من الإمراضية إلى المورفولوجي فالأعراض السريرية</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">6</div>
+          <div class="card-title-wrap">
+            <h3>تقنيات علم الأمراض السبعة</h3>
+            <span class="slide-tag">Slide 9 | Techniques in Pathology</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li>1) <span dir="ltr" class="en-term">Gross Pathology</span>: الفحص العياني للعضو أو العينة بالعين المجردة.</li>
+              <li>2) <span dir="ltr" class="en-term">Histopathological (Light Microscopy)</span>: فحص المقاطع النسيجية تحت المجهر الضوئي.</li>
+              <li>3) <span dir="ltr" class="en-term">Histochemistry, Biochemical</span>: كيمياء الأنسجة والتحاليل الكيميائية الحيوية.</li>
+              <li>4) <span dir="ltr" class="en-term">Immunohistochemistry</span>: الكيمياء المناعية النسيجية (استخدام أجسام مضادة لكشف بروتينات معينة بالنسيج).</li>
+              <li>5) <span dir="ltr" class="en-term">Electron Microscopy</span>: المجهر الإلكتروني لرؤية العضيات والتفاصيل الفائقة الدقة.</li>
+              <li>6) <span dir="ltr" class="en-term">Cell Cultures, Medical Microbiology</span>: الزراعة الخلوية والأحياء المجهرية الطبية.</li>
+              <li>7) <span dir="ltr" class="en-term">Molecular Pathology</span>: الباثولوجي الجزيئي (فحص الـ DNA والطفرات الجينية).</li>
+            </ul>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Pathology Laboratory Techniques">
+              <defs>
+                <linearGradient id="g7-card" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e293b"></stop><stop offset="100%" stop-color="#0f172a"></stop></linearGradient>
+                <filter id="sh7"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081224"></rect>
+              <g filter="url(#sh7)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle">
+                <rect x="20" y="24" width="116" height="68" rx="12" fill="url(#g7-card)" stroke="#38bdf8"></rect>
+                <text x="78" y="52" font-size="20">🫙</text>
+                <text x="78" y="76" fill="#bae6fd">1. Gross Pathology</text>
+
+                <rect x="152" y="24" width="116" height="68" rx="12" fill="url(#g7-card)" stroke="#34d399"></rect>
+                <text x="210" y="52" font-size="20">🔬</text>
+                <text x="210" y="76" fill="#a7f3d0">2. Light Microscopy</text>
+
+                <rect x="284" y="24" width="116" height="68" rx="12" fill="url(#g7-card)" stroke="#f59e0b"></rect>
+                <text x="342" y="52" font-size="20">🧪</text>
+                <text x="342" y="76" fill="#fde68a">3. Histochemistry</text>
+
+                <rect x="20" y="112" width="180" height="68" rx="12" fill="url(#g7-card)" stroke="#a855f7"></rect>
+                <text x="110" y="140" font-size="18">🧬 Y-Antibodies</text>
+                <text x="110" y="164" fill="#e9d5ff">4. Immunohistochemistry</text>
+
+                <rect x="220" y="112" width="180" height="68" rx="12" fill="url(#g7-card)" stroke="#06b6d4"></rect>
+                <text x="310" y="140" font-size="18">⚡ Ultrastructure</text>
+                <text x="310" y="164" fill="#a5f3fc">5. Electron Microscopy</text>
+
+                <rect x="20" y="200" width="180" height="68" rx="12" fill="url(#g7-card)" stroke="#fb7185"></rect>
+                <text x="110" y="228" font-size="18">🧫 Petri Dish</text>
+                <text x="110" y="252" fill="#fecdd3">6. Cell Cultures &amp; Micro</text>
+
+                <rect x="220" y="200" width="180" height="68" rx="12" fill="url(#g7-card)" stroke="#10b981"></rect>
+                <text x="310" y="228" font-size="18">🧬 DNA / PCR</text>
+                <text x="310" y="252" fill="#6ee7b7">7. Molecular Pathology</text>
+              </g>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: التقنيات السبعة المستخدمة في مختبرات علم الأمراض</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">7</div>
+          <div class="card-title-wrap">
+            <h3>المرض، التوازن الداخلي، واستجابة الخلية للإصابة</h3>
+            <span class="slide-tag">Slide 10 | Disease, Homeostasis &amp; Cell Response</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>المرض (<span dir="ltr" class="en-term">Disease</span> = <span dir="ltr" class="en-term">Dis + ease</span>):</strong> عدم راحة ناتج عن خلل تركيبي أو وظيفي. أسبابه (<span dir="ltr" class="en-term">aetiology</span>) إما خارجية بيئية (<span dir="ltr" class="en-term">External / Environmental</span> مثل الحرارة والبكتيريا) أو داخلية (<span dir="ltr" class="en-term">Internal</span> مثل التوتر <span dir="ltr" class="en-term">stress</span>، الجينات <span dir="ltr" class="en-term">genes</span>، والشيخوخة <span dir="ltr" class="en-term">ageing</span>).</li>
+              <li><strong>التوازن الداخلي (<span dir="ltr" class="en-term">Homeostasis</span>):</strong> الحالة المستقرة (<span dir="ltr" class="en-term">steady state</span>) للخلية الطبيعية؛ يعني قدرة الجسم الفسلجية على تنظيم بيئته الداخلية حتى يحافظ على استقراره رغم تقلبات الجو والبيئة الخارجية.</li>
+              <li><strong>استجابة الخلية للإصابة (<span dir="ltr" class="en-term">Response to Injury</span>):</strong>
+                <br>• <strong>تكيفات قابلة للرجوع (<span dir="ltr" class="en-term">Adaptations - reversible</span>):</strong> <span dir="ltr" class="en-term">Hydropic degeneration</span>، <span dir="ltr" class="en-term">Hypertrophy</span> (تضخم)، <span dir="ltr" class="en-term">Hyperplasia</span> (فرط تنسج)، <span dir="ltr" class="en-term">Atrophy</span> (ضمور)، و<span dir="ltr" class="en-term">Accumulations</span> (تراكمات مثل الدهون والهايالين).
+                <br>• <strong>إصابة غير قابلة للرجوع (<span dir="ltr" class="en-term">Irreversible</span>):</strong> <span dir="ltr" class="en-term">Necrosis</span> (موت الخلية).
+              </li>
+              <li><strong>التعاريف الأربعة الذهبية:</strong>
+                <br>1) <span dir="ltr" class="en-term">Degeneration</span>: تدهور؛ تحول النسيج من شكل أعلى إلى شكل أدنى وأقل نشاطاً وظيفياً (<span dir="ltr" class="en-term">higher to a lower form</span>).
+                <br>2) <span dir="ltr" class="en-term">Necrosis</span>: التغيرات المورفولوجية اللي نشوفها بالخلايا الميتة <strong>داخل نسيج حي</strong> (<span dir="ltr" class="en-term">dead cells within living tissue</span>).
+                <br>3) <span dir="ltr" class="en-term">Apoptosis</span>: موت الخلية المبرمج (<span dir="ltr" class="en-term">Programmed cell death</span>) — فسيولوجي لتنظيم الخلايا.
+                <br>4) <span dir="ltr" class="en-term">Autolysis</span>: تحلل الخلايا الميتة بواسطة <strong>إنزيماتها الهاضمة الذاتية</strong> (<span dir="ltr" class="en-term">own digestive enzymes</span>).
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              فرّق بدقة بين الثلاثة: <span dir="ltr" class="en-term">Necrosis</span> (خلايا ميتة داخل نسيج حي)، <span dir="ltr" class="en-term">Apoptosis</span> (موت مبرمج فسيولوجي)، و<span dir="ltr" class="en-term">Autolysis</span> (ذوبان الخلية بإنزيماتها نفسها).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Homeostasis to Reversible vs Irreversible Injury">
+              <defs>
+                <radialGradient id="g8-norm" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#67e8f9"></stop><stop offset="100%" stop-color="#0284c7"></stop></radialGradient>
+                <radialGradient id="g8-rev" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#6ee7b7"></stop><stop offset="100%" stop-color="#059669"></stop></radialGradient>
+                <radialGradient id="g8-irrev" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fda4af"></stop><stop offset="100%" stop-color="#be123c"></stop></radialGradient>
+                <filter id="sh8"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081224"></rect>
+              <!-- Top Homeostasis -->
+              <g filter="url(#sh8)" transform="translate(210,56)">
+                <circle cx="0" cy="0" r="34" fill="url(#g8-norm)" stroke="#e0f2fe" stroke-width="2"></circle>
+                <text x="0" y="3" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="900" text-anchor="middle">Homeostasis</text>
+              </g>
+              <path d="M 184 86 L 112 132" stroke="#34d399" stroke-width="3"></path>
+              <path d="M 236 86 L 308 132" stroke="#fb7185" stroke-width="3"></path>
+              <!-- Left: Reversible -->
+              <g filter="url(#sh8)" transform="translate(20,136)">
+                <rect width="176" height="128" rx="14" fill="#064e3b" stroke="#34d399" stroke-width="2"></rect>
+                <circle cx="88" cy="34" r="18" fill="url(#g8-rev)"></circle>
+                <text x="88" y="68" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Reversible Adaptation</text>
+                <text x="88" y="86" fill="#ecfdf5" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Hypertrophy • Hyperplasia</text>
+                <text x="88" y="101" fill="#ecfdf5" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Atrophy • Hydropic</text>
+                <text x="88" y="116" fill="#ecfdf5" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">Accumulations (Fat/Hyaline)</text>
+              </g>
+              <!-- Right: Irreversible -->
+              <g filter="url(#sh8)" transform="translate(224,136)">
+                <rect width="176" height="128" rx="14" fill="#4c0519" stroke="#fb7185" stroke-width="2"></rect>
+                <circle cx="88" cy="34" r="18" fill="url(#g8-irrev)" stroke-dasharray="4 3" stroke="#fff" stroke-width="2"></circle>
+                <text x="88" y="68" fill="#fda4af" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Irreversible Cell Death</text>
+                <text x="88" y="88" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">• Necrosis (Living tissue)</text>
+                <text x="88" y="103" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">• Apoptosis (Programmed)</text>
+                <text x="88" y="118" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle">• Autolysis (Own enzymes)</text>
+              </g>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: مسار التوازن الداخلي نحو التكيف القابل للرجوع أو موت الخلية</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 8 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">8</div>
+          <div class="card-title-wrap">
+            <h3>آلية التنكس ومضخة الصوديوم والبوتاسيوم</h3>
+            <span class="slide-tag">Slides 11 &amp; 14 | Degeneration Pathogenesis &amp; Na+/K+ Pump</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>آلية التنكس (<span dir="ltr" class="en-term">Degeneration Pathogenesis</span>):</strong> الإصابة غير المميتة (<span dir="ltr" class="en-term">Nonlethal injury</span>) تسبب تنكس الخلية (خلل بالوظائف الكيميائية الحيوية). هو <strong>قابل للرجوع</strong> (<span dir="ltr" class="en-term">reversible</span>)، لكن إذا استمرت الإصابة يتطور إلى <strong>نخر</strong> (<span dir="ltr" class="en-term">necrosis</span>).</li>
+              <li><strong>المكونات الثلاثة اللي تنظم الصوديوم (<span dir="ltr" class="en-term">Na+</span>):</strong>
+                1) الغشاء البلازمي (<span dir="ltr" class="en-term">plasma membrane</span>)، 2) مضخة الصوديوم (<span dir="ltr" class="en-term">Na+/K+-ATPase pump</span>)، 3) إمداد الطاقة (<span dir="ltr" class="en-term">supply of ATP</span>).
+              </li>
+              <li><strong>الحالة الطبيعية:</strong> الغشاء يمنع دخول <span dir="ltr" class="en-term">Na+</span> ويمنع خروج <span dir="ltr" class="en-term">K+</span>، بس الحاجز ضد <span dir="ltr" class="en-term">Na+</span> <strong>غير مثالي</strong> (<span dir="ltr" class="en-term">imperfect / relative leakiness</span>) فيتسرب <span dir="ltr" class="en-term">Na+</span> للداخل؛ وهنا تجي مضخة <span dir="ltr" class="en-term">Na+/K+-ATPase</span> وتطرده للخارج باستخدام <span dir="ltr" class="en-term">ATP → ADP</span>.</li>
+              <li><strong>شلون تعطل المواد الضارة هذه العملية؟ (3 طرق):</strong>
+                <br>1) تزيد نفاذية الغشاء للـ <span dir="ltr" class="en-term">Na+</span> فتعجز المضخة عن طرده.
+                <br>2) تدمّر المضخة نفسها بشكل مباشر (<span dir="ltr" class="en-term">damaging the pump directly</span>).
+                <br>3) تمنع تصنيع <span dir="ltr" class="en-term">ATP</span> فتحرم المضخة من وقودها.
+              </li>
+              <li><strong>النتيجة النهائية:</strong> يتراكم <span dir="ltr" class="en-term">Na+</span> داخل الخلية ← ينسحب الماء (<span dir="ltr" class="en-term">H2O</span>) للداخل حتى يحافظ على <strong>التعادل الأسموزي</strong> (<span dir="ltr" class="en-term">isosmotic conditions</span>) ← <strong>تنتفخ الخلية</strong> (<span dir="ltr" class="en-term">cell swells</span>).</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              ليش يدخل الماء للخلية؟ الجواب الدقيق: <span dir="ltr" class="en-term">to maintain isosmotic conditions</span>! وتذكر إن حاجز الغشاء للـ <span dir="ltr" class="en-term">Na+</span> هو <strong>imperfect</strong> (يعني بيه تسريب نسبي طبيعي).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Sodium-Potassium Pump Mechanism">
+              <defs>
+                <radialGradient id="g9-pump" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#4ade80"></stop><stop offset="100%" stop-color="#15803d"></stop></radialGradient>
+                <radialGradient id="g9-na" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fdba74"></stop><stop offset="100%" stop-color="#ea580c"></stop></radialGradient>
+                <radialGradient id="g9-k" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#67e8f9"></stop><stop offset="100%" stop-color="#0284c7"></stop></radialGradient>
+                <filter id="sh9"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#071122"></rect>
+              <text x="72" y="26" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="800">Extracellular Fluid</text>
+              <text x="72" y="272" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="800">Cytosol (Inside Cell)</text>
+              <!-- Phospholipid Bilayer -->
+              <rect x="16" y="118" width="388" height="46" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"></rect>
+              <!-- 3D Sculpted Na+/K+ Pump -->
+              <g filter="url(#sh9)" transform="translate(155,82)">
+                <ellipse cx="32" cy="58" rx="34" ry="52" fill="url(#g9-pump)" stroke="#bbf7d0" stroke-width="2"></ellipse>
+                <ellipse cx="78" cy="58" rx="34" ry="52" fill="url(#g9-pump)" stroke="#bbf7d0" stroke-width="2"></ellipse>
+                <text x="55" y="62" fill="#052e16" font-family="Inter,sans-serif" font-size="9.5" font-weight="900" text-anchor="middle">Na+/K+</text>
+                <text x="55" y="74" fill="#052e16" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">ATPase</text>
+              </g>
+              <!-- 3 Na+ Out -->
+              <g filter="url(#sh9)" font-family="Inter,sans-serif" font-size="9" font-weight="900" text-anchor="middle" fill="#fff">
+                <circle cx="176" cy="54" r="13" fill="url(#g9-na)"></circle><text x="176" y="57">Na+</text>
+                <circle cx="206" cy="40" r="13" fill="url(#g9-na)"></circle><text x="206" y="43">Na+</text>
+                <circle cx="236" cy="54" r="13" fill="url(#g9-na)"></circle><text x="236" y="57">Na+</text>
+                <path d="M 192 92 L 192 66" stroke="#fb923c" stroke-width="3"></path>
+              </g>
+              <!-- 2 K+ In -->
+              <g filter="url(#sh9)" font-family="Inter,sans-serif" font-size="9" font-weight="900" text-anchor="middle" fill="#fff">
+                <circle cx="236" cy="222" r="13" fill="url(#g9-k)"></circle><text x="236" y="225">K+</text>
+                <circle cx="268" cy="222" r="13" fill="url(#g9-k)"></circle><text x="268" y="225">K+</text>
+                <path d="M 248 184 L 248 206" stroke="#38bdf8" stroke-width="3"></path>
+              </g>
+              <!-- ATP -> ADP -->
+              <g filter="url(#sh9)" transform="translate(88,215)">
+                <rect x="-34" y="-16" width="68" height="32" rx="10" fill="#f59e0b"></rect>
+                <text x="0" y="4" fill="#451a03" font-family="Inter,sans-serif" font-size="10" font-weight="900" text-anchor="middle">ATP → ADP</text>
+              </g>
+              <!-- Failure Inset -->
+              <rect x="292" y="20" width="114" height="62" rx="10" fill="#4c0519" stroke="#fb7185"></rect>
+              <text x="349" y="38" fill="#fda4af" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">If Pump Fails:</text>
+              <text x="349" y="53" fill="#fff" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">↑ Na+ + H2O (Isosmotic)</text>
+              <text x="349" y="68" fill="#fcd34d" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">→ Cell Swells!</text>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: مضخة الصوديوم والبوتاسيوم وآلية انتفاخ الخلية عند فشلها</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 9 -->
+      <article class="lecture-card">
+        <div class="card-header">
+          <div class="card-num">9</div>
+          <div class="card-title-wrap">
+            <h3>أنواع التنكس بالتفصيل (Slides 12 – 13)</h3>
+            <span class="slide-tag">Slides 12 – 13 | Degeneration Types</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li>1) <strong>التنكس الألبوميني / الانتفاخ العكر (<span dir="ltr" class="en-term">Albuminoid degeneration / Cloudy swelling</span>):</strong> مرحلة مبكرة من التنكس، الأنسجة تكون منتفخة وشكلها <strong>مسلوق جزئياً</strong> (<span dir="ltr" class="en-term">swollen, parboiled-appearing tissues</span>)، وترجع طبيعية من ينشال السبب.</li>
+              <li>2) <strong>التنكس المائي (<span dir="ltr" class="en-term">Hydropic degeneration</span>):</strong> تغير تنكسي تتراكم بيه المياه داخل السايتوبلازم العكر وبين الخلايا، مما يسبب انتفاخ الأنسجة.</li>
+              <li>3) <strong>التنكس البالوني (<span dir="ltr" class="en-term">Ballooning degeneration</span>):</strong> انتفاخ سايتوبلازم خلايا البشرة (<span dir="ltr" class="en-term">epidermal cells</span>) <strong>بدون تكوين فجوات</strong> (<span dir="ltr" class="en-term">WITHOUT vacuolization</span>)، مع أنوية متضخمة أو متكثفة، وانفصال الخلايا (<span dir="ltr" class="en-term">acantholysis</span>). مميز جداً لـ <strong>العدوى الفيروسية للجلد</strong> (<span dir="ltr" class="en-term">viral infections of the skin</span>).</li>
+              <li>4) <strong>التنكس الدهني (<span dir="ltr" class="en-term">Fatty degeneration</span>):</strong> ترسب قطيرات دهنية (<span dir="ltr" class="en-term">deposit of fat globules</span>) داخل النسيج.</li>
+              <li>5) <strong>التنكس الغرواني (<span dir="ltr" class="en-term">Colloid degeneration</span>):</strong> تحول الأنسجة إلى مادة <strong>جيلاتينية أو شبيهة بالصمغ</strong> (<span dir="ltr" class="en-term">gelatinous or gum-like material</span>).</li>
+              <li>6) <strong>التنكس الزجاجي (<span dir="ltr" class="en-term">Hyaline degeneration / Hyalinosis</span>):</strong> تغير تراجعي يأخذ بيه السايتوبلازم مظهر <strong>متجانس وزجاجي</strong> (<span dir="ltr" class="en-term">homogeneous, glassy appearance</span>)، ويُسمى أيضاً <span dir="ltr" class="en-term">hyalinosis</span>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان خطيرة:</span>
+              في <span dir="ltr" class="en-term">Ballooning degeneration</span> انتبه لكلمة <strong>WITHOUT vacuolization</strong> (بدون فجوات) + <span dir="ltr" class="en-term">acantholysis</span> + <strong>viral infections of the skin</strong>!
+            </div>
+            <div class="callout callout-mnem">
+              <span class="callout-title">💡 طريقة حفظ سريعة (Keywords):</span>
+              <strong>Cloudy</strong> = مسلوق (<span dir="ltr" class="en-term">parboiled</span>) | <strong>Ballooning</strong> = فيروس جلد بدون فجوات | <strong>Fatty</strong> = قطيرات دهن | <strong>Colloid</strong> = جيلاتين/صمغ | <strong>Hyaline</strong> = زجاجي متجانس (<span dir="ltr" class="en-term">glassy</span>).
+            </div>
+          </div>
+          <div class="svg-frame">
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Atlas of 5 Degeneration Types">
+              <defs>
+                <radialGradient id="g10-c1" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f1f5f9"></stop><stop offset="100%" stop-color="#94a3b8"></stop></radialGradient>
+                <radialGradient id="g10-c2" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#c084fc"></stop><stop offset="100%" stop-color="#6b21a8"></stop></radialGradient>
+                <radialGradient id="g10-c3" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fde047"></stop><stop offset="100%" stop-color="#ca8a04"></stop></radialGradient>
+                <radialGradient id="g10-c4" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fb923c"></stop><stop offset="100%" stop-color="#c2410c"></stop></radialGradient>
+                <radialGradient id="g10-c5" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f9a8d4"></stop><stop offset="100%" stop-color="#be185d"></stop></radialGradient>
+                <filter id="sh10"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#081224"></rect>
+              <g filter="url(#sh10)" font-family="Inter,sans-serif" text-anchor="middle">
+                <!-- 1 Cloudy -->
+                <rect x="14" y="18" width="124" height="118" rx="12" fill="#111d35" stroke="#94a3b8"></rect>
+                <circle cx="76" cy="64" r="28" fill="url(#g10-c1)"></circle>
+                <circle cx="76" cy="64" r="9" fill="#475569"></circle>
+                <text x="76" y="108" fill="#e2e8f0" font-size="9.5" font-weight="800">Cloudy Swelling</text>
+                <text x="76" y="122" fill="#94a3b8" font-size="8">Parboiled look</text>
+
+                <!-- 2 Ballooning -->
+                <rect x="148" y="18" width="124" height="118" rx="12" fill="#111d35" stroke="#c084fc"></rect>
+                <circle cx="210" cy="64" r="28" fill="url(#g10-c2)" stroke="#e9d5ff" stroke-dasharray="5 3" stroke-width="2"></circle>
+                <circle cx="210" cy="64" r="11" fill="#3b0764"></circle>
+                <text x="210" y="108" fill="#e9d5ff" font-size="9.5" font-weight="800">Ballooning</text>
+                <text x="210" y="122" fill="#d8b4fe" font-size="8">Viral • NO vacuoles</text>
+
+                <!-- 3 Fatty -->
+                <rect x="282" y="18" width="124" height="118" rx="12" fill="#111d35" stroke="#facc15"></rect>
+                <circle cx="344" cy="64" r="28" fill="#713f12" stroke="#facc15"></circle>
+                <circle cx="336" cy="58" r="10" fill="url(#g10-c3)"></circle>
+                <circle cx="354" cy="70" r="8" fill="url(#g10-c3)"></circle>
+                <circle cx="352" cy="52" r="5" fill="url(#g10-c3)"></circle>
+                <text x="344" y="108" fill="#fef08a" font-size="9.5" font-weight="800">Fatty</text>
+                <text x="344" y="122" fill="#fde047" font-size="8">Fat globules</text>
+
+                <!-- 4 Colloid -->
+                <rect x="74" y="152" width="128" height="118" rx="12" fill="#111d35" stroke="#fb923c"></rect>
+                <path d="M 110 198 Q 138 168 166 198 Q 160 226 138 224 Q 112 226 110 198 Z" fill="url(#g10-c4)"></path>
+                <text x="138" y="244" fill="#fed7aa" font-size="9.5" font-weight="800">Colloid</text>
+                <text x="138" y="258" fill="#fdba74" font-size="8">Gelatinous / Gum-like</text>
+
+                <!-- 5 Hyaline -->
+                <rect x="218" y="152" width="128" height="118" rx="12" fill="#111d35" stroke="#f472b6"></rect>
+                <circle cx="282" cy="198" r="28" fill="url(#g10-c5)"></circle>
+                <ellipse cx="272" cy="186" rx="11" ry="6" fill="#fff" opacity="0.5" transform="rotate(-25 272 186)"></ellipse>
+                <text x="282" y="244" fill="#fbcfe8" font-size="9.5" font-weight="800">Hyaline (Hyalinosis)</text>
+                <text x="282" y="258" fill="#f9a8d4" font-size="8">Homogeneous Glassy</text>
+              </g>
+            </svg>
+            <div class="svg-caption">رسم 3D توضيحي: أطلس أنواع التنكس الخمسة ومظهرها المميز</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: الزبدة والمقارنات (TABLES + ALGORITHM)
+         ========================================================= -->
+    <section id="sec-summary" class="tab-section">
+      <div class="section-heading">
+        <h2>⚡ القسم الثاني: الزبدة، الأرقام السريعة، والمقارنات</h2>
+        <span class="meta-chip">مراجعة ليلة الامتحان</span>
+      </div>
+
+      <!-- Quick Numbers -->
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">19th C.</div><div class="stat-label">قرن Rudolf Virchow (أبو الباثولوجي)</div></div>
+        <div class="stat-box"><div class="stat-val">4 Scopes</div><div class="stat-label">Basic, Systemic, Clinical, Experimental</div></div>
+        <div class="stat-box"><div class="stat-val">9 Branches</div><div class="stat-label">فروع الباثولوجي السريري</div></div>
+        <div class="stat-box"><div class="stat-val">7 Techniques</div><div class="stat-label">تقنيات علم الأمراض المختبرية</div></div>
+        <div class="stat-box"><div class="stat-val">3 + 3</div><div class="stat-label">3 مكونات لتنظيم Na+ و3 طرق لتعطيلها</div></div>
+        <div class="stat-box"><div class="stat-val">5 Types</div><div class="stat-label">أنواع التنكس (Degeneration Types)</div></div>
+      </div>
+
+      <!-- Table 1 -->
+      <div class="table-card">
+        <h3>📊 مقارنة 1: General Pathology vs Systemic Pathology</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>وجه المقارنة</th><th>General Pathology (العام)</th><th>Systemic Pathology (الجهازي)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>التعريف والنطاق</strong></td><td>تغيرات مشتركة تصير بكل الأنسجة (<span dir="ltr" class="en-term">Common changes in all tissues</span>)</td><td>تغيرات خاصة بأعضاء وأجهزة محددة (<span dir="ltr" class="en-term">Specific changes in organs</span>)</td></tr>
+              <tr><td><strong>التشبيه بالشجرة</strong></td><td>جذع الشجرة (الأساس)</td><td>أغصان الشجرة (الأعضاء)</td></tr>
+              <tr><td><strong>الأمثلة بالملزمة</strong></td><td><span dir="ltr" class="en-term">Inflammation</span>, <span dir="ltr" class="en-term">Cancer</span>, <span dir="ltr" class="en-term">Ageing</span></td><td><span dir="ltr" class="en-term">Goiter</span>, <span dir="ltr" class="en-term">Pneumonia</span>, <span dir="ltr" class="en-term">Breast cancer</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2 -->
+      <div class="table-card">
+        <h3>🔬 مقارنة 2: فروع الباثولوجي السريري التسعة واختصاصي كل فرع</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>الفرع (Subdivision)</th><th>الاختصاصي (Specialist)</th><th>ملاحظة امتحان</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><span dir="ltr" class="en-term">Histopathology</span></td><td><span dir="ltr" class="en-term">Histopathologist</span></td><td>فحص الأنسجة</td></tr>
+              <tr><td>2</td><td><span dir="ltr" class="en-term">Cytopathology</span></td><td><span dir="ltr" class="en-term">Cytologist</span></td><td>فحص الخلايا (انتبه للاسم المختصر)</td></tr>
+              <tr><td>3</td><td><span dir="ltr" class="en-term">Haematology</span></td><td><span dir="ltr" class="en-term">Haematologist</span></td><td>أمراض الدم</td></tr>
+              <tr><td>4</td><td><span dir="ltr" class="en-term">Microbiology</span></td><td><span dir="ltr" class="en-term">Microbiologist</span></td><td>الأحياء المجهرية</td></tr>
+              <tr><td>5</td><td><span dir="ltr" class="en-term">Immunology</span></td><td><span dir="ltr" class="en-term">Immunologist</span></td><td>المناعة</td></tr>
+              <tr class="highlight-row"><td>6</td><td><span dir="ltr" class="en-term">Chemical Pathology</span></td><td><span dir="ltr" class="en-term">Biochemist</span></td><td>⚠️ لوفة امتحان! مو Chemical Pathologist</td></tr>
+              <tr><td>7</td><td><span dir="ltr" class="en-term">Genetics</span></td><td><span dir="ltr" class="en-term">Geneticist</span></td><td>الوراثة</td></tr>
+              <tr><td>8</td><td><span dir="ltr" class="en-term">Toxicology</span></td><td><span dir="ltr" class="en-term">Toxicologist</span></td><td>السموم</td></tr>
+              <tr><td>9</td><td><span dir="ltr" class="en-term">Forensic Pathology</span></td><td><span dir="ltr" class="en-term">Forensic Pathologist</span></td><td>الطب العدلي</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 3 -->
+      <div class="table-card">
+        <h3>⚖️ مقارنة 3: Degeneration vs Necrosis vs Apoptosis vs Autolysis</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>المصطلح</th><th>القابلية للرجوع</th><th>الطبيعة والآلية</th><th>الكلمة المفتاحية للامتحان</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span dir="ltr" class="en-term">Degeneration</span></td><td>قابل للرجوع (Reversible)</td><td>تدهور النسيج لشكل أقل وظيفياً بسبب إصابة غير مميتة</td><td><span dir="ltr" class="en-term">Higher to lower form</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Necrosis</span></td><td>غير قابل للرجوع (Irreversible)</td><td>تغيرات مورفولوجية بخلايا ميتة داخل نسيج حي</td><td><span dir="ltr" class="en-term">Dead cells within living tissue</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Apoptosis</span></td><td>موت خلوي منظم</td><td>موت مبرمج فسيولوجي لتنظيم عدد الخلايا</td><td><span dir="ltr" class="en-term">Programmed cell death / Physiological</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Autolysis</span></td><td>تحلل ما بعد الموت</td><td>ذوبان الخلايا الميتة بإنزيماتها الهاضمة الذاتية</td><td><span dir="ltr" class="en-term">Cell's own digestive enzymes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 4 -->
+      <div class="table-card">
+        <h3>🧬 مقارنة 4: أنواع التنكس (Degeneration Types)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>النوع</th><th>المظهر المميز</th><th>النسيج / السبب</th><th>كلمة السر بالامتحان</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span dir="ltr" class="en-term">Albuminoid / Cloudy swelling</span></td><td>منتفخ وشبيه بالمسلوق (<span dir="ltr" class="en-term">parboiled</span>)</td><td>مرحلة مبكرة، يرجع طبيعي بزوال السبب</td><td><span dir="ltr" class="en-term">Parboiled-appearing</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Hydropic degeneration</span></td><td>سايتوبلازم عكر ومليان ماء</td><td>تجمع الماء داخل وبين الخلايا</td><td><span dir="ltr" class="en-term">Accumulate water</span></td></tr>
+              <tr class="highlight-row"><td><span dir="ltr" class="en-term">Ballooning degeneration</span></td><td>انتفاخ سايتوبلازم البشرة <strong>بدون فجوات</strong> + <span dir="ltr" class="en-term">acantholysis</span></td><td>عدوى فيروسية للجلد</td><td><span dir="ltr" class="en-term">WITHOUT vacuolization + Viral skin</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Fatty degeneration</span></td><td>قطيرات دهنية (<span dir="ltr" class="en-term">fat globules</span>)</td><td>ترسب الدهون بالنسيج</td><td><span dir="ltr" class="en-term">Deposit of fat globules</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Colloid degeneration</span></td><td>مادة جيلاتينية أو شبيهة بالصمغ</td><td>تحول الأنسجة لمادة هلامية</td><td><span dir="ltr" class="en-term">Gelatinous or gum-like</span></td></tr>
+              <tr><td><span dir="ltr" class="en-term">Hyaline (Hyalinosis)</span></td><td>سايتوبلازم متجانس وزجاجي</td><td>تغير تراجعي بالخلايا والأنسجة</td><td><span dir="ltr" class="en-term">Homogeneous, glassy</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visual Decision Algorithm -->
+      <div class="table-card">
+        <h3>🔀 مخطط القرار السريع (Cell Response Algorithm)</h3>
+        <div class="algo-wrap">
+          <div class="algo-node">1. خلية طبيعية بحالة التوازن (<span dir="ltr" class="en-term">Normal Cell / Homeostasis</span>)</div>
+          <div class="algo-arrow">⬇</div>
+          <div class="algo-node">2. تعرض لمحفز أو إصابة (<span dir="ltr" class="en-term">Stimulus / Injury</span>)</div>
+          <div class="algo-arrow">⬇</div>
+          <div class="algo-node algo-decision">❓ هل الإصابة ضمن قدرة الخلية على التكيف (<span dir="ltr" class="en-term">Within Adaptive Capacity</span>)؟</div>
+          <div class="algo-arrow">⬇</div>
+          <div class="algo-branches">
+            <div class="branch-yes">
+              <strong style="color:var(--accent-emerald); display:block; margin-bottom:0.4rem;">✅ نعم (Reversible Adaptation / Degeneration)</strong>
+              <p style="font-size:0.9rem; color:var(--text-secondary);">تتكيف الخلية (<span dir="ltr" class="en-term">Hypertrophy, Hyperplasia, Atrophy, Hydropic, Accumulations</span>) وترجع طبيعية إذا انشال السبب.</p>
+            </div>
+            <div class="branch-no">
+              <strong style="color:var(--accent-rose); display:block; margin-bottom:0.4rem;">❌ لا / أو استمرت الإصابة (Irreversible Cell Death)</strong>
+              <p style="font-size:0.9rem; color:var(--text-secondary);">تموت الخلية: <span dir="ltr" class="en-term">Necrosis</span> (بنسيج حي) مقابل <span dir="ltr" class="en-term">Apoptosis</span> (مبرمج فسيولوجي) و<span dir="ltr" class="en-term">Autolysis</span> (إنزيمات ذاتية).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: بطاقات الحفظ التفاعلية (24 FLASHCARDS)
+         ========================================================= -->
+    <section id="sec-flashcards" class="tab-section">
+      <div class="section-heading">
+        <h2>🃏 القسم الثالث: بطاقات الحفظ التفاعلية (24 بطاقة)</h2>
+        <span class="meta-chip">اضغط على أي بطاقة لقلبها</span>
+      </div>
+
+      <div class="fc-controls">
+        <div class="fc-filters">
+          <button class="filter-btn active" data-cat="all" type="button">الكل (24)</button>
+          <button class="filter-btn" data-cat="basics" type="button">الأساسيات</button>
+          <button class="filter-btn" data-cat="branches" type="button">الفروع والتقنيات</button>
+          <button class="filter-btn" data-cat="injury" type="button">الإصابة والتنكس</button>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button id="shuffleFcBtn" class="btn btn-theme" type="button">🔀 خلط البطاقات</button>
+          <button id="resetFcBtn" class="btn btn-theme" type="button">🔄 إرجاع الكل</button>
+        </div>
+      </div>
+
+      <div id="fcGrid" class="fc-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: الاختبار الشامل (40 MCQ)
+         ========================================================= -->
+    <section id="sec-quiz" class="tab-section">
+      <div class="section-heading">
+        <h2>📝 القسم الرابع: الاختبار الشامل (40 سؤال MCQ)</h2>
+        <span class="meta-chip">نظام امتحانات الكلية + ترجمة وشرح فوري</span>
+      </div>
+
+      <div class="quiz-dashboard">
+        <div class="quiz-stats-row">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
+            <span id="scoreDisplay" class="quiz-score-pill">الدرجة: 0 / 40</span>
+            <span id="answeredDisplay" class="meta-chip">تم حل: 0 / 40 (0%)</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button id="reviewMistakesBtn" class="btn btn-theme" type="button">🔍 مراجعة الأخطاء فقط</button>
+            <button id="resetQuizBtn" class="btn btn-theme" type="button">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="pill-badge">🧬 مستودع الملخصات</span>
+      <div class="footer-name">علي السجاد</div>
+      <div class="footer-dua">والله ولي التوفيق .. نسألكم الدعاء</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       1. FLASHCARDS DATA (24 INTERACTIVE CARDS)
+       ========================================================= */
+    const flashcardsData = [
+      { cat: "basics", en: "Pathology", ar: "علم الأمراض", ans: "الدراسة العلمية للمرض (Scientific Study of Disease)؛ يدرس التغيرات التركيبية والوظيفية بالأعضاء والأجهزة." },
+      { cat: "basics", en: "Rudolf Virchow (19th Century)", ar: "رودولف فيرخو", ans: "أبو الباثولوجي الحديث؛ أثبت إن إصابة الخلية (أصغر وحدة حية) هي أساس كل الأمراض، عكس النظريات القديمة للأخلاط (Humors)." },
+      { cat: "basics", en: "Cell Barrier Components", ar: "مكونات حاجز الخلية", ans: "الغشاء البلازمي (Plasma membrane)، مضخات الأيونات (Ion pumps)، وجزيئات المستقبلات (Receptor molecules) وتحتاج طاقة ATP." },
+      { cat: "basics", en: "General vs Systemic Pathology", ar: "الباثولوجي العام مقابل الجهازي", ans: "العام: تغيرات بكل الأنسجة (Inflammation, cancer, ageing). الجهازي: تغيرات بأعضاء محددة (Goiter, pneumonia, breast cancer)." },
+      { cat: "basics", en: "Pathological Diagnosis Requirements", ar: "متطلبات التشخيص المرضي", ans: "1) نظام تصنيف (أسماء وتعاريف ومعايير)، 2) وسائل للتأكد من وجود صفات المرض بالمريض نفسه." },
+      { cat: "basics", en: "Morphology vs Clinical Significance", ar: "المورفولوجي مقابل الأهمية السريرية", ans: "Morphology = تغيرات تركيبية (Structural). أما Clinical Significance = تغيرات وظيفية وأعراض تعتمد على المورفولوجي." },
+      { cat: "basics", en: "Multifactorial Etiology", ar: "الأسباب متعددة العوامل", ans: "المرض ما اله سبب واحد فقط؛ العوامل الوراثية تأثر على الأمراض المكتسبة، والبيئة تأثر بقوة على الأمراض الوراثية." },
+      { cat: "basics", en: "Classification of Diseases", ar: "تصنيف الأمراض", ans: "4 مجموعات (D-I-N-D): Developmental (وراثية/خلقية)، Inflammatory (عدوى/إصابة/مناعة)، Neoplastic (أورام)، Degenerative (شيخوخة)." },
+
+      { cat: "branches", en: "4 Scopes of Pathology", ar: "نطاقات علم الأمراض الأربعة", ans: "Basic Pathology، Systemic Pathology، Clinical Pathology، وExperimental Pathology." },
+      { cat: "branches", en: "Chemical Pathology Specialist", ar: "اختصاصي الباثولوجي الكيميائي", ans: "⚠️ لوفة امتحان: اسمه Biochemist (مو Chemical Pathologist)." },
+      { cat: "branches", en: "Cytopathology Specialist", ar: "اختصاصي علم الخلايا المرضية", ans: "اسمه Cytologist، بينما اختصاصي Histopathology اسمه Histopathologist." },
+      { cat: "branches", en: "Pathogenesis", ar: "الإمراضية", ans: "تسلسل الأحداث (Sequence of events) باستجابة الخلايا والأنسجة للمحفز من البداية لحد ظهور المرض الكامل." },
+      { cat: "branches", en: "7 Techniques in Pathology", ar: "تقنيات علم الأمراض السبعة", ans: "Gross، Light Microscopy، Histochemistry/Biochemical، Immunohistochemistry، Electron Microscopy، Cell Cultures/Microbiology، Molecular Pathology." },
+      { cat: "branches", en: "6 Environmental Agents", ar: "العوامل البيئية الستة", ans: "PC-NIIP: Physical، Chemical، Nutritional، Infections، Immunological، Psychological." },
+      { cat: "branches", en: "2 Genetic Factors", ar: "العوامل الوراثية", ans: "العمر (Age) والجينات (Genes)." },
+      { cat: "branches", en: "Clinical Significance", ar: "الأهمية السريرية", ans: "الخلل الوظيفي والمظاهر السريرية الناتجة عن التغيرات المورفولوجية؛ العلامات والأعراض ومسار المرض ومآله تعتمد على المورفولوجي." },
+
+      { cat: "injury", en: "Homeostasis", ar: "التوازن الداخلي", ans: "الحالة المستقرة (Steady state) للخلية الطبيعية؛ قدرة الجسم على تنظيم بيئته الداخلية رغم تقلبات الجو والبيئة الخارجية." },
+      { cat: "injury", en: "Reversible Adaptations", ar: "التكيفات القابلة للرجوع", ans: "Hydropic degeneration، Hypertrophy، Hyperplasia، Atrophy، وAccumulations (مثل الدهون والهايالين)." },
+      { cat: "injury", en: "Necrosis vs Apoptosis vs Autolysis", ar: "الفرق بين النخر والموت المبرمج والتحلل", ans: "Necrosis: خلايا ميتة بنسيج حي. Apoptosis: موت مبرمج فسيولوجي. Autolysis: ذوبان الخلية بإنزيماتها الهاضمة الذاتية." },
+      { cat: "injury", en: "3 Components Regulating Na+", ar: "مكونات تنظيم الصوديوم", ans: "1) الغشاء البلازمي، 2) مضخة Na+/K+-ATPase، 3) إمداد طاقة ATP. فشلها يسبب تراكم Na+ ودخول ماء (Isosmotic) وانتفاخ الخلية." },
+      { cat: "injury", en: "Albuminoid / Cloudy Swelling", ar: "التنكس الألبوميني / الانتفاخ العكر", ans: "مرحلة مبكرة، الأنسجة منتفخة وشكلها مسلوق (Parboiled-appearing)، وترجع طبيعية من ينشال السبب." },
+      { cat: "injury", en: "Ballooning Degeneration", ar: "التنكس البالوني", ans: "انتفاخ سايتوبلازم خلايا البشرة WITHOUT vacuolization (بدون فجوات) + Acantholysis؛ مميز للعدوى الفيروسية للجلد." },
+      { cat: "injury", en: "Colloid Degeneration", ar: "التنكس الغرواني", ans: "تحول الأنسجة إلى مادة جيلاتينية أو شبيهة بالصمغ (Gelatinous or gum-like material)." },
+      { cat: "injury", en: "Hyaline Degeneration (Hyalinosis)", ar: "التنكس الزجاجي", ans: "تغير تراجعي يأخذ بيه السايتوبلازم مظهر متجانس وزجاجي (Homogeneous, glassy appearance)." }
+    ];
+
+    /* =========================================================
+       2. EXACTLY 40 ACADEMIC ENGLISH MCQs
+       ========================================================= */
+    const mcqData = [
+      // Q1-Q6: Definitions, Virchow, Cell survival
+      {
+        q: "Which of the following best defines Pathology?",
+        arQ: "أي من الخيارات التالية يعرّف علم الأمراض (Pathology) بأدق شكل؟",
+        opts: [
+          "The study of normal physiological functions only",
+          "The scientific study of structural and functional abnormalities expressed as diseases",
+          "The surgical removal of diseased organs",
+          "The study of pharmaceutical drug interactions"
+        ],
+        arOpts: ["دراسة الوظائف الفسلجية الطبيعية فقط", "الدراسة العلمية للتغيرات التركيبية والوظيفية التي تظهر كأمراض", "الاستئصال الجراحي للأعضاء المصابة", "دراسة تداخلات الأدوية"],
+        ans: 1,
+        exp: "الباثولوجي هو الدراسة العلمية للمرض، ويدرس التغيرات التركيبية (Structural) والوظيفية (Functional) بالأعضاء والأجهزة."
+      },
+      {
+        q: "According to the classic theories prior to the 19th century, diseases were primarily attributed to:",
+        arQ: "وفقاً للنظريات الكلاسيكية القديمة قبل القرن التاسع عشر، كان سبب الأمراض يُعزى أساساً إلى:",
+        opts: [
+          "Genetic mutations in mitochondrial DNA",
+          "Failure of the Na+/K+-ATPase pump",
+          "Imbalances or noxious effects of humors on specific organs",
+          "Viral infections of epidermal cells"
+        ],
+        arOpts: ["طفرات وراثية في الـ DNA", "فشل مضخة الصوديوم والبوتاسيوم", "خلل أو تأثيرات ضارة للأخلاط (Humors) على أعضاء معينة", "عدوى فيروسية لخلايا البشرة"],
+        ans: 2,
+        exp: "النظريات القديمة (Classic theories) جانت تفسر المرض على إنه خلل بالأخلاط (Imbalance of humors)."
+      },
+      {
+        q: "Who is widely referred to as the 'father of modern pathology' for proposing in the 19th century that cell injury is the basis of all disease?",
+        arQ: "من هو العالم الملقب بـ 'أبو الباثولوجي الحديث' الذي اقترح بالقرن الـ 19 أن إصابة الخلية هي أساس كل مرض؟",
+        opts: ["Harsh Mohan", "Rudolf Virchow", "Vinay Kumar", "Louis Pasteur"],
+        arOpts: ["هارش موهان", "رودولف فيرخو", "فيناى كومار", "لويس باستور"],
+        ans: 1,
+        exp: "رودولف فيرخو (Rudolf Virchow) بالقرن الـ 19 هو أبو الباثولوجي الحديث ومؤسس النظرية الخلوية للمرض."
+      },
+      {
+        q: "How has Rudolf Virchow's cellular concept of disease been extended in modern clinical and experimental pathology?",
+        arQ: "كيف تم توسيع مفهوم فيرخو الخلوي للمرض في علم الأمراض الحديث؟",
+        opts: [
+          "By returning to the humoral theory",
+          "By an increased understanding of the molecular nature of disease processes",
+          "By excluding cellular adaptation from pathology",
+          "By focusing exclusively on gross specimens"
+        ],
+        arOpts: ["بالعودة لنظرية الأخلاط", "بفهم أعمق للطبيعة الجزيئية (Molecular nature) لعمليات المرض", "باستبعاد التكيف الخلوي", "بالتركيز فقط على العينات العيانية"],
+        ans: 1,
+        exp: "اليوم تطور مفهوم فيرخو بفضل الفهم العميق للطبيعة الجزيئية (Molecular nature) لكثير من الأمراض."
+      },
+      {
+        q: "A living cell spends much of its produced energy establishing a barrier between its internal milieu and a hostile environment using all of the following EXCEPT:",
+        arQ: "الخلية الحية تصرف أغلب طاقتها لبناء حاجز بين بيئتها الداخلية والبيئة الخارجية العدائية باستخدام كل مما يلي ما عدا:",
+        opts: ["Plasma membrane", "Associated ion pumps", "Receptor molecules", "Extracellular collagen fibers"],
+        arOpts: ["الغشاء البلازمي", "مضخات الأيونات", "جزيئات المستقبلات", "ألياف الكولاجين خارج الخلية"],
+        ans: 3,
+        exp: "الأدوات الثلاثة المذكورة بالملزمة هي: Plasma membrane و Ion pumps و Receptor molecules؛ الكولاجين خارج الخلية مو منها."
+      },
+      {
+        q: "What happens if an injurious stimulus exceeds the pre-existing adaptive capacity of a cell?",
+        arQ: "ماذا يحدث إذا تجاوزت الإصابة قدرة الخلية المسبقة على التكيف؟",
+        opts: [
+          "The cell immediately undergoes hypertrophy",
+          "The cell dies",
+          "The cell increases its ATP production indefinitely",
+          "The cell reverts to normal homeostasis"
+        ],
+        arOpts: ["تتضخم الخلية فوراً", "تموت الخلية", "تزيد إنتاج ATP للأبد", "ترجع للتوازن الطبيعي"],
+        ans: 1,
+        exp: "قاعدة أساسية: إذا تجاوزت الإصابة قدرة الخلية على التكيف (Adaptive capacity)، تموت الخلية (the cell dies)."
+      },
+
+      // Q7-Q12: Scopes, 9 Subdivisions, General vs Systemic
+      {
+        q: "Which of the following is NOT one of the four main scopes of pathology listed in the lecture?",
+        arQ: "أي من الخيارات التالية ليس من النطاقات الأربعة الرئيسية لعلم الأمراض المذكورة بالمحاضرة؟",
+        opts: ["Basic Pathology", "Systemic Pathology", "Clinical Pathology", "Surgical Pathology"],
+        arOpts: ["الباثولوجي الأساسي", "الباثولوجي الجهازي", "الباثولوجي السريري", "الباثولوجي الجراحي"],
+        ans: 3,
+        exp: "النطاقات الأربعة بالملزمة هي: Basic، Systemic، Clinical، وExperimental Pathology (ماكو Surgical ضمن الأربعة)."
+      },
+      {
+        q: "In the subdivisions of Clinical Pathology, what is the exact specialist title for 'Chemical Pathology'?",
+        arQ: "في فروع الباثولوجي السريري، ما هو اللقب الدقيق لاختصاصي فرع Chemical Pathology؟",
+        opts: ["Chemical Pathologist", "Biochemist", "Toxicologist", "Histopathologist"],
+        arOpts: ["أخصائي أمراض كيميائية", "كيميائي حيوي (Biochemist)", "أخصائي سموم", "أخصائي أنسجة مرضية"],
+        ans: 1,
+        exp: "لوفة امتحان كلاسيكية! بالملزمة اختصاصي Chemical Pathology هو Biochemist."
+      },
+      {
+        q: "Which specialist corresponds to the clinical pathology subdivision of 'Cytopathology'?",
+        arQ: "أي اختصاصي يقابل فرع Cytopathology في الباثولوجي السريري؟",
+        opts: ["Histopathologist", "Cytologist", "Geneticist", "Immunologist"],
+        arOpts: ["أخصائي أنسجة", "أخصائي خلايا (Cytologist)", "أخصائي وراثة", "أخصائي مناعة"],
+        ans: 1,
+        exp: "فرع Cytopathology يقابله Cytologist، أما Histopathology فيقابله Histopathologist."
+      },
+      {
+        q: "Which of the following sets of conditions belongs strictly to 'General Pathology'?",
+        arQ: "أي مجموعة من الحالات التالية تنتمي حصراً إلى الباثولوجي العام (General Pathology)؟",
+        opts: [
+          "Goiter, pneumonia, breast cancer",
+          "Inflammation, cancer, ageing",
+          "Pneumonia, inflammation, goiter",
+          "Breast cancer, ageing, goiter"
+        ],
+        arOpts: ["تضخم الدرقية، ذات الرئة، سرطان الثدي", "الالتهاب، السرطان، الشيخوخة", "ذات الرئة، الالتهاب، تضخم الدرقية", "سرطان الثدي، الشيخوخة، تضخم الدرقية"],
+        ans: 1,
+        exp: "الباثولوجي العام يشمل التغيرات المشتركة بكل الأنسجة مثل: Inflammation و cancer و ageing."
+      },
+      {
+        q: "A medical student is studying 'breast cancer' and 'pneumonia'. Under which branch of learning pathology are these organ-specific diseases categorized?",
+        arQ: "طالب طب يدرس سرطان الثدي وذات الرئة. تحت أي فرع من تعلم الباثولوجي تُصنّف هذه الأمراض الخاصة بأعضاء محددة؟",
+        opts: ["General Pathology", "Systemic Pathology", "Experimental Pathology", "Forensic Pathology"],
+        arOpts: ["الباثولوجي العام", "الباثولوجي الجهازي (Systemic)", "الباثولوجي التجريبي", "الطب العدلي"],
+        ans: 1,
+        exp: "ما دام حدد عضو معين (الثدي أو الرئة أو الدرقية Goiter)، فهذا يصنف تحت Systemic Pathology."
+      },
+      {
+        q: "Which subdivision of Clinical Pathology deals with poisons and their adverse effects, practiced by a Toxicologist?",
+        arQ: "أي فرع من الباثولوجي السريري يختص بالسموم وتأثيراتها الضارة ويمارسه الـ Toxicologist؟",
+        opts: ["Forensic Pathology", "Immunology", "Toxicology", "Haematology"],
+        arOpts: ["الطب العدلي", "المناعة", "علم السموم (Toxicology)", "أمراض الدم"],
+        ans: 2,
+        exp: "علم السموم هو Toxicology والاختصاصي مالته Toxicologist."
+      },
+
+      // Q13-Q18: Diagnosis, 7 pillars, Multifactorial, Classification
+      {
+        q: "What are the TWO essential requirements needed to make a Pathological Diagnosis?",
+        arQ: "ما هما المتطلبان الأساسيان لعمل تشخيص مرضي (Pathological Diagnosis)؟",
+        opts: [
+          "An electron microscope and a cell culture lab",
+          "A system of classification AND the means to ascertain defining characteristics in the patient",
+          "Only patient symptoms and age",
+          "Genetic sequencing and surgical biopsy"
+        ],
+        arOpts: ["مجهر إلكتروني ومختبر زراعة خلوية", "نظام تصنيف + وسائل للتأكد من وجود صفات المرض بالمريض", "أعراض المريض وعمره فقط", "تسلسل جيني وخزعة جراحية"],
+        ans: 1,
+        exp: "للتشخيص نحتاج شغلتين: نظام تصنيف (Classification system) ووسائل للتأكد من صفات المرض بالمريض (Means to ascertain)."
+      },
+      {
+        q: "In the seven pillars of studying a disease, which term specifically refers to 'Structural Changes'?",
+        arQ: "ضمن أركان دراسة المرض السبعة، أي مصطلح يشير تحديداً إلى التغيرات التركيبية (Structural Changes)؟",
+        opts: ["Etiology", "Pathogenesis", "Morphology", "Clinical Significance"],
+        arOpts: ["الأسباب", "الإمراضية", "المورفولوجي (Morphology)", "الأهمية السريرية"],
+        ans: 2,
+        exp: "Morphology = التغيرات التركيبية (Structural Changes)، بينما Clinical Significance = التغيرات الوظيفية (Functional Changes)."
+      },
+      {
+        q: "In studying disease, what does 'Pathogenesis' mean?",
+        arQ: "في دراسة المرض، ماذا يعني مصطلح Pathogenesis؟",
+        opts: [
+          "The distribution of disease in populations",
+          "The step-by-step development of a disease",
+          "The prevention strategies for a disease",
+          "The formal name given to a disease"
+        ],
+        arOpts: ["توزيع المرض بين السكان", "التطور التدريجي للمرض خطوة بخطوة", "استراتيجيات الوقاية من المرض", "الاسم الرسمي للمرض"],
+        ans: 1,
+        exp: "Pathogenesis يعني تطور المرض خطوة بخطوة (Step-by-step development) من أول محفز لحد ظهور المرض."
+      },
+      {
+        q: "Which of the following is classified under 'Genetic Factors' rather than 'Environmental Agents' in multifactorial etiology?",
+        arQ: "أي مما يلي يُصنف ضمن العوامل الوراثية (Genetic Factors) وليس العوامل البيئية؟",
+        opts: ["Nutritional", "Psychological", "Age", "Immunological"],
+        arOpts: ["غذائية", "نفسية", "العمر (Age)", "مناعية"],
+        ans: 2,
+        exp: "بالسلايد السابع، العوامل الوراثية اثنين فقط: Age و Genes. الباقي كلها عوامل بيئية."
+      },
+      {
+        q: "Which statement best reflects the modern concept of 'Multifactorial Etiology'?",
+        arQ: "أي عبارة تعكس بدقة المفهوم الحديث للأسباب متعددة العوامل (Multifactorial Etiology)؟",
+        opts: [
+          "Every disease is caused by exactly one single factor",
+          "Genetic diseases are completely unaffected by the environment",
+          "Genetic factors affect acquired diseases, and environment has a profound effect on genetic diseases",
+          "Environmental agents only cause neoplastic diseases"
+        ],
+        arOpts: ["كل مرض يسببه عامل واحد فقط", "الأمراض الوراثية لا تتأثر بالبيئة إطلاقاً", "العوامل الوراثية تأثر على الأمراض المكتسبة والبيئة الها تأثير عميق على الأمراض الوراثية", "العوامل البيئية تسبب الأورام فقط"],
+        ans: 2,
+        exp: "ماكو شي اسمه سبب واحد فقط؛ الوراثة والبيئة يتداخلون ويأثرون على بعضهم بقوة."
+      },
+      {
+        q: "In the classification of diseases, trauma, infections, and immune disorders are grouped under:",
+        arQ: "في تصنيف الأمراض، الإصابات والعدوى والاضطرابات المناعية تُصنف تحت:",
+        opts: ["Developmental", "Inflammatory", "Neoplastic", "Degenerative"],
+        arOpts: ["تطورية/خلقية", "التهابية (Inflammatory)", "ورمية", "تنكسية"],
+        ans: 1,
+        exp: "Trauma و infections و immune كلها تندرج تحت Inflammatory diseases."
+      },
+
+      // Q19-Q24: Pathogenesis, Morphology, Clinical Sig, 7 Techniques, Textbooks
+      {
+        q: "According to the lecture, a patient's signs, symptoms, clinical course, and prognosis directly depend on the:",
+        arQ: "وفقاً للمحاضرة، فإن علامات المريض وأعراضه ومسار المرض ومآله تعتمد بشكل مباشر على:",
+        opts: ["Epidemiology", "Morphology", "Hospital laboratory", "Textbook edition"],
+        arOpts: ["الوبائيات", "المورفولوجي (Morphology)", "مختبر المستشفى", "طبعة الكتاب"],
+        ans: 1,
+        exp: "نصاً من سلايد 8: Signs and symptoms, course and prognosis of disease depend on the morphology."
+      },
+      {
+        q: "Which of the following is NOT listed among the 7 Techniques in Pathology?",
+        arQ: "أي مما يلي غير مذكور ضمن تقنيات علم الأمراض السبعة؟",
+        opts: ["Immunohistochemistry", "Electron Microscopy", "Molecular Pathology", "Magnetic Resonance Spectroscopy"],
+        arOpts: ["الكيمياء المناعية النسيجية", "المجهر الإلكتروني", "الباثولوجي الجزيئي", "التحليل الطيفي بالرنين المغناطيسي"],
+        ans: 3,
+        exp: "التقنيات السبعة تشمل Gross و Light microscopy و Histochemistry و Immunohistochemistry و Electron microscopy و Cell cultures و Molecular pathology."
+      },
+      {
+        q: "Which pathology technique uses light microscopy to examine stained tissue sections?",
+        arQ: "أي تقنية تستخدم المجهر الضوئي لفحص المقاطع النسيجية المصبوغة؟",
+        opts: ["Gross Pathology", "Histopathological (Light Microscopy)", "Molecular Pathology", "Medical Microbiology"],
+        arOpts: ["الفحص العياني", "الفحص النسيجي بالمجهر الضوئي", "الباثولوجي الجزيئي", "الأحياء المجهرية الطبية"],
+        ans: 1,
+        exp: "المجهر الضوئي للأنسجة هو Histopathological (Light Microscopy)."
+      },
+      {
+        q: "Which pathology technique utilizes specific antibodies to detect particular antigens or proteins within tissue sections?",
+        arQ: "أي تقنية في علم الأمراض تستخدم أجساماً مضادة محددة للكشف عن بروتينات معينة داخل المقاطع النسيجية؟",
+        opts: [
+          "Gross Pathology",
+          "Immunohistochemistry",
+          "Medical Microbiology",
+          "Cell Cultures"
+        ],
+        arOpts: ["الفحص العياني", "الكيمياء المناعية النسيجية (Immunohistochemistry)", "الأحياء المجهرية الطبية", "الزراعة الخلوية"],
+        ans: 1,
+        exp: "تقنية Immunohistochemistry (الكيمياء المناعية النسيجية) تستخدم أجسام مضادة (Antibodies) لتحديد البروتينات بالنسيج."
+      },
+      {
+        q: "In the classification of diseases, congenital and genetic disorders fall under which category?",
+        arQ: "في تصنيف الأمراض، الاضطرابات الخلقية والوراثية تندرج تحت أي فئة؟",
+        opts: ["Developmental", "Inflammatory", "Neoplastic", "Degenerative"],
+        arOpts: ["تطورية (Developmental)", "التهابية", "ورمية", "تنكسية"],
+        ans: 0,
+        exp: "Developmental تشمل الأمراض الوراثية والخلقية (genetic, congenital)."
+      },
+      {
+        q: "Functional derangements and clinical manifestations resulting from morphologic changes define:",
+        arQ: "الاختلالات الوظيفية والمظاهر السريرية الناتجة عن التغيرات المورفولوجية تعرّف مصطلح:",
+        opts: ["Etiology", "Clinical Significance", "Autolysis", "Homeostasis"],
+        arOpts: ["الأسباب", "الأهمية السريرية (Clinical Significance)", "التحلل الذاتي", "التوازن الداخلي"],
+        ans: 1,
+        exp: "هذا هو التعريف الحرفي لـ Clinical Significance في سلايد 8."
+      },
+
+      // Q25-Q30: Disease, Homeostasis, Adaptations, Necrosis/Apoptosis/Autolysis
+      {
+        q: "The word 'Disease' (Dis + ease) is defined as:",
+        arQ: "كلمة المرض (Disease = Dis + ease) تُعرّف بأنها:",
+        opts: [
+          "Normal cellular regulation",
+          "Discomfort due to structural or functional abnormality",
+          "Programmed physiological cell death",
+          "Enzymatic dissolution after death"
+        ],
+        arOpts: ["التنظيم الخلوي الطبيعي", "عدم راحة ناتج عن خلل تركيبي أو وظيفي", "موت خلوي مبرمج فسيولوجي", "تحلل إنزيمي بعد الموت"],
+        ans: 1,
+        exp: "Dis + ease = عدم راحة (Discomfort) بسبب خلل تركيبي أو وظيفي."
+      },
+      {
+        q: "Which of the following is an example of an INTERNAL cause (aetiology) of disease?",
+        arQ: "أي مما يلي يُعد مثالاً على سبب داخلي (Internal) للمرض؟",
+        opts: ["Heat", "Bacteria", "Stress and genes", "Chemical toxins"],
+        arOpts: ["الحرارة", "البكتيريا", "التوتر والجينات", "السموم الكيميائية"],
+        ans: 2,
+        exp: "الأسباب الخارجية مثل Heat و Bacteria، أما الداخلية مثل stress و genes و ageing."
+      },
+      {
+        q: "What is 'Homeostasis'?",
+        arQ: "ما هو التوازن الداخلي (Homeostasis)؟",
+        opts: [
+          "Irreversible cell death in living tissue",
+          "The steady state and physiological ability of the body to regulate its inner environment for stability",
+          "The conversion of tissue into a gum-like material",
+          "The uncontrolled proliferation of cancer cells"
+        ],
+        arOpts: ["موت خلوي غير قابل للرجوع", "الحالة المستقرة وقدرة الجسم الفسلجية على تنظيم بيئته الداخلية للاستقرار", "تحول النسيج لمادة صمغية", "تكاثر غير مسيطر للخلايا السرطانية"],
+        ans: 1,
+        exp: "Homeostasis هي الحالة المستقرة (Steady state) اللي يحافظ بيها الجسم على استقرار بيئته الداخلية."
+      },
+      {
+        q: "All of the following are REVERSIBLE cellular adaptations to injury EXCEPT:",
+        arQ: "كل ما يلي يُعد تكيفات خلوية قابلة للرجوع (Reversible adaptations) ما عدا:",
+        opts: ["Hypertrophy", "Hyperplasia", "Atrophy", "Necrosis"],
+        arOpts: ["التضخم", "فرط التنسج", "الضمور", "النخر (Necrosis)"],
+        ans: 3,
+        exp: "Necrosis هو إصابة غير قابلة للرجوع (Irreversible cell death)، بينما الباقي تكيفات قابلة للرجوع."
+      },
+      {
+        q: "Morphologic changes seen in dead cells within LIVING tissue is the exact definition of:",
+        arQ: "التغيرات المورفولوجية التي تُرى في الخلايا الميتة داخل نسيج حي هي التعريف الدقيق لـ:",
+        opts: ["Apoptosis", "Autolysis", "Necrosis", "Degeneration"],
+        arOpts: ["الموت المبرمج", "التحلل الذاتي", "النخر (Necrosis)", "التنكس"],
+        ans: 2,
+        exp: "انتبه لعبارة (dead cells within living tissue) — هاي البصمة المميزة لتعريف Necrosis."
+      },
+      {
+        q: "Which term describes the dissolution of dead cells by the cell's OWN digestive enzymes?",
+        arQ: "أي مصطلح يصف ذوبان الخلايا الميتة بواسطة إنزيماتها الهاضمة الذاتية؟",
+        opts: ["Apoptosis", "Autolysis", "Hyalinosis", "Acantholysis"],
+        arOpts: ["الموت المبرمج", "التحلل الذاتي (Autolysis)", "التنكس الزجاجي", "انفصال الخلايا الشوكية"],
+        ans: 1,
+        exp: "Autolysis (تحلل ذاتي) يعني ذوبان الخلية الميتة بإنزيماتها الهاضمة نفسها (own digestive enzymes)."
+      },
+
+      // Q31-Q35: Degeneration Pathogenesis & Na+/K+ Pump
+      {
+        q: "Cell degeneration is caused by nonlethal injury. What happens if this injury persists?",
+        arQ: "ينتج تنكس الخلية عن إصابة غير مميتة. ماذا يحدث إذا استمرت هذه الإصابة؟",
+        opts: [
+          "It always remains harmlessly reversible",
+          "It may progress to necrosis",
+          "It converts into physiological apoptosis only",
+          "It increases Na+/K+-ATPase efficiency"
+        ],
+        arOpts: ["يبقى دائماً قابل للرجوع بدون ضرر", "قد يتطور إلى نخر (Necrosis)", "يتحول لموت مبرمج فسيولوجي فقط", "يزيد كفاءة مضخة الصوديوم"],
+        ans: 1,
+        exp: "التنكس قابل للرجوع (Reversible) بالبداية، لكن إذا استمرت الإصابة يتطور إلى Necrosis."
+      },
+      {
+        q: "Regulation of intracellular sodium (Na+) depends on three essential components: the plasma membrane, the Na+ pump, and:",
+        arQ: "تنظيم الصوديوم داخل الخلية يعتمد على 3 مكونات أساسية: الغشاء البلازمي، مضخة الصوديوم، و:",
+        opts: ["The supply of ATP", "Extracellular fat globules", "Colloid material", "Nuclear DNA"],
+        arOpts: ["إمداد طاقة ATP", "قطيرات الدهون خارج الخلية", "المادة الغروانية", "الـ DNA النووي"],
+        ans: 0,
+        exp: "المكونات الثلاثة هي: plasma membrane + Na+ pump + supply of ATP."
+      },
+      {
+        q: "Why does sodium (Na+) continuously enter the normal living cell passively?",
+        arQ: "لماذا يدخل الصوديوم (Na+) بشكل مستمر وسلبي إلى داخل الخلية الحية الطبيعية؟",
+        opts: [
+          "Because the plasma membrane barrier to Na+ is imperfect (relatively leaky)",
+          "Because the Na+/K+-ATPase actively pumps Na+ into the cell",
+          "Because ATP pulls Na+ inside",
+          "Because K+ pulls Na+ inside"
+        ],
+        arOpts: ["لأن حاجز الغشاء البلازمي ضد الصوديوم غير مثالي وفيه تسريب نسبي", "لأن المضخة تضخ الصوديوم للداخل", "لأن ATP يسحب الصوديوم للداخل", "لأن البوتاسيوم يسحب الصوديوم"],
+        ans: 0,
+        exp: "حاجز الغشاء ضد Na+ غير مثالي (imperfect / relative leakiness)، لذلك يتسرب Na+ للداخل وتجي المضخة تطرده."
+      },
+      {
+        q: "Injurious agents can cause intracellular Na+ accumulation by all of the following mechanisms EXCEPT:",
+        arQ: "العوامل الضارة تسبب تراكم الصوديوم داخل الخلية بكل الطرق التالية ما عدا:",
+        opts: [
+          "Increasing plasma membrane permeability to Na+",
+          "Damaging the Na+/K+-ATPase pump directly",
+          "Interfering with the synthesis of ATP",
+          "Stimulating excessive ATP production"
+        ],
+        arOpts: ["زيادة نفاذية الغشاء للصوديوم", "تدمير مضخة الصوديوم مباشرة", "التداخل مع تصنيع ATP", "تحفيز إنتاج مفرط للـ ATP"],
+        ans: 3,
+        exp: "العوامل الضارة تمنع تصنيع ATP (مو تحفزه)، أو تدمر المضخة، أو تزيد نفاذية الغشاء للـ Na+."
+      },
+      {
+        q: "When Na+ accumulates inside an injured cell, why does water enter the cell and cause cellular swelling?",
+        arQ: "عندما يتراكم الصوديوم داخل الخلية المصابة، لماذا يدخل الماء ويسبب انتفاخ الخلية؟",
+        opts: [
+          "To dissolve nuclear chromatin",
+          "To maintain isosmotic conditions",
+          "To produce hyaline droplets",
+          "To trigger acantholysis"
+        ],
+        arOpts: ["لإذابة الكروماتين النووي", "للحفاظ على التعادل الأسموزي (Isosmotic conditions)", "لإنتاج قطيرات هايالين", "لتحفيز انفصال الخلايا"],
+        ans: 1,
+        exp: "الماء ينسحب للداخل وية الصوديوم حتى يحافظ على التعادل الأسموزي (to maintain isosmotic conditions) فتنتفخ الخلية."
+      },
+
+      // Q36-Q40: 5 Degeneration Types Clinical/Histological Scenarios
+      {
+        q: "A gross specimen shows swollen, 'parboiled-appearing' tissue representing an early stage of degeneration that reverts to normal once the cause is removed. This is:",
+        arQ: "عينة عيانية تُظهر نسيجاً منتفخاً وشبيهاً بالمسلوق (parboiled-appearing) يمثل مرحلة مبكرة من التنكس يرجع طبيعياً بزوال السبب. هذا هو:",
+        opts: [
+          "Albuminoid degeneration (Cloudy swelling)",
+          "Colloid degeneration",
+          "Fatty degeneration",
+          "Hyaline degeneration"
+        ],
+        arOpts: ["التنكس الألبوميني (الانتفاخ العكر)", "التنكس الغرواني", "التنكس الدهني", "التنكس الزجاجي"],
+        ans: 0,
+        exp: "عبارة (parboiled-appearing) + مرحلة مبكرة ترجع طبيعية = Albuminoid degeneration / Cloudy swelling."
+      },
+      {
+        q: "A skin biopsy from a patient with a viral skin infection shows swollen epidermal cell cytoplasm WITHOUT vacuolization, enlarged/condensed nuclei, and acantholysis. What is the diagnosis?",
+        arQ: "خزعة جلد من مريض مصاب بعدوى فيروسية جلدية أظهرت انتفاخ سايتوبلازم خلايا البشرة بدون فجوات، مع أنوية متضخمة وانفصال خلوي (acantholysis). ما التشخيص؟",
+        opts: [
+          "Hydropic degeneration",
+          "Ballooning degeneration",
+          "Fatty degeneration",
+          "Hyalinosis"
+        ],
+        arOpts: ["التنكس المائي", "التنكس البالوني (Ballooning degeneration)", "التنكس الدهني", "التنكس الزجاجي"],
+        ans: 1,
+        exp: "عدوى فيروسية بالجلد + خلايا البشرة + WITHOUT vacuolization + acantholysis = Ballooning degeneration."
+      },
+      {
+        q: "Histological examination of liver tissue reveals numerous clear round deposits of fat globules inside the cells. This represents:",
+        arQ: "الفحص النسيجي لنسيج الكبد أظهر ترسبات دائرية واضحة من قطيرات دهنية داخل الخلايا. هذا يمثل:",
+        opts: ["Colloid degeneration", "Fatty degeneration", "Cloudy swelling", "Ballooning degeneration"],
+        arOpts: ["التنكس الغرواني", "التنكس الدهني (Fatty degeneration)", "الانتفاخ العكر", "التنكس البالوني"],
+        ans: 1,
+        exp: "ترسب قطيرات دهنية (deposit of fat globules) هو تعريف Fatty degeneration."
+      },
+      {
+        q: "Which type of degeneration is characterized by the conversion of tissues into a 'gelatinous or gum-like material'?",
+        arQ: "أي نوع من التنكس يتميز بتحول الأنسجة إلى مادة 'جيلاتينية أو شبيهة بالصمغ'؟",
+        opts: ["Hyaline degeneration", "Colloid degeneration", "Albuminoid degeneration", "Hydropic degeneration"],
+        arOpts: ["التنكس الزجاجي", "التنكس الغرواني (Colloid degeneration)", "التنكس الألبوميني", "التنكس المائي"],
+        ans: 1,
+        exp: "مادة جيلاتينية أو صمغية (gelatinous or gum-like) = Colloid degeneration."
+      },
+      {
+        q: "A regressive cellular change in which the cytoplasm takes on a 'homogeneous, glassy appearance' is known as:",
+        arQ: "تغير خلوي تراجعي يأخذ فيه السايتوبلازم مظهراً 'متجانساً وزجاجياً' يُعرف بـ:",
+        opts: [
+          "Hyaline degeneration (Hyalinosis)",
+          "Ballooning degeneration",
+          "Colloid degeneration",
+          "Apoptosis"
+        ],
+        arOpts: ["التنكس الزجاجي (Hyaline / Hyalinosis)", "التنكس البالوني", "التنكس الغرواني", "الموت المبرمج"],
+        ans: 0,
+        exp: "المظهر المتجانس الزجاجي (homogeneous, glassy appearance) هو Hyaline degeneration ويُسمى أيضاً Hyalinosis."
+      }
+    ];
+
+    /* =========================================================
+       3. UI LOGIC: TABS, THEME, TOAST, FLASHCARDS, QUIZ, DOWNLOAD
+       ========================================================= */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeToggleBtn");
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "🌙 الوضع الليلي" : "☀️ الوضع النهاري";
+    });
+
+    // Flashcards Rendering & Controls
+    let currentFcList = [...flashcardsData];
+    let currentFcCat = "all";
+
+    function renderFlashcards() {
+      const grid = document.getElementById("fcGrid");
+      grid.innerHTML = "";
+      const filtered = currentFcCat === "all"
+        ? currentFcList
+        : currentFcList.filter(c => c.cat === currentFcCat);
+
+      const catNames = { basics: "الأساسيات", branches: "الفروع والتقنيات", injury: "الإصابة والتنكس" };
+
+      filtered.forEach(item => {
+        const scene = document.createElement("div");
+        scene.className = "fc-scene";
+        scene.innerHTML = `
+          <div class="fc-card">
+            <div class="fc-face fc-front">
+              <div class="fc-cat-badge">${catNames[item.cat] || "عام"}</div>
+              <div>
+                <div class="fc-en">${item.en}</div>
+                <div class="fc-ar-sub">${item.ar}</div>
+              </div>
+              <div class="fc-hint">👆 اضغط لقلب البطاقة</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-cat-badge" style="color:var(--accent-emerald);">الإجابة والزبدة</div>
+              <div class="fc-answer">${item.ans}</div>
+              <div class="fc-hint" style="color:var(--accent-emerald);">اضغط للرجوع</div>
+            </div>
+          </div>
+        `;
+        scene.addEventListener("click", () => {
+          scene.querySelector(".fc-card").classList.toggle("flipped");
+        });
+        grid.appendChild(scene);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFcCat = btn.dataset.cat;
+        renderFlashcards();
+      });
+    });
+
+    document.getElementById("shuffleFcBtn").addEventListener("click", () => {
+      for (let i = currentFcList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentFcList[i], currentFcList[j]] = [currentFcList[j], currentFcList[i]];
+      }
+      renderFlashcards();
+      showToast("تم خلط بطاقات الحفظ بنجاح 🔀");
+    });
+
+    document.getElementById("resetFcBtn").addEventListener("click", () => {
+      document.querySelectorAll(".fc-card.flipped").forEach(c => c.classList.remove("flipped"));
+    });
+
+    // Quiz Rendering & Logic
+    let quizAnswers = new Array(mcqData.length).fill(null);
+    let showMistakesOnly = false;
+
+    function updateQuizDashboard() {
+      let score = 0;
+      let answered = 0;
+      quizAnswers.forEach((choice, idx) => {
+        if (choice !== null) {
+          answered++;
+          if (choice === mcqData[idx].ans) score++;
+        }
+      });
+      const pct = Math.round((answered / mcqData.length) * 100);
+      document.getElementById("scoreDisplay").textContent = `الدرجة: ${score} / ${mcqData.length}`;
+      document.getElementById("answeredDisplay").textContent = `تم حل: ${answered} / ${mcqData.length} (${pct}%)`;
+      document.getElementById("quizProgressFill").style.width = `${pct}%`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      let visibleCount = 0;
+
+      mcqData.forEach((item, idx) => {
+        const userChoice = quizAnswers[idx];
+        const isWrong = userChoice !== null && userChoice !== item.ans;
+        if (showMistakesOnly && !isWrong) return;
+        visibleCount++;
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const transOptsHtml = item.arOpts.map((o, i) => `<div><strong>${letters[i]}:</strong> ${o}</div>`).join("");
+
+        card.innerHTML = `
+          <div class="q-top">
+            <span class="q-num">سؤال ${idx + 1} من ${mcqData.length}</span>
+            <button class="btn-translate" type="button">🌐 ترجمة السؤال</button>
+          </div>
+          <div class="q-text-en">${idx + 1}. ${item.q}</div>
+          <div class="q-trans-box">
+            <div style="font-weight:800; margin-bottom:0.35rem;">${item.arQ}</div>
+            ${transOptsHtml}
+          </div>
+          <div class="options-list"></div>
+          <div class="q-explain ${userChoice !== null ? "show" : ""}">
+            <strong>💡 التوضيح بالعراقي:</strong> ${item.exp}
+          </div>
+        `;
+
+        const transBtn = card.querySelector(".btn-translate");
+        const transBox = card.querySelector(".q-trans-box");
+        transBtn.addEventListener("click", () => {
+          transBox.classList.toggle("show");
+        });
+
+        const optsList = card.querySelector(".options-list");
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${optText}</span>`;
+
+          if (userChoice !== null) {
+            btn.disabled = true;
+            if (optIdx === item.ans) btn.classList.add("correct");
+            else if (optIdx === userChoice) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (quizAnswers[idx] !== null) return;
+            quizAnswers[idx] = optIdx;
+            updateQuizDashboard();
+            renderQuiz();
+          });
+
+          optsList.appendChild(btn);
+        });
+
+        container.appendChild(card);
+      });
+
+      if (showMistakesOnly && visibleCount === 0) {
+        container.innerHTML = `
+          <div class="q-card" style="text-align:center; padding:2rem;">
+            <div style="font-size:1.25rem; font-weight:900; color:var(--accent-emerald);">🎉 عاشت إيدك! ما عندك أي أخطاء حالياً للمراجعة.</div>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizAnswers = new Array(mcqData.length).fill(null);
+      showMistakesOnly = false;
+      document.getElementById("reviewMistakesBtn").textContent = "🔍 مراجعة الأخطاء فقط";
+      updateQuizDashboard();
+      renderQuiz();
+      showToast("تمت إعادة الاختبار بنجاح 🔄");
+    });
+
+    document.getElementById("reviewMistakesBtn").addEventListener("click", (e) => {
+      showMistakesOnly = !showMistakesOnly;
+      e.target.textContent = showMistakesOnly ? "📋 عرض جميع الأسئلة" : "🔍 مراجعة الأخطاء فقط";
+      renderQuiz();
+    });
+
+    // Standalone HTML Download (p1.html)
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        clone.setAttribute("data-theme", "dark");
+        const fcGrid = clone.querySelector("#fcGrid");
+        if (fcGrid) fcGrid.innerHTML = "";
+        const qCont = clone.querySelector("#quizContainer");
+        if (qCont) qCont.innerHTML = "";
+        const htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "p1.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("تم تحميل الملف بنجاح باسم p1.html ⬇️");
+      } catch (err) {
+        showToast("حدث خطأ أثناء التحميل، حاول مرة أخرى");
+      }
+    });
+
+    // Initial Render
+    renderFlashcards();
+    updateQuizDashboard();
+    renderQuiz();
+  </script>
+
+</body></html>

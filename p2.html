@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Reversible Cell Injury | الدكتور كريم الجشعمي - مستودع الملخصات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================= */
+    :root {
+      --bg-main: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1c2942;
+      --bg-elevated: #1e293b;
+      --border-color: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-cyan-soft: rgba(6, 182, 212, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.15);
+      --accent-violet: #8b5cf6;
+      --accent-violet-soft: rgba(139, 92, 246, 0.15);
+      --en-bg: rgba(6, 182, 212, 0.13);
+      --en-text: #38bdf8;
+      --en-border: rgba(56, 189, 248, 0.28);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      --svg-bg: #0f172a;
+      --header-bg: rgba(11, 17, 32, 0.92);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-elevated: #f8fafc;
+      --border-color: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-cyan-soft: rgba(2, 132, 199, 0.1);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.1);
+      --accent-violet: #7c3aed;
+      --accent-violet-soft: rgba(124, 58, 237, 0.1);
+      --en-bg: rgba(2, 132, 199, 0.1);
+      --en-text: #0369a1;
+      --en-border: rgba(2, 132, 199, 0.25);
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
+      --svg-bg: #0f172a;
+      --header-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    /* =========================================
+       BASE & RESET
+       ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* English LTR inline medical terms */
+    .en {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+      background: var(--en-bg);
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+      padding: 0.05rem 0.45rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      font-size: 0.9em;
+      line-height: 1.45;
+      margin: 0 0.12rem;
+      vertical-align: baseline;
+    }
+    .en-plain {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    /* =========================================
+       FIXED HEADER & NAVIGATION
+       ========================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(6, 182, 212, 0.35);
+      white-space: nowrap;
+    }
+    .author-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lecture-title-bar {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 0.65rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.48rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      min-height: 40px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-download {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .btn-download:hover { box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5); }
+    .btn-theme {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-theme:hover { border-color: var(--accent-cyan); }
+
+    /* Sub-navigation tabs */
+    .sub-nav {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+    }
+    .sub-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.45rem 1rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .sub-nav-inner::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      font-family: inherit;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 0.65rem;
+      padding: 0.48rem 1rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+    }
+    .nav-tab:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .nav-tab.active {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================
+       MAIN CONTAINER & HERO
+       ========================================= */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(37, 99, 235, 0.12) 55%, rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.9rem;
+      text-align: center;
+      min-width: 88px;
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+      font-family: 'Inter', sans-serif;
+    }
+    .stat-pill span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Sections visibility */
+    .app-section { display: none; animation: fadeIn 0.3s ease; }
+    .app-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+    .section-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =========================================
+       SECTION 1: ILLUSTRATED EXPLANATION CARDS
+       ========================================= */
+    .slide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.25rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+    .slide-card:hover { border-color: var(--border-strong); }
+    .slide-card-header {
+      background: linear-gradient(90deg, var(--accent-cyan-soft), transparent);
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .slide-num {
+      background: var(--accent-cyan);
+      color: #0b1120;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+    }
+    .slide-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .slide-body {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .slide-body { grid-template-columns: 1fr; }
+    }
+    .slide-text ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .slide-text li {
+      position: relative;
+      padding-right: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+    .slide-text li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0.05rem;
+      color: var(--accent-cyan);
+      font-size: 0.72rem;
+    }
+    .slide-text strong { color: var(--text-primary); }
+
+    /* Callout boxes: Exam Trap & Mnemonic */
+    .callout {
+      margin-top: 0.95rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .callout-trap {
+      background: var(--accent-amber-soft);
+      border-right: 4px solid var(--accent-amber);
+      color: var(--text-primary);
+    }
+    .callout-mnemonic {
+      background: var(--accent-violet-soft);
+      border-right: 4px solid var(--accent-violet);
+      color: var(--text-primary);
+    }
+    .callout-title {
+      font-weight: 900;
+      display: inline-block;
+      margin-left: 0.35rem;
+    }
+    .callout-trap .callout-title { color: var(--accent-amber); }
+    .callout-mnemonic .callout-title { color: var(--accent-violet); }
+
+    /* 3D SVG Container */
+    .svg-box {
+      background: var(--svg-bg);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 1rem;
+      padding: 0.65rem;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55), 0 8px 20px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.65rem;
+    }
+    .svg-caption {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 0.45rem;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       SECTION 2: SUMMARY, TABLES & ALGORITHMS
+       ========================================= */
+    .golden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    .golden-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-cyan);
+      border-radius: 0.95rem;
+      padding: 0.95rem;
+      box-shadow: var(--shadow-card);
+    }
+    .golden-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 0.25rem;
+      direction: ltr;
+      text-align: right;
+    }
+    .golden-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+    .table-title {
+      padding: 0.85rem 1.15rem;
+      font-weight: 800;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--accent-cyan-soft);
+      color: var(--text-primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-elevated);
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Decision Algorithms */
+    .algo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .algo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+    .algo-box h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      color: var(--accent-emerald);
+    }
+    .algo-step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .algo-arrow {
+      text-align: center;
+      color: var(--accent-cyan);
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin: 0.25rem 0;
+    }
+    .algo-branch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+
+    /* =========================================
+       SECTION 3: FLASHCARDS (3D FLIP)
+       ========================================= */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-color);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill-btn {
+      font-family: inherit;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.2s ease;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--accent-cyan);
+      color: #0b1120;
+      border-color: var(--accent-cyan);
+    }
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .fc-scene {
+      perspective: 1000px;
+      height: 245px;
+      cursor: pointer;
+    }
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.05rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+    .fc-front {
+      background: linear-gradient(155deg, var(--bg-card), var(--bg-elevated));
+    }
+    .fc-back {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: rotateY(180deg);
+    }
+    .fc-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-soft);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .fc-term {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .fc-ar-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+    .fc-hint {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+    .fc-answer {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      text-align: right;
+      line-height: 1.65;
+      overflow-y: auto;
+    }
+    .fc-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+    .fc-mini-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.32rem 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .fc-mini-btn.known { background: var(--accent-emerald-soft); color: var(--accent-emerald); border-color: var(--accent-emerald); }
+    .fc-mini-btn.review { background: var(--accent-amber-soft); color: var(--accent-amber); border-color: var(--accent-amber); }
+
+    /* =========================================
+       SECTION 4: 40-MCQ COMPREHENSIVE QUIZ
+       ========================================= */
+    .quiz-dashboard {
+      position: sticky;
+      top: 112px;
+      z-index: 50;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .score-badge {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      transition: width 0.3s ease;
+    }
+    .quiz-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      padding: 0.4rem 0.78rem;
+      min-height: 36px;
+    }
+    .btn-outline:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .btn-outline.active-filter {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border-color: var(--accent-rose);
+    }
+
+    .mcq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.1rem;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+    .mcq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .mcq-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #0b1120;
+      background: var(--accent-cyan);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .btn-translate {
+      font-family: inherit;
+      background: var(--accent-violet-soft);
+      color: var(--accent-violet);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 0.55rem;
+      padding: 0.28rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .mcq-stem {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+    .mcq-translation {
+      display: none;
+      background: var(--accent-violet-soft);
+      border-right: 3px solid var(--accent-violet);
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .mcq-translation.show { display: block; }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+    .mcq-opt {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      padding: 0.72rem 1rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 46px;
+    }
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+    .mcq-opt:disabled { cursor: default; opacity: 0.92; }
+    .mcq-opt.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      font-weight: 800;
+    }
+    .mcq-opt.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      font-weight: 800;
+    }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mcq-explain {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--accent-emerald-soft);
+      border-right: 4px solid var(--accent-emerald);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .mcq-explain.show { display: block; }
+    .mcq-explain.wrong-exp {
+      background: var(--accent-rose-soft);
+      border-right-color: var(--accent-rose);
+    }
+    .empty-msg {
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .site-footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 1.75rem 1rem;
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .footer-dua {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: pre-line;
+      line-height: 1.85;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent-emerald);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 0.55rem 0.75rem; }
+      .lecture-title-bar { font-size: 0.84rem; }
+      .quiz-dashboard { top: 138px; padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       FIXED TOP HEADER
+       ========================================= -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="repo-badge">📚 مستودع الملخصات</span>
+        <span class="author-tag">تم الإعداد بواسطة علي السجاد</span>
+        <div class="lecture-title-bar">
+          <span class="en-plain" style="color: var(--accent-cyan);">Reversible Cell Injury</span>
+          <span>— الدكتور كريم الجشعمي</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-download" id="downloadHtmlBtn" title="تحميل الصفحة كملف HTML مستقل يعمل بدون إنترنت">
+          ⬇️ تحميل ملف HTML
+        </button>
+        <button class="btn btn-theme" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري">☀️ الوضع النهاري</button>
+      </div>
+    </div>
+
+    <!-- Sticky Section Navigation -->
+    <nav class="sub-nav" aria-label="أقسام المحاضرة">
+      <div class="sub-nav-inner">
+        <button class="nav-tab active" data-target="sec-explain">🧬 الشرح المصوّر (9 بطاقات 3D)</button>
+        <button class="nav-tab" data-target="sec-summary">📊 الزبدة والمقارنات</button>
+        <button class="nav-tab" data-target="sec-flashcards">🃏 بطاقات الحفظ (24 بطاقة)</button>
+        <button class="nav-tab" data-target="sec-quiz">📝 الاختبار الشامل (40 MCQ)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Overview -->
+    <section class="hero-banner">
+      <div>
+        <h1 class="hero-title">
+          الإصابة الخلوية القابلة للعكس — <span class="en-plain" style="color:var(--accent-cyan)">Reversible Cell Injury</span>
+        </h1>
+        <p class="hero-sub">
+          شرح متكامل 100% لمحاضرة <strong>بروف د. كريم الجشعمي</strong> (<span class="en">Introduction to Pathology</span> — المرحلة الثالثة)، باللهجة العراقية المختصرة مع رسوم طبية بطابع 3D، جداول مقارنة، بطاقات حفظ، واختبار 40 سؤال بأسلوب امتحانات الكلية.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>9</strong><span>رسوم 3D طبية</span></div>
+        <div class="stat-pill"><strong>24</strong><span>بطاقة حفظ</span></div>
+        <div class="stat-pill"><strong>40</strong><span>سؤال MCQ</span></div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 1: ILLUSTRATED EXPLANATION
+         ========================================= -->
+    <section id="sec-explain" class="app-section active">
+      <div class="section-heading">
+        <h2>🧬 القسم الأول: الشرح المصوّر بطابع 3D</h2>
+        <span style="font-size:0.86rem; color:var(--text-muted); font-weight:700;">تغطية كاملة لكل السلايدات العلمية للملزمة</span>
+      </div>
+
+      <!-- CARD 1 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 01</span>
+            مقدمة ومراحل استجابة الخلية للإجهاد (<span class="en">Introduction &amp; Cellular Response</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>شوكت تصير <span class="en">Cell Injury</span>؟</strong> بحالتين: (1) لمن الخلية تنضغط (<span class="en">stressed</span>) بقوة لدرجة ما تكدر تتكيف بعد (<span class="en">no longer able to adapt</span>)، أو (2) لمن تتعرض لمؤثر مؤذي بطبيعته (<span class="en">inherently damaging agents</span>) أو بيها خلل داخلي (<span class="en">intrinsic abnormalities</span>).</li>
+              <li><strong>تأثير المؤثرات:</strong> المؤثرات المؤذية المختلفة (<span class="en">injurious stimuli</span>) تضرب مسارات أيضية هواي (<span class="en">metabolic pathways</span>) وعضيات خلوية (<span class="en">cellular organelles</span>).</li>
+              <li><strong>مسار الخلية من المخطط:</strong> الخلية الطبيعية <span class="en">Normal Cell (homeostasis)</span> إذا تعرضت لـ <span class="en">Stress / increased demand</span> تروح للـ <span class="en">Adaptation</span>، وإذا فشلت بالتكيف (<span class="en">Inability to adapt</span>) تدخل بـ <span class="en">Cell Injury</span>.</li>
+              <li><strong>فروع الـ <span class="en">Cell Injury</span> الثلاثة:</strong>
+                (1) <span class="en">Reversible Cell Injury</span> (وإذا عبرت <span class="en">Point of irreversibility</span> تصير <span class="en">Necrosis</span>)،
+                (2) <span class="en">Subcellular Alterations</span>،
+                (3) <span class="en">Apoptosis</span> مباشرة.
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              مو كل إصابة خلوية لازم تمر بمرحلة <span class="en">Reversible</span> قبل الموت! شوف المخطط: الـ <span class="en">Cell Injury</span> تكدر تودي مباشرة للـ <span class="en">Apoptosis</span> أو للـ <span class="en">Subcellular alterations</span> بدون ما تمر بالـ <span class="en">Necrosis</span>.
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 2: 3D Shaded Flowchart of Cellular Response -->
+            <svg viewBox="0 0 420 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stages in Cellular Response">
+              <defs>
+                <linearGradient id="s2_blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <linearGradient id="s2_teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf"></stop><stop offset="100%" stop-color="#0f766e"></stop></linearGradient>
+                <linearGradient id="s2_amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24"></stop><stop offset="100%" stop-color="#b45309"></stop></linearGradient>
+                <linearGradient id="s2_rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#be123c"></stop></linearGradient>
+                <linearGradient id="s2_purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa"></stop><stop offset="100%" stop-color="#5b21b6"></stop></linearGradient>
+                <filter id="s2_sh"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="295" rx="14" fill="#0f172a"></rect>
+              <!-- Normal Cell -->
+              <rect x="135" y="14" width="150" height="38" rx="9" fill="url(#s2_blue)" filter="url(#s2_sh)"></rect>
+              <text x="210" y="31" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800">NORMAL CELL</text>
+              <text x="210" y="44" text-anchor="middle" fill="#e0f2fe" font-family="Inter,sans-serif" font-size="9.5">(homeostasis)</text>
+              <!-- Arrows from Normal -->
+              <path d="M165 52 L100 88" stroke="#94a3b8" stroke-width="2" fill="none"></path>
+              <path d="M255 52 L315 88" stroke="#fbbf24" stroke-width="2" fill="none"></path>
+              <text x="86" y="72" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Stress</text>
+              <text x="292" y="72" fill="#fcd34d" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Injurious stimulus</text>
+              <!-- Adaptation -->
+              <rect x="25" y="92" width="125" height="34" rx="8" fill="url(#s2_teal)" filter="url(#s2_sh)"></rect>
+              <text x="87" y="113" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800">ADAPTATION</text>
+              <!-- Dashed inability to adapt -->
+              <line x1="150" y1="109" x2="245" y2="109" stroke="#f87171" stroke-width="2" stroke-dasharray="5,4"></line>
+              <text x="198" y="102" text-anchor="middle" fill="#fca5a5" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Inability to adapt</text>
+              <!-- Cell Injury -->
+              <rect x="250" y="92" width="145" height="34" rx="8" fill="url(#s2_amber)" filter="url(#s2_sh)"></rect>
+              <text x="322" y="113" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="900">CELL INJURY</text>
+              <!-- Branch lines -->
+              <path d="M322 126 L322 146 L72 146 L72 162 M210 146 L210 162 M355 146 L355 242" stroke="#94a3b8" stroke-width="2" fill="none"></path>
+              <!-- Reversible -->
+              <rect x="14" y="164" width="118" height="36" rx="8" fill="url(#s2_rose)" filter="url(#s2_sh)"></rect>
+              <text x="73" y="180" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="800">REVERSIBLE</text>
+              <text x="73" y="193" text-anchor="middle" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">CELL INJURY</text>
+              <!-- Subcellular -->
+              <rect x="148" y="164" width="124" height="36" rx="8" fill="#334155" stroke="#94a3b8" filter="url(#s2_sh)"></rect>
+              <text x="210" y="180" text-anchor="middle" fill="#f8fafc" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">SUBCELLULAR</text>
+              <text x="210" y="193" text-anchor="middle" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">ALTERATIONS</text>
+              <!-- Point of irreversibility -->
+              <line x1="22" y1="220" x2="128" y2="220" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"></line>
+              <text x="135" y="223" fill="#fda4af" font-family="Inter,sans-serif" font-size="8.5" font-weight="700">Point of irreversibility</text>
+              <line x1="73" y1="200" x2="73" y2="242" stroke="#f43f5e" stroke-width="2"></line>
+              <!-- Necrosis -->
+              <rect x="18" y="244" width="110" height="34" rx="8" fill="url(#s2_purple)" filter="url(#s2_sh)"></rect>
+              <text x="73" y="265" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800">NECROSIS</text>
+              <!-- Apoptosis -->
+              <rect x="295" y="244" width="112" height="34" rx="8" fill="url(#s2_purple)" filter="url(#s2_sh)"></rect>
+              <text x="351" y="265" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="800">APOPTOSIS</text>
+            </svg>
+            <div class="svg-caption">مخطط مراحل استجابة الخلية للإجهاد والمؤثرات المؤذية</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 02</span>
+            أسباب إصابة الخلية: الجزء الأول (1–4) (<span class="en">Causes of Cell Injury 1–4</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li>تتراوح الأسباب من الضربة الفيزيائية المباشرة (<span class="en">gross physical trauma</span>) إلى خلل بجين واحد (<span class="en">single gene defect</span>) يسبب إنزيم معطوب بمرض أيضي.</li>
+              <li><strong>1. نقص الأوكسجين (<span class="en">Oxygen Deprivation</span>):</strong>
+                <span class="en">Hypoxia</span> (نقص <span class="en">O2</span>) تعطل التنفس الهوائي (<span class="en">aerobic oxidative respiration</span>). أما <span class="en">Ischemia</span> فهي نقص تدفق الدم بسبب انسداد شرياني (<span class="en">impeded arterial flow</span>) أو ضعف تصريف وريدي (<span class="en">reduced venous drainage</span>). <strong>الـ <span class="en">Ischemia</span> هي أشيع سبب للـ <span class="en">Hypoxia</span>!</strong> أسباب أخرى للـ <span class="en">Hypoxia</span>: ضعف أكسجة الدم مثل <span class="en">Pneumonia</span>، أو نقص قدرة الدم على حمل الأوكسجين مثل <span class="en">Blood loss anemia</span> أو التسمم بـ <span class="en">Carbon monoxide (CO)</span>.
+              </li>
+              <li><strong>2. المواد الكيميائية (<span class="en">Chemical Agents</span>):</strong>
+                حتى المواد البريئة مثل <span class="en">Glucose</span> أو <span class="en">Salt</span> بتراكيز عالية تخرب التوازن الأزموزي (<span class="en">osmotic environment</span>) وتقتل الخلية! والأوكسجين بضغط جزئي عالٍ (<span class="en">high partial pressures</span>) يصير سام. السموم (<span class="en">Poisons</span>) تخرب نفاذية الغشاء (<span class="en">membrane permeability</span>) أو الأزموزية أو الإنزيمات (<span class="en">enzyme/cofactor</span>). أمثلة يومية: <span class="en">air pollutants</span>، <span class="en">insecticides</span>، <span class="en">CO</span>، <span class="en">asbestos</span>، و<span class="en">ethanol</span>. حتى الأدوية العلاجية (<span class="en">therapeutic drugs</span>) ممكن تؤذي المريض الحساس أو بالجرعة الزايدة.
+              </li>
+              <li><strong>3. العوامل المعدية (<span class="en">Infectious Agents</span>):</strong> من الفيروسات المجهرية (<span class="en">submicroscopic viruses</span>) إلى الديدان الشريطية بطول متر (<span class="en">meter-long tapeworms</span>)، وبينهن: <span class="en">rickettsiae</span>، <span class="en">bacteria</span>، <span class="en">fungi</span>، <span class="en">protozoans</span>.</li>
+              <li><strong>4. التفاعلات المناعية (<span class="en">Immunologic Reactions</span>):</strong> مثل أمراض المناعة الذاتية (<span class="en">autoimmune reactions</span>) ضد أنسجة الجسم، والحساسية (<span class="en">allergic reactions</span>) ضد مواد البيئة بالأشخاص المستعدين وراثياً.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              انتبه للفرق: <span class="en">Ischemia</span> هي أشيع سبب للـ <span class="en">Hypoxia</span> (مو العكس!). وبعد: حتى الأوكسجين الصافي (<span class="en">high partial pressure</span>) والملح والسكر يكدرون يقتلون الخلية!
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 3: 3D Hypoxia vs Ischemia -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Hypoxia vs Ischemia">
+              <defs>
+                <linearGradient id="s3_ves" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ef4444"></stop><stop offset="50%" stop-color="#991b1b"></stop><stop offset="100%" stop-color="#450a0a"></stop>
+                </linearGradient>
+                <radialGradient id="s3_clot" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fde047"></stop><stop offset="60%" stop-color="#ca8a04"></stop><stop offset="100%" stop-color="#713f12"></stop>
+                </radialGradient>
+                <radialGradient id="s3_rbc" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#f87171"></stop><stop offset="100%" stop-color="#991b1b"></stop>
+                </radialGradient>
+                <filter id="s3_sh"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.55"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <!-- Top Panel: ISCHEMIA -->
+              <text x="20" y="28" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12" font-weight="800">1. ISCHEMIA (Blocked Blood Flow)</text>
+              <rect x="24" y="42" width="372" height="68" rx="34" fill="url(#s3_ves)" stroke="#fca5a5" stroke-width="2" filter="url(#s3_sh)"></rect>
+              <ellipse cx="195" cy="76" rx="46" ry="26" fill="url(#s3_clot)" filter="url(#s3_sh)"></ellipse>
+              <ellipse cx="182" cy="67" rx="16" ry="7" fill="#fff" opacity="0.28"></ellipse>
+              <text x="195" y="80" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.5" font-weight="900">THROMBUS</text>
+              <!-- RBCs piled up left -->
+              <circle cx="72" cy="68" r="12" fill="url(#s3_rbc)" stroke="#fecaca"></circle>
+              <circle cx="105" cy="84" r="12" fill="url(#s3_rbc)" stroke="#fecaca"></circle>
+              <circle cx="128" cy="64" r="12" fill="url(#s3_rbc)" stroke="#fecaca"></circle>
+              <text x="315" y="80" text-anchor="middle" fill="#fecaca" font-family="Inter,sans-serif" font-size="10" font-weight="800">No Blood / No O₂</text>
+              <!-- Divider -->
+              <line x1="20" y1="138" x2="400" y2="138" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4"></line>
+              <!-- Bottom Panel: HYPOXIA -->
+              <text x="20" y="165" fill="#38bdf8" font-family="Inter,sans-serif" font-size="12" font-weight="800">2. HYPOXIA (Low O₂ Carrying / CO Poisoning)</text>
+              <rect x="24" y="180" width="372" height="68" rx="34" fill="url(#s3_ves)" stroke="#7dd3fc" stroke-width="2" filter="url(#s3_sh)"></rect>
+              <circle cx="90" cy="214" r="18" fill="url(#s3_rbc)" stroke="#fecaca" filter="url(#s3_sh)"></circle>
+              <text x="90" y="218" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">CO</text>
+              <circle cx="195" cy="214" r="18" fill="url(#s3_rbc)" stroke="#fecaca" filter="url(#s3_sh)"></circle>
+              <text x="195" y="218" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Low O₂</text>
+              <circle cx="305" cy="214" r="18" fill="url(#s3_rbc)" stroke="#fecaca" filter="url(#s3_sh)"></circle>
+              <text x="305" y="218" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Anemia</text>
+              <text x="210" y="274" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="10" font-weight="700">Ischemia = Most Common Cause of Hypoxia</text>
+            </svg>
+            <div class="svg-caption">الفرق بين نقص التروية (Ischemia) ونقص الأوكسجين (Hypoxia)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 03</span>
+            أسباب إصابة الخلية (5–8) والإجهاد التأكسدي (<span class="en">Causes 5–8 &amp; Oxidative Stress</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>5. العيوب الوراثية (<span class="en">Genetic Defects</span>):</strong> تسبب تغيرات مرضية مثل التشوهات الخلقية بـ <span class="en">Down syndrome</span>، أو تبديل حامض أميني واحد (<span class="en">single amino acid substitution</span>) بالهيموغلوبين <span class="en">Hemoglobin S</span> يسبب <span class="en">Sickle cell anemia</span>.</li>
+              <li><strong>6. الاختلالات الغذائية (<span class="en">Nutritional Imbalances</span>):</strong>
+                <strong>النقص:</strong> <span class="en">Protein-calorie insufficiency</span> بالدول الفقيرة، ونقص فيتامينات معينة (<span class="en">specific vitamin deficiencies</span>) حتى بالدول المتقدمة!
+                <strong>الزيادة:</strong> السمنة (<span class="en">Obesity</span>) ترفع خطر <span class="en">Type 2 Diabetes Mellitus</span>، والأكل الغني بالدهون الحيوانية (<span class="en">animal fat</span>) يسبب <span class="en">Atherosclerosis</span> ويزيد عرضة الجسم لأمراض منها <span class="en">Cancer</span>.
+              </li>
+              <li><strong>7. العوامل الفيزيائية (<span class="en">Physical Agents</span>):</strong> <span class="en">Trauma</span>، درجات الحرارة القصوى (<span class="en">extremes of temperatures</span>)، الإشعاع (<span class="en">radiation</span>)، الصعقة الكهربائية (<span class="en">electric shock</span>)، والتغير المفاجئ بالضغط الجوي (<span class="en">sudden changes in atmospheric pressure</span>).</li>
+              <li><strong>8. الشيخوخة (<span class="en">Aging</span>):</strong> <span class="en">Cellular senescence</span> تضعف قدرة الخلية على التكاثر والإصلاح (<span class="en">replicative and repair abilities</span>) فتقل استجابتها للضرر وبالنهاية تموت الخلية والكائن.</li>
+              <li><strong>الجذور الحرة (<span class="en">Oxygen-Derived Free Radicals / Oxidative Stress</span>):</strong> مركبات كيميائية عدها <strong>إلكترون واحد منفرد غير مزدوج</strong> بالمدار الخارجي (<span class="en">single unpaired electron in an outer orbit</span>). ومثالها <span class="en">Nitric oxide (NO)</span> اللي هو وسيط كيميائي طبيعي لكن يكدر يشتغل كـ <span class="en">free radical</span> أو يتحول إلى <span class="en">highly reactive nitrite species</span>.</li>
+            </ul>
+            <div class="callout callout-mnemonic">
+              <span class="callout-title">🧠 ربط سريع للحفظ (Mnemonic):</span>
+              الأسباب الثمانية لإصابة الخلية تنحفظ بكلمة: <span class="en">O-C-I-I G-N-P-A</span>
+              (<strong>O</strong>xygen, <strong>C</strong>hemical, <strong>I</strong>nfectious, <strong>I</strong>mmunologic, <strong>G</strong>enetic, <strong>N</strong>utritional, <strong>P</strong>hysical, <strong>A</strong>ging).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 4: 3D Free Radicals & Oxidative Stress -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Free Radical Oxidative Stress">
+              <defs>
+                <radialGradient id="s4_core" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fde047"></stop><stop offset="55%" stop-color="#f97316"></stop><stop offset="100%" stop-color="#9a3412"></stop>
+                </radialGradient>
+                <radialGradient id="s4_e" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fff"></stop><stop offset="50%" stop-color="#f43f5e"></stop><stop offset="100%" stop-color="#881337"></stop>
+                </radialGradient>
+                <filter id="s4_glow">
+                  <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+                  <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                </filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="20" y="28" fill="#fb923c" font-family="Inter,sans-serif" font-size="12" font-weight="800">OXIDATIVE STRESS (FREE RADICALS / NO)</text>
+              <!-- Atom Orbits -->
+              <circle cx="140" cy="148" r="66" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.7"></circle>
+              <circle cx="140" cy="148" r="42" fill="none" stroke="#94a3b8" stroke-width="1.4" opacity="0.6"></circle>
+              <!-- Nucleus -->
+              <circle cx="140" cy="148" r="24" fill="url(#s4_core)" filter="url(#s4_glow)"></circle>
+              <text x="140" y="153" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="900">ROS/NO</text>
+              <!-- Paired electrons -->
+              <circle cx="98" cy="148" r="5" fill="#38bdf8"></circle><circle cx="182" cy="148" r="5" fill="#38bdf8"></circle>
+              <circle cx="140" cy="82" r="5" fill="#38bdf8"></circle><circle cx="140" cy="214" r="5" fill="#38bdf8"></circle>
+              <!-- Single UNPAIRED Electron -->
+              <circle cx="206" cy="148" r="9" fill="url(#s4_e)" filter="url(#s4_glow)"></circle>
+              <text x="206" y="151" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="9" font-weight="900">e⁻</text>
+              <!-- Attack arrow -->
+              <path d="M222 148 L272 148" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4,2"></path>
+              <polygon points="272,142 286,148 272,154" fill="#f43f5e"></polygon>
+              <!-- Lipid Bilayer Membrane -->
+              <g transform="translate(295 62)">
+                <rect x="0" y="0" width="95" height="170" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"></rect>
+                <circle cx="22" cy="28" r="9" fill="#38bdf8"></circle><circle cx="73" cy="28" r="9" fill="#38bdf8"></circle>
+                <circle cx="22" cy="64" r="9" fill="#38bdf8"></circle><circle cx="73" cy="64" r="9" fill="#38bdf8"></circle>
+                <circle cx="22" cy="100" r="9" fill="#f43f5e"></circle><circle cx="73" cy="100" r="9" fill="#f43f5e"></circle>
+                <circle cx="22" cy="136" r="9" fill="#38bdf8"></circle><circle cx="73" cy="136" r="9" fill="#38bdf8"></circle>
+                <line x1="31" y1="28" x2="64" y2="28" stroke="#94a3b8" stroke-width="2"></line>
+                <line x1="31" y1="64" x2="64" y2="64" stroke="#94a3b8" stroke-width="2"></line>
+                <line x1="31" y1="100" x2="64" y2="100" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="3,2"></line>
+                <line x1="31" y1="136" x2="64" y2="136" stroke="#94a3b8" stroke-width="2"></line>
+              </g>
+              <text x="140" y="246" text-anchor="middle" fill="#fda4af" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">Single Unpaired Electron</text>
+              <text x="342" y="252" text-anchor="middle" fill="#7dd3fc" font-family="Inter,sans-serif" font-size="10" font-weight="700">Membrane Damage</text>
+            </svg>
+            <div class="svg-caption">الجذور الحرة (إلكترون منفرد واحد) وتأثيرها المدمر على غشاء الخلية</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 04</span>
+            الإصابة القابلة للعكس وتصنيف الباثولوجي (<span class="en">Reversible Injury &amp; Ultrastructure</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>مفهوم الـ <span class="en">Reversible Cell Injury</span>:</strong> بالمراحل المبكرة أو الخفيفة، التغيرات الوظيفية والشكلية تكدر ترجع للطبيعي (<span class="en">return to normalcy</span>) إذا انشال المؤثر المؤذي (<span class="en">stimulus abates</span>). أما إذا استمر الضرر أو زاد، تعبر الخلية لـ <span class="en">Irreversible injury</span> وتموت.</li>
+              <li><strong>شجرة تصنيف الباثولوجي (من السلايد):</strong>
+                <strong>1. <span class="en">Reversible (Degeneration)</span></strong> وتشمل 7 أنواع:
+                <span class="en">Cellular Swelling</span>، <span class="en">Fatty Change</span>، <span class="en">Hyaline Change</span>، <span class="en">Amyloid Change</span>، <span class="en">Mucoid Change</span>، <span class="en">Pathologic Pigmentation</span>، <span class="en">Pathologic Calcification</span>.
+                <strong>2. <span class="en">Irreversible</span>:</strong> <span class="en">Cell Death</span>.
+              </li>
+              <li><strong>أهم مظهرين أساسيين للـ <span class="en">Reversible Cell Injury</span>:</strong> هما <span class="en">Cellular Swelling</span> و <span class="en">Fatty Change</span>.</li>
+              <li><strong>التغيرات بالمجهر الإلكتروني (<span class="en">Ultrastructural changes</span>):</strong> تشمل ظهور فقاعات على الغشاء البلازمي (<span class="en">Plasma membrane blebs</span>)، انتفاخ المايتوكوندريا مع كثافات صغيرة غير منتظمة (<span class="en">Mitochondria with small amorphous densities</span>)، ترسب <span class="en">Calcium salts</span>، وتوسع وتقطع الشبكة الإندوبلازمية (<span class="en">distended ER</span>).</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 5: 3D Ultrastructural Reversible Cell Injury -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Ultrastructural Reversible Cell Injury">
+              <defs>
+                <radialGradient id="s5_cell" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0c4a6e"></stop>
+                </radialGradient>
+                <radialGradient id="s5_mito" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fb923c"></stop><stop offset="100%" stop-color="#7c2d12"></stop>
+                </radialGradient>
+                <filter id="s5_sh"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="26" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">ULTRASTRUCTURAL REVERSIBLE INJURY</text>
+              <!-- Swollen cell with surface blebs -->
+              <path d="M95 148 C95 85 155 62 210 64 C232 45 256 62 252 74 C295 85 322 115 320 154 C338 168 328 192 312 188 C295 232 245 246 195 244 C135 242 95 205 95 148 Z" fill="url(#s5_cell)" stroke="#7dd3fc" stroke-width="2" filter="url(#s5_sh)"></path>
+              <!-- Bleb highlights -->
+              <circle cx="240" cy="64" r="10" fill="#bae6fd" opacity="0.45"></circle>
+              <circle cx="322" cy="175" r="9" fill="#bae6fd" opacity="0.45"></circle>
+              <!-- Swollen Mitochondrion with amorphous densities & Ca salts -->
+              <ellipse cx="242" cy="145" rx="34" ry="20" fill="url(#s5_mito)" stroke="#fed7aa" stroke-width="1.5" filter="url(#s5_sh)"></ellipse>
+              <circle cx="232" cy="142" r="4" fill="#0f172a"></circle><circle cx="248" cy="150" r="3.5" fill="#0f172a"></circle>
+              <circle cx="256" cy="140" r="3" fill="#fef08a"></circle>
+              <!-- Distended ER vacuoles -->
+              <ellipse cx="152" cy="128" rx="22" ry="13" fill="#e0f2fe" opacity="0.85" stroke="#34d399" stroke-width="2"></ellipse>
+              <ellipse cx="156" cy="176" rx="19" ry="11" fill="#e0f2fe" opacity="0.85" stroke="#34d399" stroke-width="2"></ellipse>
+              <!-- Labels -->
+              <text x="276" y="54" fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" font-weight="800">Surface Blebs</text>
+              <line x1="272" y1="54" x2="250" y2="62" stroke="#bae6fd" stroke-width="1.2"></line>
+              <text x="16" y="102" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Dilated ER</text>
+              <text x="16" y="114" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">Vacuoles</text>
+              <line x1="72" y1="112" x2="128" y2="126" stroke="#6ee7b7" stroke-width="1.2"></line>
+              <text x="280" y="232" fill="#fdba74" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Swollen Mitochondria</text>
+              <text x="280" y="245" fill="#fef08a" font-family="Inter,sans-serif" font-size="9" font-weight="700">+ Amorphous Densities</text>
+              <text x="280" y="257" fill="#fef08a" font-family="Inter,sans-serif" font-size="9" font-weight="700">+ Calcium Salts</text>
+              <line x1="278" y1="224" x2="252" y2="166" stroke="#fdba74" stroke-width="1.2"></line>
+            </svg>
+            <div class="svg-caption">التغيرات الدقيقة بالمجهر الإلكتروني أثناء الإصابة القابلة للعكس</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 05</span>
+            التورم الخلوي (<span class="en">Cellular Swelling / Hydropic Change</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>الآلية (<span class="en">Mechanism</span>):</strong> فشل مضخات الأيونات المعتمدة على الطاقة (<span class="en">failure of energy-dependent ion pumps</span>) بالغشاء البلازمي ← تفقد الخلية السيطرة على توازن الأيونات والسوائل (<span class="en">ionic and fluid homeostasis</span>) ← يدخل المي للخلية وتتورم.</li>
+              <li><strong>أهم حقيقة:</strong> التورم الخلوي هو <strong>أول مظهر</strong> (<span class="en">first manifestation</span>) تقريباً لكل أشكال إصابة الخلية، وصعب تمييزه بالمجهر الضوئي (<span class="en">difficult to appreciate with light microscope</span>).</li>
+              <li><strong>الشكل العياني للعضو (<span class="en">Gross Morphology</span>):</strong> إذا تأثرت خلايا هواي بالعضو يصير بيه 3 أشياء: شحوب (<span class="en">Pallor</span>)، زيادة بالامتلاء/التوتر (<span class="en">Increased turgor</span>)، وزيادة بالوزن (<span class="en">Increase in weight</span>).</li>
+              <li><strong>الشكل المجهري (<span class="en">Microscopic</span>):</strong> تظهر فجوات صغيرة صافية بالسيتوبلازم (<span class="en">small, clear vacuoles</span>) تمثل أجزاء متوسعة ومقطوعة من الشبكة الإندوبلازمية (<span class="en">distended and pinched-off segments of the ER</span>). وتسمى أيضاً <span class="en">Hydropic change</span> أو <span class="en">Vacuolar degeneration</span> وهي <strong>قابلة للعكس (<span class="en">Reversible</span>)</strong>.</li>
+              <li><strong>مقارنة أنيبيبات الكلية (سلايد 7–8):</strong> (A) طبيعية بخلايا حية، (B) إصابة إقفارية مبكرة (<span class="en">early reversible ischemic injury</span>) تظهر بيها <span class="en">surface blebs</span>، وزيادة صبغة الأيوزين (<span class="en">increased eosinophilia of cytoplasm</span>)، وتورم بعض الخلايا.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              الفجوات الصافية بالـ <span class="en">Cellular Swelling</span> هي أجزاء متوسعة من الـ <strong><span class="en">ER</span></strong> (مو دهون!). الفجوات الدهنية (<span class="en">Lipid vacuoles</span>) تخص الـ <span class="en">Fatty Change</span> فقط.
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 6: 3D Kidney Tubules A vs B -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Normal vs Swollen Kidney Tubule">
+              <defs>
+                <radialGradient id="s6_norm" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#f472b6"></stop><stop offset="100%" stop-color="#9d174d"></stop></radialGradient>
+                <radialGradient id="s6_inj" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#be123c"></stop></radialGradient>
+                <filter id="s6_sh"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="26" fill="#f472b6" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">KIDNEY TUBULES: NORMAL (A) vs SWELLING (B)</text>
+              <!-- Panel A: Normal Tubule -->
+              <circle cx="105" cy="148" r="68" fill="url(#s6_norm)" stroke="#fbcfe8" stroke-width="2" filter="url(#s6_sh)"></circle>
+              <circle cx="105" cy="148" r="34" fill="#0f172a"></circle>
+              <!-- Nuclei around normal tubule -->
+              <circle cx="105" cy="96" r="7" fill="#4c1d95"></circle><circle cx="152" cy="126" r="7" fill="#4c1d95"></circle>
+              <circle cx="148" cy="176" r="7" fill="#4c1d95"></circle><circle cx="105" cy="200" r="7" fill="#4c1d95"></circle>
+              <circle cx="60" cy="174" r="7" fill="#4c1d95"></circle><circle cx="62" cy="122" r="7" fill="#4c1d95"></circle>
+              <text x="105" y="242" text-anchor="middle" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">A: Normal Tubule</text>
+              <text x="105" y="256" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="9.5">Open lumen, viable cells</text>
+              <!-- Panel B: Reversible Ischemic Injury -->
+              <circle cx="305" cy="148" r="74" fill="url(#s6_inj)" stroke="#fda4af" stroke-width="2" filter="url(#s6_sh)"></circle>
+              <!-- Narrowed lumen with blebs -->
+              <path d="M286 135 Q298 122 315 130 Q328 145 316 164 Q296 172 286 156 Z" fill="#0f172a"></path>
+              <!-- Surface blebs inside lumen -->
+              <circle cx="294" cy="144" r="6" fill="#fecdd3"></circle><circle cx="314" cy="150" r="5" fill="#fecdd3"></circle>
+              <!-- Clear ER vacuoles -->
+              <circle cx="268" cy="122" r="8" fill="#ffffff" opacity="0.85"></circle><circle cx="342" cy="128" r="9" fill="#ffffff" opacity="0.85"></circle>
+              <circle cx="336" cy="182" r="8" fill="#ffffff" opacity="0.85"></circle><circle cx="270" cy="180" r="7" fill="#ffffff" opacity="0.85"></circle>
+              <text x="305" y="242" text-anchor="middle" fill="#fda4af" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">B: Hydropic / Swelling</text>
+              <text x="305" y="256" text-anchor="middle" fill="#fecdd3" font-family="Inter,sans-serif" font-size="9.5">Blebs + Clear ER Vacuoles + Eosinophilia</text>
+            </svg>
+            <div class="svg-caption">مقارنة أنيبيبات الكلية: الطبيعية (A) مقابل التورم الخلوي المبكر (B)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 06</span>
+            التغير الدهني (<span class="en">Fatty Change / Steatosis</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>الأسباب (<span class="en">Etiology</span>):</strong> يصير بـ <span class="en">hypoxic injury</span> وبأنواع مختلفة من الإصابات السامة (<span class="en">toxic</span>) أو الأيضية (<span class="en">metabolic injury</span>).</li>
+              <li><strong>الخلايا المستهدفة:</strong> يصيب بشكل رئيسي الخلايا المشاركة والمعتمدة على أيض الدهون (<span class="en">fat metabolism</span>)، وخصوصاً <strong>خلايا الكبد (<span class="en">Hepatocytes</span>)</strong> و<strong>خلايا عضلة القلب (<span class="en">Myocardial cells</span>)</strong>، وهو <strong>قابل للعكس (<span class="en">Reversible</span>)</strong>.</li>
+              <li><strong>الشكل المجهري (<span class="en">Microscopic</span>):</strong> ظهور فجوات دهنية صغيرة أو كبيرة بالسيتوبلازم (<span class="en">small or large lipid vacuoles</span>). والخلايا المصابة أيضاً تظهر زيادة بالصبغة الحمضية (<span class="en">increased eosinophilic staining</span>) واللي تزيد هواي إذا تقدمت للـ <span class="en">Necrosis</span>.</li>
+              <li><strong>الشكل العياني للكبد (<span class="en">Gross Liver</span>):</strong> بالبداية الكبد يكبر شوية ويصير لونه أصفر شاحب (<span class="en">pale yellow</span>) على الكبسولة والسطح المقطوع (<span class="en">capsule and cut surface</span>). ومع التراكم الشديد (<span class="en">extreme instances</span>)، الكبد يوصل وزنه <strong>2 إلى 4 أضعاف الطبيعي (<span class="en">2 to 4 times normal</span>)</strong> ويتحول لعضو <strong>أصفر فاقع وطري (<span class="en">bright yellow, soft organ</span>)</strong>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ رقم ذهبي للامتحان:</span>
+              بالـ <span class="en">Extreme Fatty Change</span> الكبد يوزن <strong>2–4 أضعاف الطبيعي</strong> (<span class="en">2 to 4 times normal</span>) ويصير <span class="en">bright yellow &amp; soft</span>!
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 7: 3D Fatty Liver & Hepatocyte -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Fatty Liver and Hepatocyte">
+              <defs>
+                <radialGradient id="s7_liv" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fde047"></stop><stop offset="55%" stop-color="#eab308"></stop><stop offset="100%" stop-color="#a16207"></stop>
+                </radialGradient>
+                <radialGradient id="s7_hep" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f472b6"></stop><stop offset="100%" stop-color="#831843"></stop>
+                </radialGradient>
+                <radialGradient id="s7_lip" cx="30%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff"></stop><stop offset="65%" stop-color="#fef08a"></stop><stop offset="100%" stop-color="#ca8a04"></stop>
+                </radialGradient>
+                <filter id="s7_sh"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="26" fill="#fde047" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">FATTY CHANGE (STEATOSIS) — LIVER</text>
+              <!-- 3D Enlarged Bright Yellow Liver -->
+              <path d="M28 158 C24 98 85 78 145 86 C188 92 204 115 186 146 C168 176 122 195 72 192 C44 190 30 176 28 158 Z" fill="url(#s7_liv)" stroke="#fef08a" stroke-width="2" filter="url(#s7_sh)"></path>
+              <ellipse cx="88" cy="112" rx="34" ry="12" fill="#fff" opacity="0.28" transform="rotate(-10 88 112)"></ellipse>
+              <text x="108" y="218" text-anchor="middle" fill="#fde047" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">Bright Yellow, Soft Liver</text>
+              <text x="108" y="233" text-anchor="middle" fill="#fef08a" font-family="Inter,sans-serif" font-size="10" font-weight="800">Weight: 2–4x Normal!</text>
+              <!-- 3D Hepatocyte with Lipid Vacuoles -->
+              <rect x="242" y="76" width="146" height="134" rx="28" fill="url(#s7_hep)" stroke="#fbcfe8" stroke-width="2" filter="url(#s7_sh)"></rect>
+              <!-- Large Lipid Vacuoles -->
+              <circle cx="298" cy="134" r="34" fill="url(#s7_lip)" filter="url(#s7_sh)"></circle>
+              <circle cx="348" cy="164" r="22" fill="url(#s7_lip)" filter="url(#s7_sh)"></circle>
+              <circle cx="272" cy="178" r="14" fill="url(#s7_lip)"></circle>
+              <!-- Displaced Nucleus -->
+              <ellipse cx="356" cy="108" rx="14" ry="11" fill="#4c1d95" stroke="#d8b4fe" stroke-width="1.5"></ellipse>
+              <text x="315" y="232" text-anchor="middle" fill="#fbcfe8" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">Hepatocyte + Lipid Vacuoles</text>
+            </svg>
+            <div class="svg-caption">الكبد الدهني (2–4 أضعاف الوزن الطبيعي) وفجوات الدهون داخل خلية الكبد</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 07</span>
+            الموت الخلوي المبرمج وتلف الـ DNA (<span class="en">Apoptosis &amp; DNA Damage</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>التعريف:</strong> مسار لموت الخلية ناتج عن <strong>برنامج انتحار منظم بدقة (<span class="en">tightly regulated suicide program</span>)</strong>، تفعل بيه الخلية إنزيمات تحلل الـ <span class="en">nuclear DNA</span> والبروتينات النووية والسيتوبلازمية.</li>
+              <li><strong>الأسباب الفسيولوجية:</strong> التخلص من الخلايا الضارة أو اللي انتهت فائدتها، والمشاركة بالتكوين الجنيني (<span class="en">morphogenesis</span>) والسيطرة على حجم العضو (<span class="en">controlling organ size</span>).</li>
+              <li><strong>الأسباب المرضية وتلف الـ <span class="en">DNA</span>:</strong> لمن تتلف الخلية بشكل غير قابل للإصلاح (خصوصاً <span class="en">DNA</span> أو البروتينات) بسبب <span class="en">Radiation</span>، <span class="en">cytotoxic anticancer drugs</span>، <span class="en">extremes of temperature</span>، أو <span class="en">hypoxia</span> (مباشرة أو عبر <span class="en">free radicals</span>)، تفعل الخلية <span class="en">intrinsic mechanisms</span> للـ <span class="en">Apoptosis</span> حتى تمنع الطفرات والتحول السرطاني (<span class="en">malignant transformation</span>).</li>
+              <li><strong>التغيرات الشكلية (<span class="en">Morphology</span>):</strong> بصبغة <span class="en">H&amp;E</span> تظهر ككتل دائرية أو بيضوية (<span class="en">round or oval masses</span>) بسيتوبلازم وردي غامق جداً (<span class="en">intensely eosinophilic cytoplasm</span>). النواة يصير بيها <span class="en">chromatin condensation &amp; aggregation</span> وبالنهاية تفتت (<span class="en">karyorrhexis</span>). وعلى المستوى الجزيئي يتقطع الـ <span class="en">DNA</span> إلى قطع بحجم النيوكليوسوم (<span class="en">nucleosome-sized pieces</span>).</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 8: 3D Apoptosis Morphology & DNA Fragmentation -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Apoptosis and DNA Fragmentation">
+              <defs>
+                <radialGradient id="s8_cell" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fb7185"></stop><stop offset="60%" stop-color="#e11d48"></stop><stop offset="100%" stop-color="#881337"></stop>
+                </radialGradient>
+                <filter id="s8_sh"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="26" fill="#fb7185" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">APOPTOSIS &amp; NUCLEOSOME DNA FRAGMENTS</text>
+              <!-- Shrinking Oval Eosinophilic Cell -->
+              <ellipse cx="122" cy="148" rx="66" ry="52" fill="url(#s8_cell)" stroke="#fecdd3" stroke-width="2" filter="url(#s8_sh)"></ellipse>
+              <ellipse cx="96" cy="118" rx="22" ry="9" fill="#fff" opacity="0.25" transform="rotate(-15 96 118)"></ellipse>
+              <!-- Condensed Chromatin & Karyorrhexis -->
+              <circle cx="105" cy="148" r="14" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"></circle>
+              <circle cx="136" cy="136" r="11" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"></circle>
+              <circle cx="138" cy="162" r="9" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"></circle>
+              <!-- Apoptotic bodies budding -->
+              <circle cx="204" cy="116" r="14" fill="url(#s8_cell)" stroke="#fecdd3" filter="url(#s8_sh)"></circle>
+              <circle cx="212" cy="176" r="12" fill="url(#s8_cell)" stroke="#fecdd3" filter="url(#s8_sh)"></circle>
+              <!-- DNA Fragmentation -->
+              <g transform="translate(268 74)">
+                <rect x="0" y="0" width="128" height="146" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"></rect>
+                <text x="64" y="22" text-anchor="middle" fill="#c4b5fd" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">DNA FRAGMENTS</text>
+                <path d="M22 44 Q42 34 62 44 T102 44" stroke="#38bdf8" stroke-width="3" fill="none"></path>
+                <path d="M22 52 Q42 62 62 52 T102 52" stroke="#f472b6" stroke-width="3" fill="none"></path>
+                <line x1="64" y1="68" x2="64" y2="82" stroke="#fbbf24" stroke-width="2"></line>
+                <!-- Nucleosome pieces -->
+                <rect x="18" y="92" width="24" height="12" rx="4" fill="#38bdf8"></rect>
+                <rect x="52" y="92" width="24" height="12" rx="4" fill="#f472b6"></rect>
+                <rect x="86" y="92" width="24" height="12" rx="4" fill="#38bdf8"></rect>
+                <text x="64" y="128" text-anchor="middle" fill="#fde047" font-family="Inter,sans-serif" font-size="9" font-weight="800">Nucleosome-sized</text>
+              </g>
+              <text x="122" y="232" text-anchor="middle" fill="#fda4af" font-family="Inter,sans-serif" font-size="10" font-weight="800">Intensely Eosinophilic + Karyorrhexis</text>
+            </svg>
+            <div class="svg-caption">تكثف الكروماتين وتفتت النواة وتقطيع الـ DNA إلى قطع بحجم النيوكليوسوم</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 8 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 08</span>
+            المراحل الثلاث للـ Apoptosis بالنسيج الطلائي (<span class="en">3 Phases of Apoptosis</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>المرحلة الأولى (الحالة الطبيعية):</strong> الخلايا الطلائية الطبيعية مرتبة بتماس وثيق (<span class="en">close contact</span>) ومربوطة ببعضها بواسطة <span class="en">cell junctions</span> وعليها زغيبات (<span class="en">microvilli</span>).</li>
+              <li><strong>المرحلة الثانية (<span class="en">Execution phase</span>):</strong> إنزيمات البروتياز (<span class="en">proteases</span>) تسوي تغيرات هيكلية عميقة ← الخلية تفقد الزغيبات والروابط (<span class="en">lose surface specializations &amp; junctions</span>)، وتنكمش بالحجم (<span class="en">shrinking in size</span>)، ويتكثف الكروماتين النووي تحت الغشاء النووي (<span class="en">condenses beneath the nuclear membrane</span>).</li>
+              <li><strong>المرحلة الثالثة (<span class="en">Phagocytic phase</span>):</strong> الأجزاء المقطعة (<span class="en">apoptotic fragments / apoptotic bodies</span>) تتعرف عليها <strong>الخلايا المجاورة (<span class="en">adjacent cells</span>)</strong> وتبتلعها بعملية <span class="en">phagocytosis</span> حتى تدمرها بدون ما يصير التهاب!</li>
+            </ul>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 9: 3 Phases of Apoptosis in Columnar Epithelium -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 Phases of Apoptosis in Epithelium">
+              <defs>
+                <linearGradient id="s9_epi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <filter id="s9_sh"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="25" fill="#38bdf8" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">3 PHASES OF APOPTOSIS IN EPITHELIUM</text>
+              <!-- Panel 1: Normal -->
+              <rect x="16" y="74" width="34" height="122" rx="6" fill="url(#s9_epi)" filter="url(#s9_sh)"></rect>
+              <rect x="54" y="74" width="34" height="122" rx="6" fill="url(#s9_epi)" filter="url(#s9_sh)"></rect>
+              <rect x="92" y="74" width="34" height="122" rx="6" fill="url(#s9_epi)" filter="url(#s9_sh)"></rect>
+              <circle cx="33" cy="166" r="10" fill="#1e3a8a"></circle><circle cx="71" cy="166" r="10" fill="#1e3a8a"></circle><circle cx="109" cy="166" r="10" fill="#1e3a8a"></circle>
+              <line x1="48" y1="92" x2="56" y2="92" stroke="#f97316" stroke-width="4"></line><line x1="86" y1="92" x2="94" y2="92" stroke="#f97316" stroke-width="4"></line>
+              <text x="71" y="222" text-anchor="middle" fill="#cbd5e1" font-family="Inter,sans-serif" font-size="10" font-weight="800">1. Normal</text>
+              <text x="71" y="236" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="8.5">Junctions &amp; Microvilli</text>
+              <!-- Panel 2: Execution -->
+              <rect x="154" y="74" width="34" height="122" rx="6" fill="url(#s9_epi)"></rect>
+              <ellipse cx="210" cy="148" rx="18" ry="42" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.5" filter="url(#s9_sh)"></ellipse>
+              <path d="M202 152 A10 10 0 1 0 218 152" fill="#1e1b4b"></path>
+              <rect x="232" y="74" width="34" height="122" rx="6" fill="url(#s9_epi)"></rect>
+              <text x="210" y="222" text-anchor="middle" fill="#fda4af" font-family="Inter,sans-serif" font-size="10" font-weight="800">2. Execution</text>
+              <text x="210" y="236" text-anchor="middle" fill="#fecdd3" font-family="Inter,sans-serif" font-size="8.5">Shrinks, loses junctions</text>
+              <!-- Panel 3: Phagocytic -->
+              <rect x="294" y="74" width="36" height="122" rx="6" fill="url(#s9_epi)"></rect>
+              <rect x="366" y="74" width="36" height="122" rx="6" fill="url(#s9_epi)"></rect>
+              <circle cx="348" cy="110" r="10" fill="#f43f5e" stroke="#fecdd3"></circle>
+              <circle cx="348" cy="155" r="11" fill="#f43f5e" stroke="#fecdd3"></circle>
+              <circle cx="322" cy="136" r="9" fill="#fb7185" stroke="#fff"></circle>
+              <text x="348" y="222" text-anchor="middle" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="10" font-weight="800">3. Phagocytosis</text>
+              <text x="348" y="236" text-anchor="middle" fill="#a7f3d0" font-family="Inter,sans-serif" font-size="8.5">Ingested by adjacent cells</text>
+            </svg>
+            <div class="svg-caption">المراحل الثلاث للـ Apoptosis: الطبيعية، التنفيذ (Execution)، والبلعمة (Phagocytic)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 9 -->
+      <article class="slide-card">
+        <div class="slide-card-header">
+          <div class="slide-title">
+            <span class="slide-num">CARD 09</span>
+            الالتهام الذاتي (<span class="en">Autophagy</span>)
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="slide-text">
+            <ul>
+              <li><strong>التعريف:</strong> يقصد بيه الهضم الليسوسومي لمكونات الخلية نفسها (<span class="en">lysosomal digestion of the cell's own components</span>).</li>
+              <li><strong>الوظيفة (<span class="en">Survival Mechanism</span>):</strong> يُعتقد إنه <strong>آلية بقاء (<span class="en">survival mechanism</span>)</strong> بوقت نقص الغذاء (<span class="en">nutrient deprivation</span>)، بحيث الخلية الجائعة تعيش عن طريق أكل محتوياتها (<span class="en">starved cell lives by eating its own contents</span>).</li>
+              <li><strong>الآلية الدقيقة:</strong> بالبداية تنحجز العضيات الداخلية وأجزاء من السيتوسول داخل فجوة التهام ذاتي (<span class="en">autophagic vacuole</span>) تتكون من <strong>مناطق خالية من الرايبوسومات بالشبكة الإندوبلازمية الخشنة (<span class="en">ribosome-free regions of the rough ER — RER</span>)</strong>، وبعدين تندمج وية الـ <span class="en">Lysosome</span> للهضم.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان قوية:</span>
+              منين تتكون الـ <span class="en">Autophagic vacuole</span>؟ الجواب الدقيق: من <strong><span class="en">Ribosome-free regions of the Rough ER (RER)</span></strong> (انتبه مو <span class="en">Smooth ER</span> ولا <span class="en">Plasma membrane</span>!).
+            </div>
+          </div>
+          <div class="svg-box">
+            <!-- SVG 10: 3D Autophagy Survival Mechanism -->
+            <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Autophagy Mechanism">
+              <defs>
+                <radialGradient id="s10_lyso" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#f472b6"></stop><stop offset="100%" stop-color="#9d174d"></stop></radialGradient>
+                <radialGradient id="s10_vac" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#065f46" stop-opacity="0.8"></stop></radialGradient>
+                <filter id="s10_sh"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"></feDropShadow></filter>
+              </defs>
+              <rect width="420" height="290" rx="14" fill="#0f172a"></rect>
+              <text x="18" y="26" fill="#34d399" font-family="Inter,sans-serif" font-size="11.5" font-weight="800">AUTOPHAGY (SURVIVAL IN STARVATION)</text>
+              <!-- Ribosome-free RER wrapping -->
+              <path d="M54 115 C32 145 44 195 85 198 C122 200 142 172 132 142" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"></path>
+              <ellipse cx="90" cy="154" rx="20" ry="11" fill="#fb923c" stroke="#fed7aa"></ellipse>
+              <text x="86" y="226" text-anchor="middle" fill="#6ee7b7" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Ribosome-free RER</text>
+              <text x="86" y="239" text-anchor="middle" fill="#94a3b8" font-family="Inter,sans-serif" font-size="8.5">sequesters organelle</text>
+              <!-- Arrow 1 -->
+              <path d="M148 154 L176 154" stroke="#94a3b8" stroke-width="2.5"></path>
+              <polygon points="176,149 186,154 176,159" fill="#94a3b8"></polygon>
+              <!-- Autophagic Vacuole -->
+              <circle cx="228" cy="154" r="36" fill="url(#s10_vac)" stroke="#6ee7b7" stroke-width="2.5" filter="url(#s10_sh)"></circle>
+              <ellipse cx="228" cy="154" rx="18" ry="10" fill="#fb923c"></ellipse>
+              <text x="228" y="216" text-anchor="middle" fill="#a7f3d0" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Autophagic Vacuole</text>
+              <!-- Lysosome fusing -->
+              <circle cx="348" cy="154" r="32" fill="url(#s10_lyso)" stroke="#fbcfe8" stroke-width="2" filter="url(#s10_sh)"></circle>
+              <circle cx="338" cy="142" r="8" fill="#fff" opacity="0.25"></circle>
+              <text x="348" y="158" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="10" font-weight="800">Lysosome</text>
+              <path d="M270 154 L306 154" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4,2"></path>
+              <text x="348" y="216" text-anchor="middle" fill="#fbcfe8" font-family="Inter,sans-serif" font-size="9.5" font-weight="800">Lysosomal Digestion</text>
+            </svg>
+            <div class="svg-caption">آلية الـ Autophagy: احتواء العضيات بواسطة RER خالٍ من الرايبوسومات ثم الهضم بالليسوسوم</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================
+         SECTION 2: HIGH-YIELD SUMMARY & TABLES
+         ========================================= -->
+    <section id="sec-summary" class="app-section">
+      <div class="section-heading">
+        <h2>📊 القسم الثاني: الزبدة والمقارنات والأرقام الذهبية</h2>
+      </div>
+
+      <!-- Golden Numbers Grid -->
+      <div class="golden-grid">
+        <div class="golden-card">
+          <div class="golden-num">2–4x Normal</div>
+          <div class="golden-desc">وزن الكبد بحالة <span class="en">Extreme Fatty Change</span> (يصير <span class="en">bright yellow &amp; soft</span>).</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">8 Causes</div>
+          <div class="golden-desc">أسباب إصابة الخلية: <span class="en">O-C-I-I G-N-P-A</span>.</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">7 Types</div>
+          <div class="golden-desc">أنواع الـ <span class="en">Reversible Degeneration</span> بشجرة الباثولوجي.</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">2 Main</div>
+          <div class="golden-desc">أهم مظهرين للـ <span class="en">Reversible Injury</span>: التورم الخلوي والتغير الدهني.</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">1 Unpaired e⁻</div>
+          <div class="golden-desc">تعريف <span class="en">Free Radicals</span> (إلكترون منفرد بالمدار الخارجي).</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">1 Amino Acid</div>
+          <div class="golden-desc">تبديل حامض أميني واحد بـ <span class="en">HbS</span> يسبب <span class="en">Sickle cell anemia</span>.</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">3 Phases</div>
+          <div class="golden-desc">مراحل الـ <span class="en">Apoptosis</span> بالطلائية: طبيعية ← تنفيذ ← بلعمة.</div>
+        </div>
+        <div class="golden-card">
+          <div class="golden-num">Ribosome-free RER</div>
+          <div class="golden-desc">مصدر فجوة الـ <span class="en">Autophagic vacuole</span> بوقت الجوع.</div>
+        </div>
+      </div>
+
+      <!-- Table 1: Hypoxia vs Ischemia -->
+      <div class="table-wrap">
+        <div class="table-title">جدول 1: مقارنة بين <span class="en">Hypoxia</span> و <span class="en">Ischemia</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th><span class="en">Hypoxia</span></th>
+              <th><span class="en">Ischemia</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>التعريف</strong></td>
+              <td>نقص الأوكسجين (<span class="en">Oxygen deficiency</span>) يعطل التنفس الهوائي.</td>
+              <td>نقص تدفق الدم (<span class="en">Insufficient blood flow</span>) للعضو أو النسيج.</td>
+            </tr>
+            <tr>
+              <td><strong>الأسباب</strong></td>
+              <td><span class="en">Ischemia</span>، ضعف الأكسجة (<span class="en">Pneumonia</span>)، أو نقص حمل <span class="en">O2</span> (<span class="en">Anemia, CO poisoning</span>).</td>
+              <td>انسداد شرياني (<span class="en">Impeded arterial flow</span>) أو ضعف تصريف وريدي (<span class="en">Reduced venous drainage</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>العلاقة بينهما</strong></td>
+              <td>نتيجة لنقص التروية أو نقص الأوكسجين بالدم.</td>
+              <td><strong>أشيع سبب للـ <span class="en">Hypoxia</span></strong> (<span class="en">Most common cause of hypoxia</span>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table 2: Cellular Swelling vs Fatty Change -->
+      <div class="table-wrap">
+        <div class="table-title">جدول 2: مقارنة بين <span class="en">Cellular Swelling</span> و <span class="en">Fatty Change</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th><span class="en">Cellular Swelling (Hydropic)</span></th>
+              <th><span class="en">Fatty Change (Steatosis)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الآلية / السبب</strong></td>
+              <td>فشل مضخات الأيونات المعتمدة على الطاقة (<span class="en">ion pumps</span>).</td>
+              <td>إصابة <span class="en">hypoxic</span> أو <span class="en">toxic</span> أو <span class="en">metabolic</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>الخلايا المستهدفة</strong></td>
+              <td>تقريباً كل أنواع الخلايا (أول مظهر للإصابة).</td>
+              <td>خلايا أيض الدهون: <span class="en">Hepatocytes</span> و <span class="en">Myocardial cells</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>محتوى الفجوات مجهرياً</strong></td>
+              <td>أجزاء متوسعة ومقطوعة من الـ <span class="en">ER</span> (<span class="en">clear vacuoles</span>).</td>
+              <td>فجوات دهنية صغيرة أو كبيرة (<span class="en">lipid vacuoles</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>الشكل العياني (<span class="en">Gross</span>)</strong></td>
+              <td><span class="en">Pallor</span> + <span class="en">Increased turgor</span> + <span class="en">Increase in weight</span>.</td>
+              <td>كبد كبير، أصفر فاقع (<span class="en">bright yellow</span>)، طري (<span class="en">soft</span>)، وزنه <strong>2–4x</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>القابلية للعكس</strong></td>
+              <td>قابلة للعكس (<span class="en">Reversible</span>).</td>
+              <td>قابلة للعكس (<span class="en">Reversible</span>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table 3: Apoptosis vs Autophagy -->
+      <div class="table-wrap">
+        <div class="table-title">جدول 3: مقارنة بين <span class="en">Apoptosis</span> و <span class="en">Autophagy</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th><span class="en">Apoptosis</span></th>
+              <th><span class="en">Autophagy</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الهدف الأساسي</strong></td>
+              <td>موت خلوي مبرمج (<span class="en">Regulated suicide program</span>) لتجنب السرطان وتنظيم حجم العضو.</td>
+              <td>آلية بقاء (<span class="en">Survival mechanism</span>) بوقت نقص الغذاء (<span class="en">nutrient deprivation</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>الآلية الرئيسية</strong></td>
+              <td>تفعيل إنزيمات تحلل <span class="en">DNA</span> (قطع <span class="en">nucleosome-sized</span>) وبروتيازات وتكوين <span class="en">apoptotic bodies</span>.</td>
+              <td>حجز العضيات داخل <span class="en">autophagic vacuole</span> (من <span class="en">ribosome-free RER</span>) وهضمها بالـ <span class="en">lysosome</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>النهاية</strong></td>
+              <td>ابتلاع الأجسام المبرمجة بواسطة الخلايا المجاورة (<span class="en">Phagocytosis</span>).</td>
+              <td>تعيش الخلية الجائعة على أكل مكوناتها.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table 4: Pathology Classification Tree -->
+      <div class="table-wrap">
+        <div class="table-title">جدول 4: شجرة تصنيف الباثولوجي الكاملة (سلايد 7)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>التصنيف الرئيسي</th>
+              <th>الأنواع الفرعية (<span class="en">Subtypes</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="en">Reversible (Degeneration)</span></strong></td>
+              <td>
+                1. <span class="en">Cellular Swelling</span> &nbsp;|&nbsp;
+                2. <span class="en">Fatty Change</span> &nbsp;|&nbsp;
+                3. <span class="en">Hyaline Change</span> &nbsp;|&nbsp;
+                4. <span class="en">Amyloid Change</span> &nbsp;|&nbsp;
+                5. <span class="en">Mucoid Change</span> &nbsp;|&nbsp;
+                6. <span class="en">Pathologic Pigmentation</span> &nbsp;|&nbsp;
+                7. <span class="en">Pathologic Calcification</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong><span class="en">Irreversible</span></strong></td>
+              <td><span class="en">Cell Death</span> (<span class="en">Necrosis</span> / <span class="en">Apoptosis</span>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Decision Algorithms -->
+      <div class="algo-grid">
+        <div class="algo-box">
+          <h3>مخطط قرار 1: مصير الخلية تحت الإجهاد</h3>
+          <div class="algo-step"><span class="en">Normal Cell (Homeostasis)</span></div>
+          <div class="algo-arrow">↓</div>
+          <div class="algo-branch">
+            <div class="algo-step">إجهاد معتدل ← <span class="en">Adaptation</span></div>
+            <div class="algo-step">مؤثر مؤذي / فشل التكيف ← <span class="en">Cell Injury</span></div>
+          </div>
+          <div class="algo-arrow">↓</div>
+          <div class="algo-branch">
+            <div class="algo-step">انشال المؤثر ← <span class="en">Reversible</span> (عودة للطبيعي)</div>
+            <div class="algo-step">استمر الضرر ← <span class="en">Point of Irreversibility</span> ← <span class="en">Necrosis</span></div>
+          </div>
+        </div>
+
+        <div class="algo-box">
+          <h3>مخطط قرار 2: التعامل مع تلف الـ DNA</h3>
+          <div class="algo-step">تلف الـ <span class="en">DNA</span> (<span class="en">Radiation, Anticancer drugs, Hypoxia, Free radicals</span>)</div>
+          <div class="algo-arrow">↓</div>
+          <div class="algo-branch">
+            <div class="algo-step" style="border-color: var(--accent-emerald);">نجح الإصلاح ← بقاء الخلية سليمة</div>
+            <div class="algo-step" style="border-color: var(--accent-rose);">فشل الإصلاح ← <span class="en">Intrinsic Apoptosis</span> (لحماية الجسم من <span class="en">Malignant transformation</span>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 3: 24 INTERACTIVE FLASHCARDS
+         ========================================= -->
+    <section id="sec-flashcards" class="app-section">
+      <div class="section-heading">
+        <h2>🃏 القسم الثالث: بطاقات الحفظ التفاعلية (24 بطاقة)</h2>
+        <span id="fcMasteryStat" style="font-size:0.88rem; color:var(--accent-emerald); font-weight:800;">تم الحفظ: 0 / 24</span>
+      </div>
+
+      <div class="fc-controls">
+        <div class="filter-pills" id="fcFilters">
+          <button class="pill-btn active" data-cat="all">الكل (24)</button>
+          <button class="pill-btn" data-cat="causes">الأسباب والإجهاد</button>
+          <button class="pill-btn" data-cat="reversible">التورم والدهون</button>
+          <button class="pill-btn" data-cat="death">Apoptosis &amp; Autophagy</button>
+        </div>
+        <button class="btn btn-outline" id="fcShuffleBtn">🔀 خلط البطاقات</button>
+      </div>
+
+      <div class="fc-grid" id="fcGrid"></div>
+    </section>
+
+    <!-- =========================================
+         SECTION 4: 40-MCQ COMPREHENSIVE QUIZ
+         ========================================= -->
+    <section id="sec-quiz" class="app-section">
+      <div class="section-heading">
+        <h2>📝 القسم الرابع: الاختبار الشامل (40 سؤال MCQ)</h2>
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">أسلوب امتحانات الكلية + ترجمة فورية + شرح بالعراقي</span>
+      </div>
+
+      <div class="quiz-dashboard">
+        <div class="quiz-top-row">
+          <div class="quiz-stats">
+            <span class="score-badge" id="quizScoreText">الدرجة: 0 / 40</span>
+            <span id="quizAnsweredText" style="color:var(--text-secondary);">المُجاب عليها: 0 / 40</span>
+          </div>
+          <div class="quiz-btns">
+            <button class="btn btn-outline" id="showAllQBtn">📋 عرض الكل (40)</button>
+            <button class="btn btn-outline" id="reviewWrongBtn">❌ مراجعة الأخطاء فقط</button>
+            <button class="btn btn-outline" id="resetQuizBtn">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="repo-badge">📚 مستودع الملخصات</span>
+      <div class="footer-dua">علي السجاد
+والله ولي التوفيق .. نسألكم الدعاء</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- =========================================
+       INTERACTIVE JAVASCRIPT
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------
+         TOAST HELPER (No alert/confirm)
+         ----------------------------------------- */
+      function showToast(msg) {
+        const t = document.getElementById('toastBox');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      /* -----------------------------------------
+         THEME TOGGLE (Dark Default)
+         ----------------------------------------- */
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function updateThemeBtn() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+      }
+      themeBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+        updateThemeBtn();
+      });
+      updateThemeBtn();
+
+      /* -----------------------------------------
+         NAVIGATION TABS
+         ----------------------------------------- */
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const sections = document.querySelectorAll('.app-section');
+      navTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          navTabs.forEach(t => t.classList.remove('active'));
+          sections.forEach(s => s.classList.remove('active'));
+          tab.classList.add('active');
+          const target = document.getElementById(tab.dataset.target);
+          if (target) target.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* -----------------------------------------
+         STANDALONE HTML DOWNLOAD (p1.html)
+         ----------------------------------------- */
+      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          clone.setAttribute('data-theme', 'dark');
+          // Reset dynamic containers so downloaded file initializes cleanly
+          const fcGridClone = clone.querySelector('#fcGrid');
+          if (fcGridClone) fcGridClone.innerHTML = '';
+          const quizClone = clone.querySelector('#quizContainer');
+          if (quizClone) quizClone.innerHTML = '';
+          const toastClone = clone.querySelector('#toastBox');
+          if (toastClone) { toastClone.classList.remove('show'); toastClone.textContent = ''; }
+          const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'p1.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('✅ تم تحميل الملف المستقل p1.html بنجاح!');
+        } catch (err) {
+          showToast('⚠️ تعذر التحميل المباشر في هذا المتصفح.');
+        }
+      });
+
+      /* -----------------------------------------
+         SECTION 3: 24 FLASHCARDS DATA & LOGIC
+         ----------------------------------------- */
+      const flashcardsData = [
+        { id: 1, cat: 'causes', tag: 'مقدمة', term: 'Cell Injury', ar: 'متى تحدث إصابة الخلية؟', ans: 'تصير لمن الخلية تنضغط بشدة لدرجة تفقد القدرة على التكيف (inability to adapt)، أو تتعرض لمؤثر مؤذي بطبيعته أو خلل داخلي.' },
+        { id: 2, cat: 'causes', tag: 'أسباب', term: 'Hypoxia vs Ischemia', ar: 'الفرق بين نقص الأوكسجين ونقص التروية', ans: 'Hypoxia هي نقص الأوكسجين اللي يعطل التنفس الهوائي. Ischemia هي نقص تدفق الدم (انسداد شرياني أو ضعف تصريف وريدي) وهي أشيع سبب للـ Hypoxia.' },
+        { id: 3, cat: 'causes', tag: 'أسباب', term: 'Non-ischemic Causes of Hypoxia', ar: 'أسباب نقص الأوكسجين غير الإقفارية', ans: 'ضعف أكسجة الدم مثل الـ Pneumonia، أو نقص قدرة الدم على حمل الأوكسجين مثل Blood loss anemia والتسمم بـ CO.' },
+        { id: 4, cat: 'causes', tag: 'لوفة امتحان', term: 'Innocuous Chemical Agents', ar: 'مواد بريئة قد تقتل الخلية!', ans: 'حتى الـ Glucose والـ Salt بتراكيز عالية تخرب التوازن الأزموزي وتقتل الخلية، والـ Oxygen بضغط جزئي عالٍ يصير سام!' },
+        { id: 5, cat: 'causes', tag: 'أسباب', term: 'Mechanism of Poisons', ar: 'كيف تسبب السموم ضرراً خلوياً؟', ans: 'عن طريق تغيير نفاذية الغشاء البلازمي (membrane permeability)، أو التوازن الأزموزي، أو تخريب إنزيم/عامل مساعد (enzyme/cofactor).' },
+        { id: 6, cat: 'causes', tag: 'أسباب', term: 'Infectious Agents Range', ar: 'نطاق العوامل المعدية', ans: 'من الفيروسات المجهرية (submicroscopic viruses) إلى الديدان الشريطية بطول متر (tapeworms)، وبينها rickettsiae, bacteria, fungi, protozoans.' },
+        { id: 7, cat: 'causes', tag: 'أسباب', term: 'Genetic Defects Examples', ar: 'أمثلة العيوب الوراثية بالملزمة', ans: 'التشوهات الخلقية بـ Down syndrome، وتبديل حامض أميني واحد بالـ Hemoglobin S اللي يسبب Sickle cell anemia.' },
+        { id: 8, cat: 'causes', tag: 'أسباب', term: 'Nutritional Excesses', ar: 'أضرار زيادة التغذية', ans: 'السمنة (Obesity) تزيد خطر Type 2 DM، والدهون الحيوانية تسبب Atherosclerosis وتزيد خطر أمراض منها السرطان (Cancer).' },
+        { id: 9, cat: 'causes', tag: 'أسباب', term: 'Physical Agents', ar: 'العوامل الفيزيائية الخمسة', ans: 'Trauma، درجات الحرارة القصوى، الإشعاع (Radiation)، الصعقة الكهربائية، والتغير المفاجئ بالضغط الجوي.' },
+        { id: 10, cat: 'causes', tag: 'أسباب', term: 'Cellular Senescence (Aging)', ar: 'تأثير الشيخوخة على الخلية', ans: 'تضعف قدرات التكاثر والإصلاح (replicative & repair abilities)، فتقل استجابة الخلية للضرر وتنتهي بالموت.' },
+        { id: 11, cat: 'causes', tag: 'إجهاد تأكسدي', term: 'Free Radicals & Nitric Oxide (NO)', ar: 'الجذور الحرة وأوكسيد النيتريك', ans: 'مركبات بيها إلكترون واحد منفرد (single unpaired electron) بالمدار الخارجي. الـ NO يشتغل كـ free radical أو يتحول إلى reactive nitrite species.' },
+        { id: 12, cat: 'reversible', tag: 'تصنيف', term: '7 Reversible Degenerations', ar: 'أنواع التنكس السبعة القابلة للعكس', ans: 'Cellular Swelling, Fatty Change, Hyaline, Amyloid, Mucoid, Pathologic Pigmentation, Pathologic Calcification.' },
+        { id: 13, cat: 'reversible', tag: 'تورم خلوي', term: 'Cellular Swelling Mechanism', ar: 'آلية التورم الخلوي', ans: 'فشل مضخات الأيونات المعتمدة على الطاقة (energy-dependent ion pumps) بالغشاء البلازمي ← فقدان توازن الأيونات والسوائل ← دخول المي.' },
+        { id: 14, cat: 'reversible', tag: 'تورم خلوي', term: 'Gross Features of Cellular Swelling', ar: 'صفات العضو المتورم عيانياً', ans: 'ثلاث علامات: شحوب (Pallor)، زيادة الامتلاء والتوتر (Increased turgor)، وزيادة الوزن (Increase in weight).' },
+        { id: 15, cat: 'reversible', tag: 'لوفة امتحان', term: 'Hydropic / Vacuolar Degeneration', ar: 'ما هي الفجوات الصافية بالتورم الخلوي؟', ans: 'هي أجزاء متوسعة ومقطوعة من الشبكة الإندوبلازمية (distended & pinched-off segments of ER) — انتبه مو دهون!' },
+        { id: 16, cat: 'reversible', tag: 'مجهر إلكتروني', term: 'Ultrastructural Reversible Changes', ar: 'التغيرات الدقيقة بالمجهر الإلكتروني', ans: 'فقاعات سطحية (Surface blebs)، مايتوكوندريا مع small amorphous densities، ترسب Calcium salts، وتوسع الـ ER.' },
+        { id: 17, cat: 'reversible', tag: 'كلية', term: 'Early Ischemic Kidney Tubules (B)', ar: 'تغيرات أنيبيبات الكلية بالإصابة المبكرة', ans: 'ظهور surface blebs، زيادة صبغة الأيوزين بالسيتوبلازم (increased eosinophilia)، وتورم بعض الخلايا.' },
+        { id: 18, cat: 'reversible', tag: 'تغير دهني', term: 'Fatty Change Target Cells', ar: 'أهم الخلايا المصابة بالتغير الدهني', ans: 'الخلايا المعتمدة على أيض الدهون: خلايا الكبد (Hepatocytes) وخلايا عضلة القلب (Myocardial cells)، وهو قابل للعكس.' },
+        { id: 19, cat: 'reversible', tag: 'رقم ذهبي', term: 'Extreme Fatty Liver Gross', ar: 'شكل ووزن الكبد بالتغير الدهني الشديد', ans: 'يوصل وزنه 2 إلى 4 أضعاف الطبيعي (2–4x normal) ويتحول لعضو أصفر فاقع وطري (bright yellow, soft organ).' },
+        { id: 20, cat: 'death', tag: 'موت مبرمج', term: 'Apoptosis Definition', ar: 'تعريف الموت الخلوي المبرمج', ans: 'برنامج انتحار منظم بدقة تفعل بيه الخلية إنزيمات تحلل الـ nuclear DNA والبروتينات النووية والسيتوبلازمية.' },
+        { id: 21, cat: 'death', tag: 'موت مبرمج', term: 'DNA Damage Triggers of Apoptosis', ar: 'محفزات تلف الـ DNA للـ Apoptosis', ans: 'Radiation، أدوية السرطان (cytotoxic anticancer drugs)، الحرارة القصوى، والـ Hypoxia؛ تفعل المسار الداخلي لمنع السرطان.' },
+        { id: 22, cat: 'death', tag: 'مورفولوجي', term: 'Apoptotic Cell in H&E & Molecular', ar: 'شكل خلية الـ Apoptosis والـ DNA', ans: 'كتلة دائرية/بيضوية شديدة الوردية (intensely eosinophilic)، تكثف كروماتين و karyorrhexis، وتقطع الـ DNA لقطع nucleosome-sized.' },
+        { id: 23, cat: 'death', tag: 'مراحل', term: 'Execution & Phagocytic Phases', ar: 'مرحلتي التنفيذ والبلعمة بالـ Apoptosis', ans: 'بالتنفيذ: البروتيازات تفقد الخلية الزغيبات والروابط وتنكمش. بالبلعمة: الخلايا المجاورة تبتلع الـ apoptotic bodies.' },
+        { id: 24, cat: 'death', tag: 'لوفة امتحان', term: 'Autophagy & Autophagic Vacuole', ar: 'الالتهام الذاتي ومنشأ فجوته', ans: 'آلية بقاء (survival mechanism) بوقت الجوع لهضم مكونات الخلية بالليسوسوم؛ وفجوته تتكون من ribosome-free regions of Rough ER (RER).' }
+      ];
+
+      let currentFcList = [...flashcardsData];
+      let currentFcCat = 'all';
+      const masterySet = new Set();
+
+      function renderFlashcards() {
+        const grid = document.getElementById('fcGrid');
+        grid.innerHTML = '';
+        const filtered = currentFcCat === 'all' ? currentFcList : currentFcList.filter(c => c.cat === currentFcCat);
+        filtered.forEach(item => {
+          const isKnown = masterySet.has(item.id);
+          const scene = document.createElement('div');
+          scene.className = 'fc-scene';
+          scene.innerHTML = `
+            <div class="fc-card">
+              <div class="fc-face fc-front">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="fc-tag">${item.tag}</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:${isKnown ? 'var(--accent-emerald)' : 'var(--text-muted)'}">${isKnown ? '✅ محفوظة' : '#' + item.id}</span>
+                </div>
+                <div>
+                  <div class="fc-term">${item.term}</div>
+                  <div class="fc-ar-sub">${item.ar}</div>
+                </div>
+                <div class="fc-hint">👆 اضغط للقلب ورؤية الجواب</div>
+              </div>
+              <div class="fc-face fc-back">
+                <span class="fc-tag" style="background:var(--accent-emerald-soft);color:var(--accent-emerald);">الجواب بالعراقي</span>
+                <div class="fc-answer">${item.ans}</div>
+                <div class="fc-actions">
+                  <button class="fc-mini-btn known" data-id="${item.id}" data-act="known">✅ تم الحفظ</button>
+                  <button class="fc-mini-btn review" data-id="${item.id}" data-act="review">🔁 مراجعة</button>
+                </div>
+              </div>
+            </div>
+          `;
+          const cardEl = scene.querySelector('.fc-card');
+          scene.addEventListener('click', (e) => {
+            if (e.target.closest('.fc-mini-btn')) {
+              e.stopPropagation();
+              const btn = e.target.closest('.fc-mini-btn');
+              const id = Number(btn.dataset.id);
+              if (btn.dataset.act === 'known') masterySet.add(id);
+              else masterySet.delete(id);
+              document.getElementById('fcMasteryStat').textContent = `تم الحفظ: ${masterySet.size} / ${flashcardsData.length}`;
+              renderFlashcards();
+              return;
+            }
+            cardEl.classList.toggle('flipped');
+          });
+          grid.appendChild(scene);
+        });
+      }
+
+      document.getElementById('fcFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        document.querySelectorAll('#fcFilters .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFcCat = btn.dataset.cat;
+        renderFlashcards();
+      });
+
+      document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+        for (let i = currentFcList.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentFcList[i], currentFcList[j]] = [currentFcList[j], currentFcList[i]];
+        }
+        renderFlashcards();
+        showToast('🔀 تم خلط البطاقات!');
+      });
+
+      renderFlashcards();
+
+      /* -----------------------------------------
+         SECTION 4: EXACTLY 40 ACADEMIC MCQs
+         ----------------------------------------- */
+      const quizData = [
+        {
+          q: "1. According to the stages of cellular response to stress, cell injury occurs when:",
+          tr: "1. حسب مراحل استجابة الخلية للإجهاد، متى تحدث إصابة الخلية (Cell Injury)؟",
+          opts: ["Cells successfully adapt to increased demand", "Cells are stressed so severely they can no longer adapt, or are exposed to inherently damaging agents", "Cells maintain normal homeostasis", "Cells undergo physiologic hypertrophy only"],
+          trOpts: ["عندما تتكيف الخلايا بنجاح مع الزيادة بالطلب", "عندما تُجهَد الخلايا بشدة فلا تعود قادرة على التكيف، أو تتعرض لعوامل مؤذية بطبيعتها", "عندما تحافظ الخلايا على التوازن الطبيعي", "عندما تخضع الخلايا لتضخم فسيولوجي فقط"],
+          ans: 1,
+          exp: "إصابة الخلية تصير لمن الخلية تنضغط بقوة وما تكدر تتكيف بعد (inability to adapt)، أو تتعرض لمؤثر مؤذي بطبيعته أو بيها خلل داخلي."
+        },
+        {
+          q: "2. In the cellular response pathway diagram, once a cell crosses the 'Point of irreversibility' from reversible cell injury, it progresses to:",
+          tr: "2. في مخطط استجابة الخلية، بمجرد أن تعبر الخلية 'نقطة اللاعودة' من الإصابة القابلة للعكس، فإنها تتقدم إلى:",
+          opts: ["Adaptation", "Homeostasis", "Necrosis", "Autophagy"],
+          trOpts: ["التكيف", "التوازن الطبيعي", "النخر (Necrosis)", "الالتهام الذاتي"],
+          ans: 2,
+          exp: "بالمخطط، الـ Reversible Cell Injury لمن تعبر خط الـ Point of irreversibility تتحول إلى Necrosis."
+        },
+        {
+          q: "3. Which of the following pathways can arise DIRECTLY from Cell Injury without necessarily passing through Reversible Cell Injury?",
+          tr: "3. أي من المسارات التالية يمكن أن ينشأ مباشرة من إصابة الخلية دون المرور بالضرورة بمرحلة الإصابة القابلة للعكس؟",
+          opts: ["Apoptosis and Subcellular alterations", "Homeostasis only", "Physiologic adaptation", "Hypertrophy"],
+          trOpts: ["الموت المبرمج والتغيرات تحت الخلوية", "التوازن الطبيعي فقط", "التكيف الفسيولوجي", "التضخم"],
+          ans: 0,
+          exp: "لوفة امتحان! بالمخطط، الـ Cell Injury تتفرع لثلاث مسارات: Reversible injury، و Subcellular alterations، و Apoptosis مباشرة."
+        },
+        {
+          q: "4. Different injurious stimuli cause cell injury by affecting:",
+          tr: "4. تسبب المؤثرات المؤذية المختلفة إصابة الخلية عن طريق التأثير على:",
+          opts: ["Only the plasma membrane", "Many metabolic pathways and cellular organelles", "Only nuclear DNA", "Only extracellular matrix"],
+          trOpts: ["الغشاء البلازمي فقط", "العديد من المسارات الأيضية والعضيات الخلوية", "الـ DNA النووي فقط", "المادة خارج الخلوية فقط"],
+          ans: 1,
+          exp: "المؤثرات المؤذية المختلفة تضرب هواي مسارات أيضية (metabolic pathways) وعضيات خلوية (cellular organelles)."
+        },
+        {
+          q: "5. What is the MOST COMMON cause of hypoxia?",
+          tr: "5. ما هو السبب الأكثر شيوعاً لنقص الأوكسجين (Hypoxia)؟",
+          opts: ["Carbon monoxide poisoning", "Pneumonia", "Ischemia", "Blood loss anemia"],
+          trOpts: ["التسمم بأول أوكسيد الكاربون", "ذات الرئة", "نقص التروية (Ischemia)", "فقر الدم الناتج عن النزف"],
+          ans: 2,
+          exp: "احفظها قاعدة ذهبية: الـ Ischemia (نقص تدفق الدم) هي أشيع سبب للـ Hypoxia."
+        },
+        {
+          q: "6. Ischemia is defined as a loss of blood supply in a tissue due to:",
+          tr: "6. يُعرَّف نقص التروية (Ischemia) بأنه فقدان إمداد الدم للنسيج بسبب:",
+          opts: ["Impeded arterial flow or reduced venous drainage", "Increased oxygen partial pressure", "Excessive glucose concentration", "Autoimmune destruction of RBCs only"],
+          trOpts: ["إعاقة التدفق الشرياني أو ضعف التصريف الوريدي", "زيادة الضغط الجزئي للأوكسجين", "زيادة تركيز الكلوكوز", "تدمير مناعي لكريات الدم الحمراء فقط"],
+          ans: 0,
+          exp: "الـ Ischemia تصير بسبب انسداد/إعاقة الشريان (impeded arterial flow) أو ضعف التصريف الوريدي (reduced venous drainage)."
+        },
+        {
+          q: "7. Hypoxia directly interferes with which essential cellular process?",
+          tr: "7. يتعارض نقص الأوكسجين (Hypoxia) بشكل مباشر مع أي عملية خلوية أساسية؟",
+          opts: ["Protein glycosylation", "Aerobic oxidative respiration", "DNA replication in G0", "Passive diffusion of water"],
+          trOpts: ["إضافة السكر للبروتينات", "التنفس التأكسدي الهوائي", "تضاعف الـ DNA", "الانتشار البسيط للماء"],
+          ans: 1,
+          exp: "الـ Hypoxia تعطل التنفس الهوائي (aerobic oxidative respiration) وبالتالي يقل إنتاج الطاقة ATP."
+        },
+        {
+          q: "8. A patient with severe pneumonia develops cellular hypoxia primarily due to:",
+          tr: "8. مريض مصاب بذات الرئة الشديدة (Pneumonia) يُصاب بنقص الأوكسجين الخلوي أساساً بسبب:",
+          opts: ["Impeded arterial flow", "Inadequate oxygenation of the blood", "Single amino acid substitution in HbS", "Osmotic derangement"],
+          trOpts: ["إعاقة التدفق الشرياني", "عدم كفاية أكسجة الدم", "تبديل حامض أميني واحد في HbS", "اضطراب أزموزي"],
+          ans: 1,
+          exp: "الـ Pneumonia تسبب ضعف أكسجة الدم (inadequate oxygenation of the blood)، بينما فقر الدم و CO يقللون قدرة الدم على حمل الأوكسجين."
+        },
+        {
+          q: "9. Carbon monoxide (CO) poisoning and blood loss anemia cause hypoxia by:",
+          tr: "9. يسبب التسمم بأول أوكسيد الكاربون (CO) وفقر الدم النزفي نقص الأوكسجين عن طريق:",
+          opts: ["Reducing the oxygen-carrying capacity of the blood", "Blocking venous drainage", "Causing high partial pressure of oxygen", "Triggering autoimmune reactions"],
+          trOpts: ["تقليل قدرة الدم على حمل الأوكسجين", "انسداد التصريف الوريدي", "التسبب بضغط جزئي عالٍ للأوكسجين", "تحفيز تفاعلات مناعية ذاتية"],
+          ans: 0,
+          exp: "فقر الدم النزفي و CO يقللون قدرة الدم على حمل الأوكسجين (reduction in oxygen-carrying capacity of blood)."
+        },
+        {
+          q: "10. Even innocuous substances like glucose or salt can cause cell injury or death if sufficiently concentrated by:",
+          tr: "10. حتى المواد البريئة مثل الكلوكوز أو الملح يمكن أن تسبب إصابة الخلية أو موتها إذا كانت مركزة كفاية، وذلك عبر:",
+          opts: ["Activating caspases directly", "Deranging the osmotic environment", "Causing sickle cell anemia", "Blocking microvilli synthesis"],
+          trOpts: ["تفعيل الكاسبيز مباشرة", "تخريب البيئة الأزموزية", "التسبب بفقر الدم المنجلي", "منع تصنيع الزغيبات"],
+          ans: 1,
+          exp: "الكلوكوز والملح بتراكيز عالية يخربون التوازن الأزموزي (derange the osmotic environment) فيؤذون الخلية."
+        },
+        {
+          q: "11. Which statement about Oxygen as a chemical agent is TRUE?",
+          tr: "11. أي عبارة حول الأوكسجين كعامل كيميائي صحيحة؟",
+          opts: ["Oxygen is never toxic at any concentration", "Oxygen at sufficiently high partial pressures is toxic to cells", "Oxygen only causes injury in pneumonia", "Oxygen prevents all free radical formation"],
+          trOpts: ["الأوكسجين غير سام أبداً بأي تركيز", "الأوكسجين عند ضغوط جزئية عالية كفاية يكون ساماً للخلايا", "الأوكسجين يؤذي فقط في ذات الرئة", "الأوكسجين يمنع تكوين كل الجذور الحرة"],
+          ans: 1,
+          exp: "لوفة امتحان كلاسيكية! الأوكسجين بضغط جزئي عالٍ (sufficiently high partial pressures) يكون ساماً للخلايا."
+        },
+        {
+          q: "12. Poisons cause severe cellular damage through all of the following mechanisms EXCEPT:",
+          tr: "12. تسبب السموم ضرراً خلوياً شديداً عبر جميع الآليات التالية ما عدا:",
+          opts: ["Altering membrane permeability", "Altering osmotic homeostasis", "Altering the integrity of an enzyme or cofactor", "Increasing cellular replicative lifespan"],
+          trOpts: ["تغيير نفاذية الغشاء", "تغيير التوازن الأزموزي", "تخريب سلامة إنزيم أو عامل مساعد", "زيادة العمر التكاثري للخلية"],
+          ans: 3,
+          exp: "السموم تضرب نفاذية الغشاء، الأزموزية، أو الإنزيمات والعوامل المساعدة، وأكيد ما تزيد عمر الخلية."
+        },
+        {
+          q: "13. Which of the following is mentioned as a 'social stimulus' among potentially toxic environmental chemical agents?",
+          tr: "13. أي مما يلي ذُكر كـ 'محفز اجتماعي' (social stimulus) ضمن العوامل الكيميائية السامة بالبيئة؟",
+          opts: ["Asbestos", "Ethanol", "Insecticides", "Rickettsiae"],
+          trOpts: ["الأسبستوس", "الإيثانول (الكحول)", "المبيدات الحشرية", "الريكتسيا"],
+          ans: 1,
+          exp: "بالملزمة: العوامل البيئية تشمل air pollutants, insecticides, CO, asbestos, و social stimuli مثل Ethanol."
+        },
+        {
+          q: "14. Sickle cell anemia is an example of cell injury caused by a genetic defect involving:",
+          tr: "14. فقر الدم المنجلي مثال على إصابة خلوية بسبب عيب وراثي يتضمن:",
+          opts: ["Trisomy of chromosome 21", "Single amino acid substitution in Hemoglobin S", "Protein-calorie insufficiency", "Excessive animal fat intake"],
+          trOpts: ["تثلث الصبغي 21", "تبديل حامض أميني واحد في الهيموغلوبين S", "نقص البروتين والسعرات", "الإفراط بتناول الدهون الحيوانية"],
+          ans: 1,
+          exp: "الـ Sickle cell anemia سببها تبديل حامض أميني واحد (single amino acid substitution) بالـ Hemoglobin S."
+        },
+        {
+          q: "15. Regarding nutritional imbalances, diets rich in animal fat are strongly implicated in the development of:",
+          tr: "15. بخصوص الاختلالات الغذائية، ترتبط الأنظمة الغنية بالدهون الحيوانية بقوة بتطور:",
+          opts: ["Down syndrome", "Atherosclerosis and increased vulnerability to cancer", "Carbon monoxide poisoning", "Hydropic kidney degeneration only"],
+          trOpts: ["متلازمة داون", "تصلب الشرايين وزيادة العرضة للسرطان", "التسمم بـ CO", "التنكس المائي للكلية فقط"],
+          ans: 1,
+          exp: "الدهون الحيوانية تسبب Atherosclerosis وتزيد عرضة الجسم لأمراض منها Cancer، بينما السمنة ترفع خطر Type 2 DM."
+        },
+        {
+          q: "16. Cellular senescence (Aging) leads to cell death primarily by causing alterations in:",
+          tr: "16. تؤدي الشيخوخة الخلوية إلى موت الخلية أساساً عبر إحداث تغيرات في:",
+          opts: ["Replicative and repair abilities of cells and tissues", "Arterial blood flow exclusively", "Lipid vacuole formation in hepatocytes", "Microvilli density in RBCs"],
+          trOpts: ["قدرات التكاثر والإصلاح للخلايا والأنسجة", "تدفق الدم الشرياني حصراً", "تكوين الفجوات الدهنية بالكبد", "كثافة الزغيبات بكريات الدم الحمراء"],
+          ans: 0,
+          exp: "الشيخوخة (Cellular senescence) تضعف قدرات التكاثر والإصلاح (replicative and repair abilities) فتقل الاستجابة للضرر."
+        },
+        {
+          q: "17. Free radicals are defined chemically as species that possess:",
+          tr: "17. تُعرَّف الجذور الحرة كيميائياً بأنها مركبات تمتلك:",
+          opts: ["Two paired electrons in the inner orbit", "A single unpaired electron in an outer orbit", "No electrons in the outer shell", "Calcium salts in the nucleus"],
+          trOpts: ["إلكترونين مزدوجين بالمدار الداخلي", "إلكتروناً واحداً منفرداً غير مزدوج بالمدار الخارجي", "عدم وجود إلكترونات بالغلاف الخارجي", "أملاح كالسيوم بالنواة"],
+          ans: 1,
+          exp: "تعريف ثابت بالامتحان: الجذور الحرة عدها إلكترون واحد منفرد (single unpaired electron) بالمدار الخارجي."
+        },
+        {
+          q: "18. Nitric oxide (NO), normally synthesized by various cell types, contributes to oxidative stress because it can:",
+          tr: "18. يساهم أوكسيد النيتريك (NO) المُصنّع طبيعياً في الإجهاد التأكسدي لأنه يستطيع:",
+          opts: ["Act as a free radical or convert into highly reactive nitrite species", "Repair double-stranded DNA breaks", "Prevent lipid vacuole formation", "Block ion pumps directly via glucose"],
+          trOpts: ["العمل كجذر حر أو التحول إلى مركبات نيتريت شديدة التفاعل", "إصلاح كسور الـ DNA", "منع تكوين الفجوات الدهنية", "إغلاق مضخات الأيونات بالكلوكوز"],
+          ans: 0,
+          exp: "الـ Nitric oxide (NO) يشتغل كـ free radical أو يتحول إلى highly reactive nitrite species."
+        },
+        {
+          q: "19. Which of the following is NOT listed under 'Reversible (Degeneration)' in the lecture's Pathology classification tree?",
+          tr: "19. أي مما يلي غير مدرج تحت 'التنكس القابل للعكس' في شجرة تصنيف الباثولوجي بالمحاضرة؟",
+          opts: ["Hyaline change", "Amyloid change", "Mucoid change", "Cell Death"],
+          trOpts: ["التغير الزجاجي", "التغير النشواني", "التغير المخاطي", "موت الخلية"],
+          ans: 3,
+          exp: "الـ Cell Death مصنف تحت الـ Irreversible، بينما الـ 7 أنواع الباقية تحت الـ Reversible (Degeneration)."
+        },
+        {
+          q: "20. What are the TWO MAIN morphologic correlates of reversible cell injury?",
+          tr: "20. ما هما المظهران الشكليان الرئيسيان للإصابة الخلوية القابلة للعكس؟",
+          opts: ["Necrosis and Apoptosis", "Cellular swelling and Fatty change", "Autophagy and Karyorrhexis", "Amyloid change and Calcification"],
+          trOpts: ["النخر والموت المبرمج", "التورم الخلوي والتغير الدهني", "الالتهام الذاتي وتفتت النواة", "التغير النشواني والتكلس"],
+          ans: 1,
+          exp: "أهم مظهرين أساسيين للـ Reversible cell injury هما Cellular swelling و Fatty change."
+        },
+        {
+          q: "21. Which ultrastructural mitochondrial finding is illustrated on the cover of the Reversible Cell Injury lecture?",
+          tr: "21. أي علامة دقيقة بالمايتوكوندريا ظهرت في غلاف محاضرة الإصابة الخلوية القابلة للعكس؟",
+          opts: ["Complete mitochondrial rupture", "Mitochondria with small amorphous densities and calcium salts", "Absence of cristae with nuclear lysis", "Formation of autophagic vacuoles from outer membrane"],
+          trOpts: ["تمزق كامل للمايتوكوندريا", "مايتوكوندريا تحتوي على كثافات صغيرة غير منتظمة وأملاح كالسيوم", "غياب الأعراف مع تحلل النواة", "تكوين فجوات التهام ذاتي من الغشاء الخارجي"],
+          ans: 1,
+          exp: "بأول سلايد بالمحاضرة مذكور بوضوح: Mitochondria with small amorphous densities و Calcium salts."
+        },
+        {
+          q: "22. Cellular swelling is primarily the result of:",
+          tr: "22. ينتج التورم الخلوي (Cellular Swelling) بشكل أساسي عن:",
+          opts: ["Failure of energy-dependent ion pumps in the plasma membrane", "Excessive synthesis of triglycerides", "Activation of nuclear endonucleases", "Fusion of lysosomes with RER"],
+          trOpts: ["فشل مضخات الأيونات المعتمدة على الطاقة في الغشاء البلازمي", "التصنيع المفرط للدهون الثلاثية", "تفعيل إنزيمات تقطيع النواة", "اندماج الليسوسومات مع الـ RER"],
+          ans: 0,
+          exp: "فشل مضخات الأيونات المعتمدة على الطاقة (energy-dependent ion pumps) يخلي الخلية تفقد توازن الأيونات والسوائل فتتورم."
+        },
+        {
+          q: "23. Which morphologic change is considered the FIRST manifestation of almost all forms of injury to cells?",
+          tr: "23. أي تغير شكلي يُعتبر أول مظهر تقريباً لجميع أشكال إصابة الخلايا؟",
+          opts: ["Fatty change", "Cellular swelling", "Karyorrhexis", "Apoptotic body formation"],
+          trOpts: ["التغير الدهني", "التورم الخلوي", "تفتت النواة", "تكوين الأجسام المبرمجة"],
+          ans: 1,
+          exp: "التورم الخلوي (Cellular swelling) هو أول مظهر (first manifestation) لكل أشكال الإصابة تقريباً."
+        },
+        {
+          q: "24. When cellular swelling affects many cells in an organ, the gross appearance shows:",
+          tr: "24. عندما يصيب التورم الخلوي خلايا كثيرة في عضو، فإن المظهر العياني يُظهر:",
+          opts: ["Bright yellow color and decreased weight", "Pallor, increased turgor, and increase in weight", "Shrinkage and dark brown pigmentation", "Hard, calcified nodules"],
+          trOpts: ["لون أصفر فاقع ونقصان بالوزن", "شحوب، زيادة الامتلاء/التوتر، وزيادة بالوزن", "انكماش وتصبغ بني غامق", "عقد صلبة متكلسة"],
+          ans: 1,
+          exp: "ثلاثية الـ Gross بالـ Cellular swelling: شحوب (Pallor)، زيادة توتر (Increased turgor)، وزيادة بالوزن (Increase in weight)."
+        },
+        {
+          q: "25. Microscopically, the small clear cytoplasmic vacuoles seen in hydropic change (vacuolar degeneration) represent:",
+          tr: "25. مجهرياً، تمثل الفجوات السيتوبلازمية الصغيرة الصافية في التنكس المائي (Hydropic change):",
+          opts: ["Triglyceride lipid droplets", "Distended and pinched-off segments of the ER", "Apoptotic nuclear fragments", "Extracellular calcium deposits"],
+          trOpts: ["قطيرات دهنية ثلاثية", "أجزاء متوسعة ومقطوعة من الشبكة الإندوبلازمية (ER)", "شظايا نووية مبرمجة", "ترسبات كالسيوم خارج خلوية"],
+          ans: 1,
+          exp: "لوفة امتحان متكررة! الفجوات الصافية بالتورم الخلوي هي أجزاء متوسعة ومقطوعة من الـ ER، مو دهون."
+        },
+        {
+          q: "26. In the histologic comparison of kidney tubules with early reversible ischemic injury (Image B), which triad of features is seen?",
+          tr: "26. في المقارنة النسيجية لأنيبيبات الكلية المصابة بإقفار مبكر قابل للعكس (صورة B)، أي ثلاثية من العلامات تظهر؟",
+          opts: ["Surface blebs, increased eosinophilia of cytoplasm, and swelling of occasional cells", "Karyorrhexis, lipid vacuoles, and fibrosis", "Loss of basement membrane, abscess, and scar", "Amyloid deposits, giant cells, and calcification"],
+          trOpts: ["فقاعات سطحية، زيادة صبغة الأيوزين بالسيتوبلازم، وتورم بعض الخلايا", "تفتت النواة، فجوات دهنية، وتليف", "فقدان الغشاء القاعدي، خراج، وندبة", "ترسبات نشوانية، خلايا عملاقة، وتكلس"],
+          ans: 0,
+          exp: "بصورة الكلية (B): تظهر surface blebs، وزيادة eosinophilia، وتورم بعض الخلايا (swelling of occasional cells)."
+        },
+        {
+          q: "27. Fatty change (steatosis) is principally encountered in which cell types?",
+          tr: "27. يُشاهد التغير الدهني (Steatosis) بشكل رئيسي في أي نوع من الخلايا؟",
+          opts: ["Red blood cells and platelets", "Hepatocytes and myocardial cells", "Neurons and squamous epithelial cells", "Lymphocytes and fibroblasts"],
+          trOpts: ["كريات الدم الحمراء والصفيحات", "خلايا الكبد وخلايا عضلة القلب", "الخلايا العصبية والطلائية الحرشفية", "الخلايا اللمفاوية والأرومات الليفية"],
+          ans: 1,
+          exp: "التغير الدهني يصيب الخلايا المعتمدة على أيض الدهون، وخصوصاً Hepatocytes و Myocardial cells."
+        },
+        {
+          q: "28. In extreme instances of fatty change, the liver may weigh:",
+          tr: "28. في الحالات الشديدة من التغير الدهني، قد يصل وزن الكبد إلى:",
+          opts: ["Half of normal weight", "Exactly normal weight", "Two to four times normal weight (2–4x)", "Ten times normal weight"],
+          trOpts: ["نصف الوزن الطبيعي", "نفس الوزن الطبيعي تماماً", "ضعفين إلى أربعة أضعاف الوزن الطبيعي (2–4x)", "عشرة أضعاف الوزن الطبيعي"],
+          ans: 2,
+          exp: "رقم ذهبي بالملزمة: بالـ extreme fatty change الكبد يوزن 2 إلى 4 أضعاف الطبيعي (2 to 4 times normal)."
+        },
+        {
+          q: "29. What is the gross appearance of the liver in extreme fatty change?",
+          tr: "29. ما هو المظهر العياني للكبد في حالة التغير الدهني الشديد؟",
+          opts: ["Shrunken, hard, and dark red", "Enlarged, bright yellow, and soft", "Normal size with calcified capsule", "Pale gray and firm"],
+          trOpts: ["منكمش، صلب، وأحمر غامق", "متضخم، أصفر فاقع، وطري", "حجم طبيعي مع كبسولة متكلسة", "رمادي شاحب وقاسٍ"],
+          ans: 1,
+          exp: "الكبد يكبر ويتحول لعضو أصفر فاقع وطري (bright yellow, soft organ)."
+        },
+        {
+          q: "30. Increased eosinophilic staining in injured cells:",
+          tr: "30. زيادة الصبغة الأيوزينية (الوردية) في الخلايا المصابة:",
+          opts: ["Only occurs in normal homeostasis", "Becomes much more pronounced with progression to necrosis", "Disappears during apoptosis", "Indicates absence of cellular injury"],
+          trOpts: ["تحدث فقط في التوازن الطبيعي", "تصبح أوضح بكثير مع التقدم نحو النخر (Necrosis)", "تختفي أثناء الموت المبرمج", "تدل على عدم وجود إصابة خلوية"],
+          ans: 1,
+          exp: "الخلايا المصابة تظهر increased eosinophilic staining وتصير أوضح هواي لمن تتقدم للـ Necrosis."
+        },
+        {
+          q: "31. Apoptosis is best defined as a pathway of cell death induced by:",
+          tr: "31. أفضل تعريف للموت الخلوي المبرمج (Apoptosis) هو أنه مسار لموت الخلية ناتج عن:",
+          opts: ["Uncontrolled osmotic cell rupture", "A tightly regulated suicide program activating enzymes that degrade nuclear DNA and proteins", "Failure of plasma membrane ion pumps", "Lysosomal digestion during starvation"],
+          trOpts: ["انفجار أزموزي غير مسيطر عليه للخلية", "برنامج انتحار منظم بدقة يفعل إنزيمات تحلل الـ DNA النووي والبروتينات", "فشل مضخات الأيونات بالغشاء البلازمي", "هضم ليسوسومي أثناء الجوع"],
+          ans: 1,
+          exp: "الـ Apoptosis هو برنامج انتحار منظم بدقة (tightly regulated suicide program) يحلل الـ DNA والبروتينات النووية والسيتوبلازمية."
+        },
+        {
+          q: "32. Physiologically, apoptosis plays a vital role in:",
+          tr: "32. فسيولوجياً، يلعب الموت الخلوي المبرمج دوراً حيوياً في:",
+          opts: ["Morphogenesis and controlling organ size", "Causing atherosclerosis", "Inducing malignant transformation", "Creating abscesses"],
+          trOpts: ["التكوين الجنيني والسيطرة على حجم العضو", "التسبب بتصلب الشرايين", "تحفيز التحول السرطاني", "تكوين الخراجات"],
+          ans: 0,
+          exp: "فسيولوجياً، الـ Apoptosis يشارك بالـ morphogenesis والسيطرة على حجم العضو والتخلص من الخلايا الضارة أو المنتهية فائدتها."
+        },
+        {
+          q: "33. Why does a cell with irreparable DNA damage trigger intrinsic apoptosis?",
+          tr: "33. لماذا تُفعّل الخلية المصابة بتلف DNA غير قابل للإصلاح الموت المبرمج الداخلي؟",
+          opts: ["To increase organ weight 2–4x", "As a better alternative than risking mutations that may progress to malignant transformation", "To store calcium salts in mitochondria", "To convert into a macrophage"],
+          trOpts: ["لزيادة وزن العضو 2–4 أضعاف", "كبديل أفضل من المخاطرة بطفرات قد تتطور إلى تحول سرطاني", "لتخزين أملاح الكالسيوم بالمايتوكوندريا", "للتحول إلى خلية بلعمية"],
+          ans: 1,
+          exp: "الخلية تفضل الانتحار المبرمج حتى لا تنقل طفرات بالـ DNA تتحول لاحقاً إلى سرطان (malignant transformation)."
+        },
+        {
+          q: "34. On H&E-stained tissue sections, apoptotic cells characteristically appear as:",
+          tr: "34. في المقاطع النسيجية المصبوغة بـ H&E، تظهر الخلايا المبرمجة للموت بشكل مميز كـ:",
+          opts: ["Swollen pale cells with clear ER vacuoles", "Round or oval masses with intensely eosinophilic cytoplasm", "Large cells filled with bright yellow lipid droplets", "Multinucleated giant cells"],
+          trOpts: ["خلايا متورمة شاحبة بفجوات ER صافية", "كتل دائرية أو بيضوية بسيتوبلازم شديد الوردية (الأيوزين)", "خلايا كبيرة مليئة بقطيرات دهنية صفراء", "خلايا عملاقة متعددة النوى"],
+          ans: 1,
+          exp: "بصبغة H&E تظهر خلية الـ Apoptosis ككتلة دائرية أو بيضوية (round or oval) بسيتوبلازم وردي غامق جداً (intensely eosinophilic)."
+        },
+        {
+          q: "35. At the molecular level, the hallmark of apoptosis is fragmentation of DNA into:",
+          tr: "35. على المستوى الجزيئي، العلامة المميزة للـ Apoptosis هي تقطيع الـ DNA إلى:",
+          opts: ["Random single nucleotides", "Nucleosome-sized pieces", "Entire intact chromosomes", "Amino acid substitutions"],
+          trOpts: ["نيوكليوتيدات مفردة عشوائية", "قطع بحجم النيوكليوسوم (Nucleosome-sized pieces)", "كروموسومات كاملة سليمة", "تبديلات أحماض أمينية"],
+          ans: 1,
+          exp: "معلومة امتحان أكيدة: بالمستوى الجزيئي يتقطع الـ DNA إلى قطع بحجم النيوكليوسوم (nucleosome-sized pieces)."
+        },
+        {
+          q: "36. During the EXECUTION phase of apoptosis in epithelial cells, proteases cause the cell to:",
+          tr: "36. خلال مرحلة التنفيذ (Execution phase) للـ Apoptosis في الخلايا الطلائية، تسبب البروتيازات للخلية:",
+          opts: ["Swell and gain more microvilli", "Lose surface specializations (microvilli) & junctions, shrink, and condense chromatin beneath the nuclear membrane", "Fuse with adjacent normal cells", "Form lipid vacuoles"],
+          trOpts: ["التورم واكتساب زغيبات أكثر", "فقدان الزغيبات والروابط الخلوية، الانكماش، وتكثف الكروماتين تحت الغشاء النووي", "الاندماج مع الخلايا المجاورة الطبيعية", "تكوين فجوات دهنية"],
+          ans: 1,
+          exp: "بمرحلة التنفيذ (Execution phase): البروتيازات تفقد الخلية الزغيبات والروابط، تنكمش، ويتكثف الكروماتين تحت الغشاء النووي."
+        },
+        {
+          q: "37. In the PHAGOCYTIC phase of apoptosis, apoptotic fragments (apoptotic bodies) are recognized and ingested by:",
+          tr: "37. في المرحلة البلعمية (Phagocytic phase) للـ Apoptosis، يتم التعرف على الأجسام المبرمجة وابتلاعها بواسطة:",
+          opts: ["Adjacent cells", "Red blood cells", "Rough endoplasmic reticulum", "Bacterial enzymes"],
+          trOpts: ["الخلايا المجاورة", "كريات الدم الحمراء", "الشبكة الإندوبلازمية الخشنة", "إنزيمات بكتيرية"],
+          ans: 0,
+          exp: "بالمرحلة الثالثة (Phagocytic phase)، الخلايا المجاورة (adjacent cells) تتعرف على الـ apoptotic bodies وتبتلعها بالـ phagocytosis."
+        },
+        {
+          q: "38. Autophagy is best described as:",
+          tr: "38. أفضل وصف للالتهام الذاتي (Autophagy) هو:",
+          opts: ["A survival mechanism involving lysosomal digestion of the cell's own components during nutrient deprivation", "An irreversible form of coagulative necrosis", "Accumulation of triglycerides in hepatocytes", "Osmotic lysis caused by salt"],
+          trOpts: ["آلية بقاء تتضمن الهضم الليسوسومي لمكونات الخلية نفسها أثناء نقص الغذاء", "شكل غير قابل للعكس من النخر", "تراكم الدهون الثلاثية في خلايا الكبد", "تحلل أزموزي يسببه الملح"],
+          ans: 0,
+          exp: "الـ Autophagy هو آلية بقاء (survival mechanism) بوقت الجوع، تهضم بيه الخلية مكوناتها بالليسوسوم حتى تعيش."
+        },
+        {
+          q: "39. In autophagy, the autophagic vacuole that sequesters intracellular organelles is formed from:",
+          tr: "39. في الالتهام الذاتي، تتكون فجوة الالتهام الذاتي (Autophagic vacuole) التي تحجز العضيات من:",
+          opts: ["The plasma membrane", "Ribosome-free regions of the rough ER (RER)", "Mitochondrial cristae", "Nuclear chromatin"],
+          trOpts: ["الغشاء البلازمي", "مناطق خالية من الرايبوسومات في الشبكة الإندوبلازمية الخشنة (RER)", "أعراف المايتوكوندريا", "كروماتين النواة"],
+          ans: 1,
+          exp: "لوفة امتحان 100%! فجوة الـ Autophagy تتكون من ribosome-free regions of the rough ER (RER)."
+        },
+        {
+          q: "40. A starved liver cell sequesters its own damaged mitochondria inside an RER-derived vacuole for lysosomal digestion, whereas an ischemic renal tubular cell shows surface blebs and clear ER vacuoles. Respectively, these represent:",
+          tr: "40. خلية كبد جائعة تحجز مايتوكوندريا تالفة داخل فجوة مشتقة من الـ RER لهضمها بالليسوسوم، بينما خلية أنيبيب كلوي مصابة بالإقفار تظهر فقاعات سطحية وفجوات ER صافية. على التوالي، هاتان الحالتان تمثلان:",
+          opts: ["Apoptosis and Fatty change", "Autophagy and Cellular swelling (Hydropic change)", "Necrosis and Amyloid change", "Fatty change and Apoptosis"],
+          trOpts: ["الموت المبرمج والتغير الدهني", "الالتهام الذاتي والتورم الخلوي (التنكس المائي)", "النخر والتغير النشواني", "التغير الدهني والموت المبرمج"],
+          ans: 1,
+          exp: "الحالة الأولى (خلية جائعة + فجوة RER + ليسوسوم) هي Autophagy، والثانية (إقفار كلوي + surface blebs + فجوات ER صافية) هي Cellular swelling / Hydropic change."
+        }
+      ];
+
+      const userAnswers = {}; // qIndex -> selectedOptIndex
+      let quizFilterMode = 'all'; // 'all' | 'wrong'
+
+      function updateQuizStats() {
+        const answeredKeys = Object.keys(userAnswers);
+        let correctCount = 0;
+        answeredKeys.forEach(idx => {
+          if (userAnswers[idx] === quizData[idx].ans) correctCount++;
+        });
+        document.getElementById('quizScoreText').textContent = `الدرجة: ${correctCount} / ${quizData.length}`;
+        document.getElementById('quizAnsweredText').textContent = `المُجاب عليها: ${answeredKeys.length} / ${quizData.length}`;
+        const pct = Math.round((answeredKeys.length / quizData.length) * 100);
+        document.getElementById('quizProgressFill').style.width = pct + '%';
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+
+        const indicesToShow = [];
+        for (let i = 0; i < quizData.length; i++) {
+          if (quizFilterMode === 'all') {
+            indicesToShow.push(i);
+          } else if (quizFilterMode === 'wrong') {
+            if (userAnswers[i] !== undefined && userAnswers[i] !== quizData[i].ans) {
+              indicesToShow.push(i);
+            }
+          }
+        }
+
+        if (indicesToShow.length === 0) {
+          container.innerHTML = `<div class="empty-msg">🎉 ممتاز! لا توجد أي أخطاء حالياً للمراجعة.</div>`;
+          return;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        indicesToShow.forEach(idx => {
+          const item = quizData[idx];
+          const chosen = userAnswers[idx];
+          const isAnswered = chosen !== undefined;
+          const isCorrect = isAnswered && chosen === item.ans;
+
+          const card = document.createElement('div');
+          card.className = 'mcq-card';
+
+          const trOptsHtml = item.trOpts.map((t, oi) => `<div><strong>${letters[oi]}:</strong> ${t}</div>`).join('');
+
+          card.innerHTML = `
+            <div class="mcq-header">
+              <span class="mcq-num">Q${idx + 1} / 40</span>
+              <button class="btn-translate" data-q="${idx}">🌐 ترجمة السؤال</button>
+            </div>
+            <div class="mcq-stem">${item.q}</div>
+            <div class="mcq-translation" id="tr-${idx}">
+              <div style="font-weight:800;margin-bottom:0.35rem;">${item.tr}</div>
+              ${trOptsHtml}
+            </div>
+            <div class="mcq-options">
+              ${item.opts.map((opt, oi) => {
+                let cls = 'mcq-opt';
+                if (isAnswered) {
+                  if (oi === item.ans) cls += ' correct';
+                  else if (oi === chosen && oi !== item.ans) cls += ' wrong';
+                }
+                return `<button class="${cls}" data-q="${idx}" data-o="${oi}" ${isAnswered ? 'disabled' : ''}>
+                  <span class="opt-letter">${letters[oi]}</span>
+                  <span>${opt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="mcq-explain ${isAnswered ? 'show' : ''} ${isAnswered && !isCorrect ? 'wrong-exp' : ''}">
+              <strong>${isCorrect ? '✅ إجابة صحيحة:' : '❌ إجابة خاطئة — الصحيح هو (' + letters[item.ans] + '):'}</strong>
+              ${item.exp}
+            </div>
+          `;
+
+          // Translate toggle
+          card.querySelector('.btn-translate').addEventListener('click', () => {
+            const trEl = card.querySelector(`#tr-${idx}`);
+            trEl.classList.toggle('show');
+          });
+
+          // Option click
+          card.querySelectorAll('.mcq-opt').forEach(optBtn => {
+            optBtn.addEventListener('click', () => {
+              if (userAnswers[idx] !== undefined) return;
+              userAnswers[idx] = Number(optBtn.dataset.o);
+              updateQuizStats();
+              renderQuiz();
+            });
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('showAllQBtn').addEventListener('click', () => {
+        quizFilterMode = 'all';
+        document.getElementById('reviewWrongBtn').classList.remove('active-filter');
+        renderQuiz();
+      });
+
+      document.getElementById('reviewWrongBtn').addEventListener('click', () => {
+        quizFilterMode = 'wrong';
+        document.getElementById('reviewWrongBtn').classList.add('active-filter');
+        renderQuiz();
+      });
+
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+        quizFilterMode = 'all';
+        document.getElementById('reviewWrongBtn').classList.remove('active-filter');
+        updateQuizStats();
+        renderQuiz();
+        showToast('🔄 تمت إعادة الاختبار بنجاح!');
+      });
+
+      updateQuizStats();
+      renderQuiz();
+    })();
+  </script>
+
+</body></html>

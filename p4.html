@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>المحاضرة 4: الالتهاب والالتهاب الحاد | مستودع الملخصات</title>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) with offline fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ==================== CSS VARIABLES & THEMES ==================== */
+    :root {
+      --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Dark Mode (Default) */
+    [data-theme="dark"] {
+      --bg-body: #070d19;
+      --bg-surface: #0f172a;
+      --bg-card: #131f38;
+      --bg-card-alt: #182644;
+      --bg-header: rgba(9, 15, 30, 0.92);
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-teal: #2dd4bf;
+      --accent-blue: #38bdf8;
+      --accent-rose: #fb7185;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-purple: #c084fc;
+      --term-bg: rgba(56, 189, 248, 0.12);
+      --term-border: rgba(56, 189, 248, 0.3);
+      --term-color: #7dd3fc;
+      --trap-bg: rgba(251, 113, 133, 0.1);
+      --trap-border: rgba(251, 113, 133, 0.4);
+      --mnem-bg: rgba(251, 191, 36, 0.1);
+      --mnem-border: rgba(251, 191, 36, 0.4);
+      --svg-bg: radial-gradient(circle at 30% 20%, #1e293b 0%, #0b1324 100%);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-btn: 0 4px 14px rgba(34, 211, 238, 0.2);
+    }
+
+    /* Light Mode */
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --border-color: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-cyan: #0891b2;
+      --accent-teal: #0d9488;
+      --accent-blue: #0284c7;
+      --accent-rose: #e11d48;
+      --accent-amber: #d97706;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --term-bg: rgba(2, 132, 199, 0.09);
+      --term-border: rgba(2, 132, 199, 0.28);
+      --term-color: #0369a1;
+      --trap-bg: rgba(225, 29, 72, 0.07);
+      --trap-border: rgba(225, 29, 72, 0.35);
+      --mnem-bg: rgba(217, 119, 6, 0.08);
+      --mnem-border: rgba(217, 119, 6, 0.35);
+      --svg-bg: radial-gradient(circle at 30% 20%, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-btn: 0 4px 12px rgba(2, 132, 199, 0.18);
+    }
+
+    /* ==================== BASE RESET ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* English LTR inline badge */
+    .en {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      color: var(--term-color);
+      padding: 0.05rem 0.45rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9em;
+      line-height: 1.45;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+
+    .en-plain {
+      font-family: var(--font-en);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* ==================== STICKY TOP HEADER ==================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .repo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #0ea5e9, #0d9488);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.35);
+      letter-spacing: 0.2px;
+    }
+
+    .credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-ar);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+      transition: all var(--transition);
+      min-height: 38px;
+      touch-action: manipulation;
+    }
+
+    .btn-theme {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-theme:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .header-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 0.45rem;
+    }
+
+    .lecture-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .lecturer-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    /* ==================== NAVIGATION TABS ==================== */
+    .nav-tabs-wrap {
+      max-width: 1240px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      background: var(--bg-surface);
+      padding: 0.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-btn {
+      font-family: var(--font-ar);
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 0.7rem 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-align: center;
+      min-height: 46px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-intro {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(20, 184, 166, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-intro h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+    }
+
+    .section-intro p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== SECTION 1: ILLUSTRATED STUDY CARDS ==================== */
+    .study-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.6rem;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .study-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      background: var(--bg-card-alt);
+      padding: 0.95rem 1.3rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .card-num-badge {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .slide-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      padding: 1.3rem;
+      align-items: start;
+    }
+
+    .card-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .card-content ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .card-content li {
+      position: relative;
+      padding-right: 1.35rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .card-content li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 0.1rem;
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+    }
+
+    .card-content strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .sub-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      margin: 0.9rem 0 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Exam Trap & Mnemonic Boxes */
+    .callout {
+      margin-top: 0.9rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+
+    .callout-trap {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      border-right: 4px solid var(--accent-rose);
+      color: var(--text-primary);
+    }
+
+    .callout-mnem {
+      background: var(--mnem-bg);
+      border: 1px solid var(--mnem-border);
+      border-right: 4px solid var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    .callout-title {
+      font-weight: 900;
+      display: inline-block;
+      margin-left: 0.35rem;
+    }
+
+    .callout-trap .callout-title { color: var(--accent-rose); }
+    .callout-mnem .callout-title { color: var(--accent-amber); }
+
+    /* 3D SVG Container */
+    .svg-box {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+
+    .svg-caption {
+      margin-top: 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==================== SECTION 2: HIGH-YIELD TABLES & ALGORITHMS ==================== */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .table-card-title {
+      background: var(--bg-card-alt);
+      padding: 0.9rem 1.2rem;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 0.8rem 0.95rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.91rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--text-primary);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Numbers Strip */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .num-pill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .num-val {
+      font-family: var(--font-en);
+      direction: ltr;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .num-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* Decision Algorithm */
+    .algo-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .algo-root {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      font-weight: 900;
+      text-align: center;
+      padding: 0.75rem 1.2rem;
+      border-radius: 14px;
+      max-width: 340px;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+    }
+
+    .algo-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .algo-node {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .algo-node.green { border-top: 4px solid var(--accent-emerald); }
+    .algo-node.amber { border-top: 4px solid var(--accent-amber); }
+    .algo-node.rose { border-top: 4px solid var(--accent-rose); }
+    .algo-node.purple { border-top: 4px solid var(--accent-purple); }
+
+    .algo-node h4 {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .algo-node p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== SECTION 3: FLASHCARDS ==================== */
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .fc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fc-filter-btn {
+      font-family: var(--font-ar);
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .fc-filter-btn.active {
+      background: var(--accent-cyan);
+      color: #070d19;
+      border-color: var(--accent-cyan);
+    }
+
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flashcard {
+      perspective: 1000px;
+      height: 235px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .fc-front {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
+    }
+
+    .fc-back {
+      background: linear-gradient(155deg, #0f2942 0%, #0d3b4c 100%);
+      color: #f8fafc;
+      transform: rotateY(180deg);
+      border-color: var(--accent-teal);
+    }
+
+    [data-theme="light"] .fc-back {
+      background: linear-gradient(155deg, #0369a1 0%, #0f766e 100%);
+      color: #ffffff;
+    }
+
+    .fc-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fc-back .fc-cat { color: #5eead4; }
+
+    .fc-term {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .fc-trans {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--accent-teal);
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+
+    .fc-answer {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .fc-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .fc-back .fc-hint { color: rgba(255, 255, 255, 0.75); }
+
+    /* ==================== SECTION 4: 40 MCQs QUIZ ==================== */
+    .quiz-dashboard {
+      position: sticky;
+      top: 108px;
+      z-index: 90;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .stat-pill {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .stat-pill.score { color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.4); }
+    .stat-pill.wrong { color: var(--accent-rose); border-color: rgba(251, 113, 133, 0.4); }
+    .stat-pill.progress-txt { color: var(--accent-cyan); }
+
+    .quiz-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-outline {
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-cyan);
+      color: #070d19;
+    }
+
+    .btn-danger-outline {
+      background: var(--trap-bg);
+      color: var(--accent-rose);
+      border: 1px solid var(--trap-border);
+    }
+
+    .btn-danger-outline.active {
+      background: var(--accent-rose);
+      color: #ffffff;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-summary-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16));
+      border: 2px solid var(--accent-emerald);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .quiz-summary-banner.show {
+      display: block;
+    }
+
+    .mcq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mcq-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mcq-num {
+      background: var(--term-bg);
+      color: var(--accent-cyan);
+      border: 1px solid var(--term-border);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .btn-translate {
+      font-family: var(--font-ar);
+      background: var(--bg-card-alt);
+      color: var(--accent-amber);
+      border: 1px solid var(--mnem-border);
+      padding: 0.3rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-translate:hover {
+      background: var(--mnem-bg);
+    }
+
+    .mcq-question {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+    }
+
+    .mcq-translation {
+      display: none;
+      background: var(--mnem-bg);
+      border: 1px solid var(--mnem-border);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .mcq-translation.show {
+      display: block;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .mcq-opt {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      min-height: 46px;
+    }
+
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .mcq-opt:disabled {
+      cursor: default;
+    }
+
+    .mcq-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: var(--text-primary);
+    }
+
+    .mcq-opt.wrong {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: #f43f5e;
+      color: var(--text-primary);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--accent-teal);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .mcq-rationale.show {
+      display: block;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .footer-credit {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .footer-dua {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    /* ==================== TOAST MESSAGE ==================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent-cyan);
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 2000;
+      transition: transform 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 920px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .quiz-dashboard {
+        top: 132px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        padding: 0.55rem 0.75rem;
+      }
+      .lecture-title {
+        font-size: 0.95rem;
+      }
+      .tab-btn {
+        font-size: 0.83rem;
+        padding: 0.6rem 0.4rem;
+      }
+      .card-grid {
+        padding: 0.95rem;
+      }
+      .quiz-dashboard {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-group">
+          <span class="repo-badge">📚 مستودع الملخصات</span>
+          <span class="credit-pill">✨ تم الإعداد بواسطة علي السجاد</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-theme" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel">الوضع النهاري</span>
+          </button>
+          <button class="btn btn-download" onclick="downloadHTMLFile()">
+            <span>⬇️</span>
+            <span>تحميل ملف HTML</span>
+          </button>
+        </div>
+      </div>
+      <div class="header-title-row">
+        <h1 class="lecture-title">المحاضرة 4: الالتهاب والالتهاب الحاد <span class="en-plain" style="font-size:0.88em; color:var(--accent-cyan);">(Inflammation &amp; Acute Inflammation)</span></h1>
+        <span class="lecturer-name">👨‍🏫 المحاضر: الدكتور كريم الجشعمي — General Pathology (Radiology Dep., BRUC)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NAVIGATION TABS ==================== -->
+  <nav class="nav-tabs-wrap" aria-label="أقسام المحاضرة">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="sec-study" onclick="switchTab('sec-study', this)">🧬 الشرح المصوّر</button>
+      <button class="tab-btn" data-tab="sec-summary" onclick="switchTab('sec-summary', this)">📊 الزبدة والمقارنات</button>
+      <button class="tab-btn" data-tab="sec-flashcards" onclick="switchTab('sec-flashcards', this)">🃏 بطاقات الحفظ (20)</button>
+      <button class="tab-btn" data-tab="sec-quiz" onclick="switchTab('sec-quiz', this)">📝 الاختبار الشامل (40 MCQ)</button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- =========================================================
+         SECTION 1: الشرح المصوّر (100% COVERAGE OF ALL 12 SLIDES)
+         ========================================================= -->
+    <section id="sec-study" class="section-panel active">
+      <div class="section-intro">
+        <div>
+          <h2>🧬 القسم الأول: الشرح المصوّر الكامل للملزمة</h2>
+          <p>تغطية 100% لكل سلايدات المحاضرة (1 إلى 12) باللهجة العراقية المبسطة والمركّزة، مع رسومات طبية بطابع 3D وتنبيهات لوفات الامتحان.</p>
+        </div>
+      </div>
+
+      <!-- CARD 1 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 1</span>
+          <h3 class="card-title">تعريف الالتهاب وخطوات الاستجابة الالتهابية <span class="en">Inflammation &amp; Response Steps</span></h3>
+          <span class="slide-tag">Slides 1–2</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>أصل الكلمة:</strong> كلمة <span class="en">"Inflame"</span> معناها <strong>إشعال النار</strong> <span class="en">to set fire</span> (بسبب الحرارة والاحمرار).</li>
+              <li><strong>التعريف العلمي:</strong> الـ <span class="en">Inflammation</span> هو استجابة النسيج الحي وأوعيته الدقيقة <span class="en">microcirculation</span> لأي إصابة <span class="en">injury</span>، ويتميز بإفراز وسائط التهابية <span class="en">inflammatory mediators</span> وخروج السوائل وخلايا الدم البيضاء <span class="en">fluid &amp; leukocytes</span> من الدم للأنسجة خارج الأوعية <span class="en">extravascular tissues</span>.</li>
+              <li><strong>دوره الدفاعي:</strong> يُعد <strong>خط الدفاع الثاني</strong> للجسم <span class="en">second line of defense</span> ضد غزو الميكروبات <span class="en">pathogens</span>. يحاصر ويقضي على الميكروبات والخلايا التالفة والأجسام الغريبة، ويمهّد الطريق لرجوع النسيج لوضعه الطبيعي.</li>
+            </ul>
+            <div class="sub-heading">📌 الخطوات الأربعة للاستجابة الالتهابية (سلايد 1):</div>
+            <ul>
+              <li><strong>1. إفراز الهستامين:</strong> عند جرح الجلد ودخول <span class="en">Bacteria</span>، الأنسجة المتضررة تفرز <span class="en">Histamines</span> حتى تزيد تدفق الدم للمنطقة.</li>
+              <li><strong>2. تسرّب الشعيرات الدموية:</strong> الـ <span class="en">Histamines</span> تخلي الشعيرات <span class="en">capillaries</span> تتسرّب وتطلع منها الخلايا البلعمية <span class="en">Phagocytes</span> وعوامل التخثر <span class="en">Clotting factors</span> للجرح.</li>
+              <li><strong>3. البلعمة والتنظيف:</strong> الـ <span class="en">Phagocytes</span> تبتلع البكتيريا والخلايا الميتة وبقايا الخلايا <span class="en">cellular debris</span>.</li>
+              <li><strong>4. سدّ الجرح:</strong> الصفيحات الدموية <span class="en">Platelets</span> تطلع من الشعيرات وتسد المنطقة المجروحة.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🔥 سؤال سلايد 1 المهم (لوفة امتحان):</span>
+              <strong>ليش مهم وصول عوامل التخثر <span class="en">clotting factors</span> لمكان الجرح؟</strong><br>
+              الجواب: حتى تكوّن خثرة فايبرين <span class="en">fibrin clot</span> تسد الجرح، توگف النزف، وتحاصر البكتيريا والسموم وتمنع انتشارها لباقي الجسم.
+            </div>
+          </div>
+          <!-- 3D SVG #1 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Inflammatory Response Steps">
+              <defs>
+                <linearGradient id="skinTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fdba74"></stop>
+                  <stop offset="100%" stop-color="#c2410c"></stop>
+                </linearGradient>
+                <linearGradient id="dermis3d" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#7c2d12" stop-opacity="0.7"></stop>
+                </linearGradient>
+                <linearGradient id="vessel3d" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fca5a5"></stop>
+                  <stop offset="35%" stop-color="#dc2626"></stop>
+                  <stop offset="85%" stop-color="#7f1d1d"></stop>
+                  <stop offset="100%" stop-color="#450a0a"></stop>
+                </linearGradient>
+                <radialGradient id="phago3d" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#e0f2fe"></stop>
+                  <stop offset="45%" stop-color="#38bdf8"></stop>
+                  <stop offset="100%" stop-color="#0369a1"></stop>
+                </radialGradient>
+                <radialGradient id="bact3d" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#bbf7d0"></stop>
+                  <stop offset="50%" stop-color="#16a34a"></stop>
+                  <stop offset="100%" stop-color="#14532d"></stop>
+                </radialGradient>
+                <radialGradient id="plat3d" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fef08a"></stop>
+                  <stop offset="55%" stop-color="#eab308"></stop>
+                  <stop offset="100%" stop-color="#854d0e"></stop>
+                </radialGradient>
+                <filter id="ds1" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow>
+                </filter>
+              </defs>
+              <!-- Dermis Background -->
+              <rect x="10" y="68" width="400" height="220" rx="14" fill="url(#dermis3d)"></rect>
+              <!-- Epidermis with Wound Gap -->
+              <path d="M10,55 Q95,50 175,55 L192,102 L228,102 L245,55 Q330,50 410,55 L410,75 L252,75 L234,114 L186,114 L168,75 L10,75 Z" fill="url(#skinTop)" filter="url(#ds1)"></path>
+              <!-- Bacteria entering wound -->
+              <g filter="url(#ds1)">
+                <ellipse cx="204" cy="48" rx="9" ry="4.5" transform="rotate(-25 204 48)" fill="url(#bact3d)"></ellipse>
+                <ellipse cx="218" cy="68" rx="9" ry="4.5" transform="rotate(20 218 68)" fill="url(#bact3d)"></ellipse>
+                <ellipse cx="203" cy="92" rx="9" ry="4.5" transform="rotate(-10 203 92)" fill="url(#bact3d)"></ellipse>
+              </g>
+              <!-- Histamine dots -->
+              <circle cx="152" cy="122" r="4" fill="#f472b6"></circle>
+              <circle cx="166" cy="134" r="3.5" fill="#f472b6"></circle>
+              <circle cx="255" cy="128" r="4" fill="#f472b6"></circle>
+              <circle cx="268" cy="118" r="3" fill="#f472b6"></circle>
+              <!-- 3D Capillary -->
+              <path d="M10,205 Q110,195 180,205 L180,250 Q110,240 10,250 Z" fill="url(#vessel3d)" filter="url(#ds1)"></path>
+              <path d="M235,205 Q320,195 410,205 L410,250 Q320,240 235,250 Z" fill="url(#vessel3d)" filter="url(#ds1)"></path>
+              <!-- Leaking Bridge -->
+              <rect x="178" y="210" width="60" height="36" fill="#dc2626" opacity="0.55"></rect>
+              <!-- Specular highlight on vessel -->
+              <path d="M18,214 Q100,206 172,213" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <path d="M242,213 Q320,206 400,214" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <!-- Phagocytes migrating & engulfing -->
+              <g filter="url(#ds1)">
+                <circle cx="206" cy="168" r="19" fill="url(#phago3d)"></circle>
+                <ellipse cx="200" cy="160" rx="6" ry="3.5" fill="#fff" opacity="0.45"></ellipse>
+                <circle cx="208" cy="170" r="6" fill="#1e3a8a" opacity="0.7"></circle>
+                <!-- Phagocyte exiting -->
+                <circle cx="150" cy="225" r="14" fill="url(#phago3d)"></circle>
+                <circle cx="152" cy="226" r="4.5" fill="#1e3a8a" opacity="0.7"></circle>
+              </g>
+              <!-- Platelets sealing -->
+              <g filter="url(#ds1)">
+                <ellipse cx="268" cy="172" rx="10" ry="6" fill="url(#plat3d)"></ellipse>
+                <ellipse cx="282" cy="160" rx="9" ry="5.5" fill="url(#plat3d)"></ellipse>
+                <ellipse cx="260" cy="226" rx="9" ry="5" fill="url(#plat3d)"></ellipse>
+              </g>
+              <!-- Labels -->
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">
+                <rect x="242" y="16" width="84" height="20" rx="5" fill="#0f172a" opacity="0.85"></rect>
+                <text x="284" y="30" text-anchor="middle" fill="#4ade80">Bacteria</text>
+                <rect x="20" y="18" width="94" height="20" rx="5" fill="#0f172a" opacity="0.85"></rect>
+                <text x="67" y="32" text-anchor="middle" fill="#fdba74">Skin Wound</text>
+                <rect x="18" y="114" width="98" height="20" rx="5" fill="#0f172a" opacity="0.85"></rect>
+                <text x="67" y="128" text-anchor="middle" fill="#f472b6">1. Histamines</text>
+                <rect x="285" y="114" width="115" height="20" rx="5" fill="#0f172a" opacity="0.85"></rect>
+                <text x="342" y="128" text-anchor="middle" fill="#38bdf8">3. Phagocytes</text>
+                <rect x="295" y="156" width="105" height="20" rx="5" fill="#0f172a" opacity="0.85"></rect>
+                <text x="347" y="170" text-anchor="middle" fill="#fde047">4. Platelets</text>
+                <rect x="125" y="262" width="170" height="22" rx="6" fill="#0f172a" opacity="0.9"></rect>
+                <text x="210" y="277" text-anchor="middle" fill="#fca5a5">2. Leaking Capillary</text>
+              </g>
+            </svg>
+            <div class="svg-caption">الشكل 1: خطوات الاستجابة الالتهابية الأربعة (3D Cross-Section)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 2</span>
+          <h3 class="card-title">العلامات الخمس الأساسية للالتهاب <span class="en">The 5 Cardinal Signs</span></h3>
+          <span class="slide-tag">Slides 2, 3, 12</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>التاريخ الطبي:</strong> أول ما انعرفت علامات الالتهاب بالنصوص الطبية <strong>المصرية قبل 1000 سنة قبل الميلاد</strong> <span class="en">Egyptian medical texts before 1000 BC</span>.</li>
+              <li><strong>أول 4 علامات:</strong> جمعها وصنّفها العالم الروماني <span class="en">Aulus Celsus</span> في <strong>القرن الثاني الميلادي</strong> <span class="en">2nd century AD</span>.</li>
+              <li><strong>العلامة الخامسة:</strong> أضافها العالم <span class="en">Rudolf Virchow</span> في <strong>القرن التاسع عشر</strong> <span class="en">19th century</span> (وهو اللي ميّز الالتهاب كاستجابة لتلف النسيج).</li>
+            </ul>
+            <div class="sub-heading">🔥 العلامات الخمس وأسبابها بالضبط:</div>
+            <ul>
+              <li><strong>1. <span class="en">Rubor</span> (Redness / احمرار):</strong> سببه <span class="en">Hyperaemia</span> (توسّع الأوعية <span class="en">vasodilation</span> وزيادة تدفق الدم).</li>
+              <li><strong>2. <span class="en">Calor</span> (Heat / Warmth / حرارة):</strong> سببه أيضاً <span class="en">Hyperaemia</span>.</li>
+              <li><strong>3. <span class="en">Tumor</span> (Swelling / تورّم):</strong> سببه <span class="en">Exudation</span> (خروج السوائل وتكوّن <span class="en">Edema</span>).</li>
+              <li><strong>4. <span class="en">Dolor</span> (Pain / ألم):</strong> سببه تحفيز الأعصاب <span class="en">Nerve</span> والوسائط الكيميائية <span class="en">Chemical mediators</span> وتلف النسيج <span class="en">tissue damage</span>.</li>
+              <li><strong>5. <span class="en">Functio laesa</span> (Loss of Function / فقدان الوظيفة):</strong> نتيجة الألم والتورم وتضرر النسيج.</li>
+            </ul>
+            <div class="callout callout-mnem">
+              <span class="callout-title">💡 طريقة حفظ سريعة (Mnemonic):</span>
+              احفظها بكلمة <span class="en">R-C-T-D-F</span> أو <span class="en">PRISH</span> (Pain, Redness, Immobility, Swelling, Heat).
+            </div>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              لا تخلط بين العلماء! <span class="en">Aulus Celsus</span> = أول 4 علامات (القرن 2)، أما <span class="en">Rudolf Virchow</span> = العلامة الخامسة <span class="en">Functio laesa</span> (القرن 19).
+            </div>
+          </div>
+          <!-- 3D SVG #2 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D 5 Cardinal Signs">
+              <defs>
+                <radialGradient id="inflameGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"></stop>
+                  <stop offset="55%" stop-color="#dc2626" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#dc2626" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="swellDome" cx="35%" cy="25%" r="70%">
+                  <stop offset="0%" stop-color="#fecaca"></stop>
+                  <stop offset="45%" stop-color="#f87171"></stop>
+                  <stop offset="100%" stop-color="#991b1b"></stop>
+                </radialGradient>
+                <linearGradient id="skinBase2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fed7aa"></stop>
+                  <stop offset="100%" stop-color="#ea580c"></stop>
+                </linearGradient>
+                <filter id="ds2"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <!-- Heat Waves -->
+              <path d="M175,65 Q168,50 178,35" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <path d="M210,55 Q203,40 213,25" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round"></path>
+              <path d="M245,65 Q238,50 248,35" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <!-- Glow -->
+              <ellipse cx="210" cy="145" rx="135" ry="70" fill="url(#inflameGlow)"></ellipse>
+              <!-- 3D Swollen Tissue Dome -->
+              <path d="M35,195 Q115,195 145,142 Q210,70 275,142 Q305,195 385,195 L385,245 L35,245 Z" fill="url(#skinBase2)" filter="url(#ds2)"></path>
+              <path d="M140,148 Q210,74 280,148 Q210,175 140,148 Z" fill="url(#swellDome)" opacity="0.88"></path>
+              <ellipse cx="195" cy="112" rx="22" ry="8" fill="#ffffff" opacity="0.35" transform="rotate(-14 195 112)"></ellipse>
+              <!-- Dilated Vessel inside -->
+              <path d="M50,222 Q210,192 370,222" stroke="#b91c1c" stroke-width="14" fill="none" stroke-linecap="round"></path>
+              <path d="M50,220 Q210,190 370,220" stroke="#fca5a5" stroke-width="3" fill="none" opacity="0.5"></path>
+              <!-- Nerve lightning -->
+              <polyline points="295,180 315,165 307,190 328,176" stroke="#fde047" stroke-width="3" fill="none" stroke-linejoin="round"></polyline>
+              <!-- 5 Labels -->
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="800">
+                <rect x="15" y="25" width="118" height="24" rx="6" fill="#0f172a" stroke="#f87171"></rect>
+                <text x="74" y="41" text-anchor="middle" fill="#fca5a5">1. Rubor (Redness)</text>
+                <rect x="278" y="25" width="126" height="24" rx="6" fill="#0f172a" stroke="#fbbf24"></rect>
+                <text x="341" y="41" text-anchor="middle" fill="#fde047">2. Calor (Heat)</text>
+                <rect x="15" y="110" width="118" height="24" rx="6" fill="#0f172a" stroke="#38bdf8"></rect>
+                <text x="74" y="126" text-anchor="middle" fill="#7dd3fc">3. Tumor (Swelling)</text>
+                <rect x="290" y="120" width="115" height="24" rx="6" fill="#0f172a" stroke="#fb7185"></rect>
+                <text x="347" y="136" text-anchor="middle" fill="#fda4af">4. Dolor (Pain)</text>
+                <rect x="105" y="260" width="210" height="26" rx="7" fill="#0f172a" stroke="#c084fc"></rect>
+                <text x="210" y="277" text-anchor="middle" fill="#d8b4fe">5. Functio Laesa (Loss of Function)</text>
+              </g>
+            </svg>
+            <div class="svg-caption">الشكل 2: العلامات الخمس الأساسية للالتهاب (Celsus + Virchow)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 3</span>
+          <h3 class="card-title">مراحل تطوّر الالتهاب <span class="en">Inflammation Pathogenesis (4 Phases)</span></h3>
+          <span class="slide-tag">Slides 3–4</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li>الالتهاب عملية مستمرة <span class="en">ongoing process</span> تنقسم إلى <strong>4 مراحل متسلسلة</strong>:</li>
+              <li><strong>1. مرحلة البداية <span class="en">Initiation</span>:</strong> تعطي استجابة فورية نسميها <span class="en">Acute Inflammation</span>. تتميز بغمر سريع للنسيج المصاب بـ: السوائل <span class="en">fluid</span>، عوامل التخثر <span class="en">coagulation factors</span>، السايتوكينات <span class="en">cytokines</span>، الكيموكينات <span class="en">chemokines</span>، الصفيحات <span class="en">platelets</span>، وخلايا التهابية مثل <span class="en">Neutrophils</span>.</li>
+              <li><strong>2. مرحلة التضخيم <span class="en">Amplification</span>:</strong> تتفعّل وسائط إضافية مثل الـ <span class="en">Kinins</span> ومكونات المتمّمة <span class="en">Complement components</span>، ويتم استدعاء المزيد من <span class="en">Leukocytes</span> والـ <span class="en">Macrophages</span> للمنطقة.</li>
+              <li><strong>3. مرحلة التدمير والتنظيف <span class="en">Destruction</span>:</strong> القضاء على المسبب (الميكروب أو الجسم الغريب) عن طريق البلعمة <span class="en">Phagocytosis</span> وعمليات أنزيمية أو غير أنزيمية <span class="en">enzymatic or nonenzymatic processes</span>. وبنفس الوقت تنشال الأنسجة التالفة حتى يبدأ الترميم <span class="en">repair</span>.</li>
+              <li><strong>4. مرحلة الإنهاء <span class="en">Termination</span>:</strong> تشتغل آليات داخلية مضادة للالتهاب <span class="en">intrinsic anti-inflammatory mechanisms</span> توگف تلف النسيج وتسمح بواحد من أمرين: إما <strong>إرجاع النسيج لطبيعته</strong> <span class="en">restoration of tissue</span> أو <strong>الترميم بتكوين ندبة</strong> <span class="en">repair &amp; scar</span>.</li>
+            </ul>
+            <div class="callout callout-mnem">
+              <span class="callout-title">💡 اختصار الحفظ:</span>
+              <span class="en">I - A - D - T</span> (Initiation → Amplification → Destruction → Termination).
+            </div>
+          </div>
+          <!-- 3D SVG #3 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D 4 Phases of Inflammation">
+              <defs>
+                <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"></stop><stop offset="100%" stop-color="#b45309"></stop></linearGradient>
+                <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"></stop><stop offset="100%" stop-color="#be123c"></stop></linearGradient>
+                <linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"></stop><stop offset="100%" stop-color="#047857"></stop></linearGradient>
+                <filter id="ds3"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- Connecting arrows -->
+              <path d="M210,66 L210,82 M210,134 L210,150 M210,202 L210,218" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"></path>
+              <!-- Phase 1 -->
+              <g filter="url(#ds3)">
+                <rect x="28" y="14" width="364" height="52" rx="14" fill="url(#p1)"></rect>
+                <text x="48" y="36" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">1. INITIATION (Acute Response)</text>
+                <text x="48" y="54" font-family="Inter, sans-serif" font-size="10.5" fill="#e0f2fe">Fluid + Coagulation + Cytokines + Chemokines + Platelets + PMNs</text>
+              </g>
+              <!-- Phase 2 -->
+              <g filter="url(#ds3)">
+                <rect x="28" y="82" width="364" height="52" rx="14" fill="url(#p2)"></rect>
+                <text x="48" y="104" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">2. AMPLIFICATION</text>
+                <text x="48" y="122" font-family="Inter, sans-serif" font-size="10.5" fill="#fef3c7">Kinins + Complement Activation → More Leukocytes &amp; Macrophages</text>
+              </g>
+              <!-- Phase 3 -->
+              <g filter="url(#ds3)">
+                <rect x="28" y="150" width="364" height="52" rx="14" fill="url(#p3)"></rect>
+                <text x="48" y="172" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">3. DESTRUCTION</text>
+                <text x="48" y="190" font-family="Inter, sans-serif" font-size="10.5" fill="#ffe4e6">Phagocytosis + Enzymatic/Nonenzymatic Removal of Debris</text>
+              </g>
+              <!-- Phase 4 -->
+              <g filter="url(#ds3)">
+                <rect x="28" y="218" width="364" height="56" rx="14" fill="url(#p4)"></rect>
+                <text x="48" y="240" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">4. TERMINATION</text>
+                <text x="48" y="258" font-family="Inter, sans-serif" font-size="10.5" fill="#d1fae5">Intrinsic Anti-inflammatory → Normal Restoration OR Scar</text>
+              </g>
+            </svg>
+            <div class="svg-caption">الشكل 3: المراحل الأربعة المتسلسلة لتطور الالتهاب (I-A-D-T)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 4</span>
+          <h3 class="card-title">الأحداث الوعائية المبكرة وتكوين الفجوات <span class="en">Vascular Events &amp; Gap Formation</span></h3>
+          <span class="slide-tag">Slides 4–5</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>أنواع الالتهاب:</strong> نوعين: <span class="en">Acute Inflammation</span> (حاد) و <span class="en">Chronic Inflammation</span> (مزمن).</li>
+              <li><strong>المكوّنان الرئيسيان للالتهاب الحاد:</strong>
+                (1) <strong>أحداث وعائية <span class="en">Vascular Events</span></strong> (زيادة تدفق الدم + زيادة النفاذية لتوصيل الخلايا والبروتينات).
+                (2) <strong>أحداث خلوية <span class="en">Cellular Events</span></strong> (استدعاء وتنشيط الخلايا البيضاء <span class="en">Leukocyte recruitment &amp; activation</span>).</li>
+            </ul>
+            <div class="sub-heading">🩸 تسلسل التغيرات الوعائية المبكرة:</div>
+            <ul>
+              <li><strong>1. تضيّق مؤقت للشريّنات <span class="en">Transient vasoconstriction of arterioles</span>:</strong> هو <strong>أول استجابة وعائية</strong> <span class="en">earliest vascular response</span> للإصابة الخفيفة، بوساطة أنظمة عصبية وكيميائية <span class="en">neurogenic &amp; chemical mediators</span>، ويزول خلال <strong>ثوانٍ إلى دقائق</strong> <span class="en">seconds to minutes</span>.</li>
+              <li><strong>2. توسّع الشريّنات قبل الشعيرات <span class="en">Vasodilation of precapillary arterioles</span>:</strong> يزيد تدفق الدم (<span class="en">Hyperemia</span>)، وهو المسؤول عن <strong>الاحمرار والحرارة</strong>.</li>
+              <li><strong>3. زيادة نفاذية جدار البطانة <span class="en">Increased endothelial permeability</span>:</strong> يسبب <strong>الوذمة <span class="en">Edema</span></strong>. وفقدان السوائل من داخل الوعاء يسبب <strong>ركود موضعي <span class="en">local stasis</span></strong> وانسداد الأوعية المتوسعة بكريات الدم الحمراء <span class="en">plugging with erythrocytes</span>.</li>
+              <li><strong>هل هذه التغيرات عكسية؟</strong> نعم بعد الإصابة الخفيفة تكون <span class="en">reversible</span>، وخلال <strong>دقائق إلى ساعات</strong> <span class="en">several minutes to hours</span> يتم تصريف السوائل عبر الأوعية اللمفاوية <span class="en">lymphatics</span>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان:</span>
+              إذا سألك: شنو <strong>أول استجابة وعائية</strong> (<span class="en">earliest vascular response</span>)؟ لا تختار Vasodilation! الجواب الصح هو <span class="en">Transient vasoconstriction of arterioles</span> (ثوانٍ لدقائق).
+            </div>
+          </div>
+          <!-- 3D SVG #4 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normal Venule vs Endothelial Retraction">
+              <defs>
+                <radialGradient id="lumenBg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef9c3"></stop><stop offset="100%" stop-color="#fde047" stop-opacity="0.7"></stop></radialGradient>
+                <radialGradient id="rbc3d" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fca5a5"></stop><stop offset="55%" stop-color="#dc2626"></stop><stop offset="100%" stop-color="#7f1d1d"></stop></radialGradient>
+                <filter id="ds4"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.35"></feDropShadow></filter>
+              </defs>
+              <!-- Panel A: Normal Venule -->
+              <text x="105" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">A. NORMAL VENULE</text>
+              <g filter="url(#ds4)">
+                <circle cx="105" cy="135" r="72" fill="#f472b6" stroke="#be185d" stroke-width="5"></circle>
+                <circle cx="105" cy="135" r="56" fill="url(#lumenBg)"></circle>
+                <!-- Nuclei of endothelial cells -->
+                <ellipse cx="105" cy="71" rx="18" ry="6" fill="#1d4ed8"></ellipse>
+                <ellipse cx="105" cy="199" rx="18" ry="6" fill="#1d4ed8"></ellipse>
+                <ellipse cx="42" cy="135" rx="6" ry="18" fill="#1d4ed8"></ellipse>
+                <!-- RBCs -->
+                <ellipse cx="95" cy="122" rx="14" ry="8" transform="rotate(-20 95 122)" fill="url(#rbc3d)"></ellipse>
+                <ellipse cx="118" cy="146" rx="14" ry="8" transform="rotate(25 118 146)" fill="url(#rbc3d)"></ellipse>
+                <ellipse cx="92" cy="152" rx="12" ry="7" fill="url(#rbc3d)"></ellipse>
+              </g>
+              <text x="105" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#cbd5e1">Tight Junctions Intact</text>
+              <text x="105" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#94a3b8">(No Fluid Leakage)</text>
+
+              <!-- Divider -->
+              <line x1="210" y1="20" x2="210" y2="275" stroke="#475569" stroke-dasharray="5,5" stroke-width="2"></line>
+
+              <!-- Panel B: Injured Venule with Gaps -->
+              <text x="315" y="24" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#fb7185">B. MEDIATOR INJURY</text>
+              <g filter="url(#ds4)">
+                <!-- Basement membrane outer ring -->
+                <circle cx="315" cy="135" r="74" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6,3"></circle>
+                <!-- Lumen -->
+                <circle cx="315" cy="135" r="64" fill="url(#lumenBg)"></circle>
+                <!-- Contracted Endothelial arcs with GAPS -->
+                <path d="M262,92 A66,66 0 0,1 350,78" fill="none" stroke="#ec4899" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M376,120 A66,66 0 0,1 358,186" fill="none" stroke="#ec4899" stroke-width="14" stroke-linecap="round"></path>
+                <path d="M322,200 A66,66 0 0,1 255,155" fill="none" stroke="#ec4899" stroke-width="14" stroke-linecap="round"></path>
+                <!-- Leakage cloud -->
+                <ellipse cx="378" cy="212" rx="34" ry="20" fill="#fde047" opacity="0.45"></ellipse>
+                <!-- Leakage Arrow -->
+                <path d="M332,162 L372,205" stroke="#0f172a" stroke-width="4" stroke-linecap="round"></path>
+                <polygon points="376,210 364,206 373,196" fill="#0f172a"></polygon>
+              </g>
+              <text x="315" y="130" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">Electrolytes,</text>
+              <text x="315" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">Fluid, Protein</text>
+              <text x="315" y="255" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#fda4af">Endothelial Retraction</text>
+              <text x="315" y="271" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#fde047">&amp; Gap Formation (Reversible)</text>
+            </svg>
+            <div class="svg-caption">الشكل 4: مقارنة الوريد الطبيعي (A) وتقلص البطانة وتكوين الفجوات (B)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 5</span>
+          <h3 class="card-title">الضغط الهيدروستاتيكي والاستجابة ثنائية الطور <span class="en">Hydrostatic Pressure &amp; Biphasic Response</span></h3>
+          <span class="slide-tag">Slide 5</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>مصدر الوسائط الوعائية:</strong> الـ <span class="en">Vasoactive mediators</span> تنفرز من مصدرين: البلازما <span class="en">plasma</span> والخلايا <span class="en">cellular sources</span>.</li>
+              <li><strong>ميكانيكية الضغط الهيدروستاتيكي (مهم جداً!):</strong>
+                <ul>
+                  <li><strong>تضيّق الوريدات بعد الشعيرات <span class="en">Vasoconstriction of post-capillary venules</span>:</strong> يرفع الضغط الهيدروستاتيكي داخل الشعيرات <span class="en">↑ hydrostatic pressure</span> ← فيقوّي تكوين الوذمة <span class="en">potentiates edema</span>.</li>
+                  <li><strong>توسّع الوريدات <span class="en">Vasodilation of venules</span>:</strong> يقلل الضغط الهيدروستاتيكي <span class="en">↓ hydrostatic pressure</span> ← فيمنع/يثبط خروج السوائل <span class="en">inhibits fluid movement</span>.</li>
+                </ul>
+              </li>
+              <li><strong>تقلص البطانة <span class="en">Endothelial cell contraction</span>:</strong> الوسائط ترتبط بمستقبلات خاصة على خلايا البطانة فتتقلص وتفتح فجوات (<span class="en">reversible</span>) ويصير تسرّب للسوائل <span class="en">extravasation</span>.</li>
+              <li><strong>الاستجابة ثنائية الطور <span class="en">Biphasic Response</span>:</strong> عند حدوث إصابة مباشرة خفيفة للبطانة <span class="en">mild direct injury to endothelium</span> تصير النفاذية على مرحلتين:
+                <br>• <strong>المرحلة الأولى (المبكرة):</strong> خلال <strong>30 دقيقة</strong> <span class="en">within 30 minutes</span>.
+                <br>• <strong>المرحلة الثانية (المتأخرة):</strong> بعد <strong>3 إلى 5 ساعات</strong> <span class="en">after 3 to 5 hours</span>.
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ لوفة امتحان قوية:</span>
+              فرّق زين! <strong>تضيّق</strong> الـ <span class="en">post-capillary venules</span> يسوي احتباس ويرفع الضغط ويزيد الـ Edema، بينما <strong>توسّع</strong> الـ <span class="en">venules</span> يسهّل التصريف ويقلل الضغط ويمنع الـ Edema!
+            </div>
+          </div>
+          <!-- 3D SVG #5 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biphasic Permeability Response Curve">
+              <defs>
+                <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.55"></stop>
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"></stop>
+                </linearGradient>
+                <filter id="ds5"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- Title -->
+              <text x="210" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#22d3ee">Biphasic Vascular Permeability Response</text>
+              <!-- Axes -->
+              <line x1="55" y1="225" x2="390" y2="225" stroke="#94a3b8" stroke-width="2.5"></line>
+              <line x1="55" y1="50" x2="55" y2="225" stroke="#94a3b8" stroke-width="2.5"></line>
+              <!-- Grid lines -->
+              <line x1="55" y1="165" x2="385" y2="165" stroke="#334155" stroke-dasharray="4,4"></line>
+              <line x1="55" y1="105" x2="385" y2="105" stroke="#334155" stroke-dasharray="4,4"></line>
+              <!-- Curve Area -->
+              <path d="M55,225 C75,225 90,85 115,85 C140,85 160,190 195,190 C235,190 255,70 295,70 C335,70 355,195 385,215 L385,225 Z" fill="url(#curveFill)"></path>
+              <!-- Curve Line -->
+              <path d="M55,225 C75,225 90,85 115,85 C140,85 160,190 195,190 C235,190 255,70 295,70 C335,70 355,195 385,215" fill="none" stroke="#22d3ee" stroke-width="4" filter="url(#ds5)"></path>
+              <!-- Peak 1 -->
+              <circle cx="115" cy="85" r="7" fill="#fbbf24" stroke="#fff" stroke-width="2"></circle>
+              <rect x="64" y="46" width="102" height="26" rx="6" fill="#0f172a" stroke="#fbbf24"></rect>
+              <text x="115" y="63" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fde047">Phase 1: 30 min</text>
+              <!-- Peak 2 -->
+              <circle cx="295" cy="70" r="7" fill="#fb7185" stroke="#fff" stroke-width="2"></circle>
+              <rect x="234" y="34" width="122" height="26" rx="6" fill="#0f172a" stroke="#fb7185"></rect>
+              <text x="295" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fda4af">Phase 2: 3–5 hrs</text>
+              <!-- Axis Labels -->
+              <text x="220" y="250" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1">Time After Mild Direct Endothelial Injury</text>
+              <text x="24" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1" transform="rotate(-90 24 140)">Permeability</text>
+              <!-- Hemodynamic mini-box -->
+              <rect x="35" y="264" width="350" height="26" rx="7" fill="#0f172a" stroke="#38bdf8"></rect>
+              <text x="210" y="281" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#7dd3fc">Post-capillary Venule Constriction → ↑ Hydrostatic Pressure → Edema</text>
+            </svg>
+            <div class="svg-caption">الشكل 5: منحنى الاستجابة ثنائية الطور (30 دقيقة ثم 3–5 ساعات)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 6</span>
+          <h3 class="card-title">ميكانيكية الالتهاب والوذمة: Transudate vs. Exudate وأنواع النضح</h3>
+          <span class="slide-tag">Slides 6–7</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <div class="sub-heading">⚙️ خطوات ميكانيكية الالتهاب الـ 4 (سلايد 6):</div>
+            <ul>
+              <li>1. <span class="en">Vasodilation</span> (توسّع الأوعية) ← 2. <span class="en">Exudation - Edema</span> (نضح السوائل والوذمة) ← 3. <span class="en">Emigration of cells</span> (هجرة الخلايا البيضاء) ← 4. <span class="en">Chemotaxis</span> (الانجذاب الكيميائي).</li>
+            </ul>
+            <div class="sub-heading">💧 الوذمة <span class="en">Edema</span> وأنواعها:</div>
+            <ul>
+              <li><strong>تعريف الـ <span class="en">Edema</span>:</strong> تجمّع السوائل في الحيز خارج الأوعية والأنسجة الخلالية <span class="en">extravascular compartment &amp; interstitial tissues</span>.</li>
+              <li><strong>1. <span class="en">Transudate</span>:</strong> سائل وذمة قليل البروتين <span class="en">low protein</span>، وكثافته النوعية <strong>أقل من 1.015</strong> (<span class="en">Specific gravity &lt; 1.015</span>).</li>
+              <li><strong>2. <span class="en">Exudate</span>:</strong> سائل وذمة عالي البروتين <span class="en">high protein</span>، وكثافته النوعية <strong>أكثر من 1.015</strong> (<span class="en">Specific gravity &gt; 1.015</span>)، وغالباً يحتوي خلايا التهابية. يظهر مبكراً في الالتهاب الحاد وبإصابات خفيفة مثل <strong>حروق الشمس <span class="en">sunburn</span></strong> أو <strong>فقاعات الرضوض <span class="en">traumatic blisters</span></strong>.</li>
+            </ul>
+            <div class="sub-heading">🧪 نوعا الـ Exudate (سلايد 7):</div>
+            <ul>
+              <li><strong>A. <span class="en">Fibrinous exudate</span>:</strong> يحتوي كميات كبيرة من <strong>الفايبرين <span class="en">fibrin</span></strong> بسبب تفعيل نظام التخثر <span class="en">coagulation system</span>. لما يصير على الأغشية المصلية (الجنب أو التامور) نسميه <span class="en">fibrinous pleuritis</span> أو <span class="en">fibrinous pericarditis</span>.</li>
+              <li><strong>B. <span class="en">Purulent exudate (or effusion)</span>:</strong> نضح قيحي غني بالخلايا، يرتبط بالتهابات البكتيريا المقيّحة <span class="en">pyogenic bacterial infections</span>، والخلية السائدة بيه هي <strong><span class="en">PMNs (Neutrophils)</span></strong>.</li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">⚠️ رقم ذهبي للامتحان:</span>
+              الحد الفاصل بين Transudate و Exudate هو الكثافة النوعية <strong><span class="en">1.015</span></strong>! أقل = Transudate، أكثر = Exudate.
+            </div>
+          </div>
+          <!-- 3D SVG #6 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transudate vs Exudate 3D Tubes">
+              <defs>
+                <linearGradient id="glassTube" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"></stop>
+                  <stop offset="25%" stop-color="#ffffff" stop-opacity="0.08"></stop>
+                  <stop offset="85%" stop-color="#ffffff" stop-opacity="0.05"></stop>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.3"></stop>
+                </linearGradient>
+                <linearGradient id="transLiq" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.8"></stop>
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.7"></stop>
+                </linearGradient>
+                <linearGradient id="exudLiq" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity="0.9"></stop>
+                  <stop offset="100%" stop-color="#ca8a04" stop-opacity="0.95"></stop>
+                </linearGradient>
+                <filter id="ds6"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- Tube 1: Transudate -->
+              <g filter="url(#ds6)">
+                <rect x="65" y="55" width="76" height="175" rx="34" fill="url(#glassTube)" stroke="#7dd3fc" stroke-width="2"></rect>
+                <path d="M68,125 L138,125 L138,196 A31,31 0 0,1 68,196 Z" fill="url(#transLiq)"></path>
+                <ellipse cx="103" cy="125" rx="35" ry="6" fill="#e0f2fe" opacity="0.7"></ellipse>
+              </g>
+              <text x="103" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#7dd3fc">TRANSUDATE</text>
+              <text x="103" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#38bdf8">SG &lt; 1.015</text>
+              <text x="103" y="269" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#cbd5e1">Low Protein • Clear</text>
+
+              <!-- Tube 2: Exudate -->
+              <g filter="url(#ds6)">
+                <rect x="265" y="55" width="76" height="175" rx="34" fill="url(#glassTube)" stroke="#fbbf24" stroke-width="2"></rect>
+                <path d="M268,110 L338,110 L338,196 A31,31 0 0,1 268,196 Z" fill="url(#exudLiq)"></path>
+                <ellipse cx="303" cy="110" rx="35" ry="6" fill="#fef08a" opacity="0.85"></ellipse>
+                <!-- Fibrin strands & PMN cells inside Exudate -->
+                <path d="M276,135 Q303,148 330,130 M280,160 Q305,145 328,168" stroke="#be123c" stroke-width="2.2" fill="none" opacity="0.75"></path>
+                <circle cx="290" cy="185" r="7" fill="#fff" stroke="#7c3aed" stroke-width="2"></circle>
+                <circle cx="315" cy="195" r="7" fill="#fff" stroke="#7c3aed" stroke-width="2"></circle>
+                <circle cx="298" cy="208" r="6" fill="#fff" stroke="#7c3aed" stroke-width="2"></circle>
+              </g>
+              <text x="303" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#fde047">EXUDATE</text>
+              <text x="303" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fbbf24">SG &gt; 1.015</text>
+              <text x="303" y="269" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#cbd5e1">High Protein + PMNs</text>
+              <text x="303" y="285" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#fda4af">Fibrinous | Purulent</text>
+            </svg>
+            <div class="svg-caption">الشكل 6: الفرق البصري بين Transudate (&lt;1.015) و Exudate (&gt;1.015)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 7</span>
+          <h3 class="card-title">الوسائط الخلوية والعدلات والانفجار التنفسي <span class="en">Neutrophils (PMNs) &amp; Respiratory Burst</span></h3>
+          <span class="slide-tag">Slides 7–8</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>مصادر الوسائط الخلوية (7 مصادر — سلايد 7):</strong> <span class="en">Platelets</span>، <span class="en">Basophils</span>، <span class="en">PMNs</span>، <span class="en">Endothelial cells</span>، <span class="en">Monocyte/macrophages</span>، <span class="en">Tissue mast cells</span>، و<strong>النسيج المصاب نفسه <span class="en">injured tissue itself</span></strong>.</li>
+              <li><strong>1. العدلات <span class="en">Neutrophils (PMNs)</span>:</strong> هي <strong>اللاعب الخلوي الرئيسي</strong> في الالتهاب الحاد <span class="en">major cellular participant in acute inflammation</span>.</li>
+              <li><strong>الشكل:</strong> سايتوبلازم محبب <span class="en">granulated cytoplasm</span> ونواة تحتوي <strong>أكثر من فصّين <span class="en">&gt; 2 lobes</span></strong>.</li>
+              <li><strong>دورة حياتها:</strong> تُخزن في <strong>نخاع العظم <span class="en">bone marrow</span></strong>، تدور بالدم، وتتجمع بسرعة بمكان الإصابة.</li>
+              <li><strong>محفّزات تنشيطها (4):</strong> محفزات البلعمة <span class="en">phagocytic stimuli</span>، <span class="en">cytokines</span>، <span class="en">chemotactic mediators</span>، أو معقدات <span class="en">antigen-antibody complexes</span> ترتبط بمستقبلات سطحها.</li>
+              <li><strong>الانفجار التنفسي <span class="en">Respiratory Burst</span> (رسم سلايد 8):</strong>
+                عند بلعمة البكتيريا، يتحول الأوكسجين <span class="en">O₂</span> عبر أنزيم <span class="en">NADPH oxidase</span> إلى <span class="en">O₂⁻</span>، ثم عبر <span class="en">SOD</span> إلى <span class="en">H₂O₂</span>، واللي ينتج سلاحين قاتلين:
+                <br>• عبر <span class="en">Myeloperoxidase</span> ← <strong><span class="en">HOCl (OCl⁻)</span></strong> (الأقوى).
+                <br>• عبر الحديد <span class="en">Fe²⁺</span> ← <strong><span class="en">•OH</span></strong> (جذر الهيدروكسيل).
+                مع تفعيل حبيبات العدلة والأنزيمات الهاضمة <span class="en">degradative enzymes</span>.
+              </li>
+            </ul>
+            <div class="callout callout-trap">
+              <span class="callout-title">🔥 لوفة امتحان ذهبية:</span>
+              بمجرد أن تدخل الـ <span class="en">PMNs</span> إلى النسيج المصاب، <strong>لا تعود أبداً للدورة الدموية</strong> (<span class="en">they do NOT re-enter the circulation</span>)!
+            </div>
+          </div>
+          <!-- 3D SVG #7 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Neutrophil Respiratory Burst">
+              <defs>
+                <radialGradient id="pmnBody" cx="35%" cy="25%" r="75%">
+                  <stop offset="0%" stop-color="#fbcfe8"></stop>
+                  <stop offset="55%" stop-color="#f472b6"></stop>
+                  <stop offset="100%" stop-color="#9d174d"></stop>
+                </radialGradient>
+                <radialGradient id="nucLobe" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#a5b4fc"></stop>
+                  <stop offset="50%" stop-color="#4f46e5"></stop>
+                  <stop offset="100%" stop-color="#1e1b4b"></stop>
+                </radialGradient>
+                <filter id="ds7"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.45"></feDropShadow></filter>
+              </defs>
+              <!-- 3D Neutrophil Cell -->
+              <circle cx="210" cy="152" r="128" fill="url(#pmnBody)" filter="url(#ds7)"></circle>
+              <ellipse cx="165" cy="70" rx="45" ry="16" fill="#fff" opacity="0.28" transform="rotate(-18 165 70)"></ellipse>
+              <!-- Multilobed Nucleus (3 lobes connected) -->
+              <g filter="url(#ds7)">
+                <path d="M185,92 Q225,85 245,105 Q272,132 288,160" stroke="#312e81" stroke-width="10" fill="none"></path>
+                <ellipse cx="172" cy="96" rx="34" ry="22" transform="rotate(-15 172 96)" fill="url(#nucLobe)"></ellipse>
+                <ellipse cx="255" cy="112" rx="30" ry="22" transform="rotate(20 255 112)" fill="url(#nucLobe)"></ellipse>
+                <ellipse cx="292" cy="168" rx="26" ry="30" transform="rotate(-10 292 168)" fill="url(#nucLobe)"></ellipse>
+              </g>
+              <!-- Phagocytic Vacuole with Bacteria -->
+              <circle cx="195" cy="222" r="36" fill="#fff1f2" stroke="#9f1239" stroke-width="3"></circle>
+              <ellipse cx="185" cy="218" rx="11" ry="4.5" transform="rotate(-20 185 218)" fill="#dc2626"></ellipse>
+              <ellipse cx="206" cy="228" rx="11" ry="4.5" transform="rotate(25 206 228)" fill="#dc2626"></ellipse>
+              <ellipse cx="192" cy="234" rx="10" ry="4" fill="#dc2626"></ellipse>
+              <!-- Respiratory Burst Pathway -->
+              <g font-family="Inter, sans-serif" font-weight="800">
+                <rect x="92" y="132" width="48" height="20" rx="5" fill="#0f172a"></rect><text x="116" y="146" text-anchor="middle" font-size="10" fill="#38bdf8">O₂→O₂⁻</text>
+                <rect x="150" y="132" width="44" height="20" rx="5" fill="#b91c1c"></rect><text x="172" y="146" text-anchor="middle" font-size="10" fill="#fff">H₂O₂</text>
+                <rect x="108" y="162" width="58" height="20" rx="5" fill="#991b1b"></rect><text x="137" y="176" text-anchor="middle" font-size="10" fill="#fde047">HOCl</text>
+                <rect x="176" y="162" width="42" height="20" rx="5" fill="#991b1b"></rect><text x="197" y="176" text-anchor="middle" font-size="10" fill="#fde047">•OH</text>
+                <!-- Lightning into vacuole -->
+                <path d="M150,183 L175,205 M197,183 L197,198" stroke="#fde047" stroke-width="3" stroke-linecap="round"></path>
+              </g>
+              <!-- Granules -->
+              <circle cx="110" cy="210" r="5" fill="#7e22ce"></circle>
+              <circle cx="126" cy="228" r="5" fill="#7e22ce"></circle>
+              <circle cx="260" cy="222" r="5" fill="#7e22ce"></circle>
+              <circle cx="275" cy="208" r="5" fill="#7e22ce"></circle>
+              <!-- Top Label -->
+              <rect x="15" y="10" width="160" height="22" rx="6" fill="#0f172a" stroke="#f472b6"></rect>
+              <text x="95" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fbcfe8">Neutrophil (&gt;2 Lobes)</text>
+              <rect x="248" y="10" width="156" height="22" rx="6" fill="#0f172a" stroke="#fde047"></rect>
+              <text x="326" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fde047">Respiratory Burst</text>
+            </svg>
+            <div class="svg-caption">الشكل 7: خلية العدلة (PMN) ومسار الانفجار التنفسي (NADPH / SOD / MPO)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 8 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 8</span>
+          <h3 class="card-title">بقية خلايا الالتهاب <span class="en">Monocytes, Basophils, Eosinophils &amp; Platelets</span></h3>
+          <span class="slide-tag">Slides 8–9</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>2. الوحيدات والبلعميات <span class="en">Monocytes / Macrophages</span>:</strong> مهمة بالالتهاب <strong>الحاد والمزمن معاً</strong> <span class="en">acute &amp; chronic</span>. نواتها <strong>مفردة أو تشبه الكلية <span class="en">single-lobed or kidney-shaped</span></strong>. تنشأ من نخاع العظم، وتخرج من الدم للأنسجة لتتحول إلى <strong><span class="en">resident macrophages</span></strong> تبتلع وتعالج الميكروبات.</li>
+              <li><strong>3. القعدات والخلايا الصارية <span class="en">Basophils / Mast Cells</span>:</strong> مهمة بـ <strong>تفاعلات الحساسية <span class="en">allergic hypersensitivity reactions</span></strong>. تنظم نفاذية الأوعية وتقلص العضلات الملساء للشعب الهوائية <span class="en">bronchial smooth muscle tone</span>. تحمل على سطحها مستقبلات <strong><span class="en">IgE</span></strong>. الـ Basophils تدور بالدم بأعداد قليلة وتگدر تهاجر للأنسجة.</li>
+              <li><strong>4. الحمضات <span class="en">Eosinophils</span>:</strong> أساسية بـ <strong>الدفاع ضد الطفيليات <span class="en">defense against parasites</span></strong>، وكذلك الحساسية والربو <span class="en">allergic &amp; asthmatic responses</span>. نواتها بنفسجية وحبيباتها وردية <span class="en">pink granules</span>، وتحتوي <span class="en">leukotrienes</span> و <span class="en">acid phosphatase</span>.</li>
+              <li><strong>5. الصفيحات الدموية <span class="en">Platelets</span>:</strong> دورها الأساسي <strong>إرقاء الدم <span class="en">normal hemostasis</span></strong> وتنظيم الالتهاب. تفرز وسائط وعائية <span class="en">vasoactive substances</span> وعوامل نمو <span class="en">growth factors</span> تنظم تكاثر الخلايا اللحمة المتوسطة <span class="en">mesenchymal cell proliferation</span>. (تحتوي <span class="en">Vacuoles, Granules, Microtubules</span>).</li>
+            </ul>
+          </div>
+          <!-- 3D SVG #8 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Atlas of 4 Inflammatory Cells">
+              <defs>
+                <radialGradient id="cMono" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bae6fd"></stop><stop offset="100%" stop-color="#0284c7"></stop></radialGradient>
+                <radialGradient id="cBaso" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e9d5ff"></stop><stop offset="100%" stop-color="#6b21a8"></stop></radialGradient>
+                <radialGradient id="cEos" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecdd3"></stop><stop offset="100%" stop-color="#be123c"></stop></radialGradient>
+                <radialGradient id="cPlat" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef08a"></stop><stop offset="100%" stop-color="#b45309"></stop></radialGradient>
+                <filter id="ds8"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- 1. Monocyte -->
+              <g filter="url(#ds8)">
+                <circle cx="105" cy="75" r="46" fill="url(#cMono)"></circle>
+                <!-- Kidney nucleus -->
+                <path d="M88,52 C70,62 72,95 96,100 C115,104 126,90 116,78 C108,70 116,58 106,52 C98,48 92,50 88,52 Z" fill="#1e3a8a"></path>
+              </g>
+              <text x="105" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#7dd3fc">Monocyte (Kidney Nucleus)</text>
+
+              <!-- 2. Basophil/Mast Cell -->
+              <g filter="url(#ds8)">
+                <circle cx="315" cy="75" r="46" fill="url(#cBaso)"></circle>
+                <circle cx="300" cy="65" r="6" fill="#3b0764"></circle><circle cx="322" cy="60" r="6" fill="#3b0764"></circle>
+                <circle cx="330" cy="82" r="6" fill="#3b0764"></circle><circle cx="305" cy="88" r="6" fill="#3b0764"></circle>
+                <circle cx="316" cy="75" r="6" fill="#3b0764"></circle>
+                <!-- IgE Y-receptors -->
+                <path d="M315,28 L315,20 M315,20 L310,14 M315,20 L320,14" stroke="#fde047" stroke-width="2.5"></path>
+              </g>
+              <text x="315" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#d8b4fe">Mast/Basophil (IgE • Allergy)</text>
+
+              <!-- 3. Eosinophil -->
+              <g filter="url(#ds8)">
+                <circle cx="105" cy="215" r="46" fill="url(#cEos)"></circle>
+                <!-- Bilobed purple nucleus -->
+                <ellipse cx="88" cy="215" rx="14" ry="20" fill="#4c1d95"></ellipse>
+                <ellipse cx="122" cy="215" rx="14" ry="20" fill="#4c1d95"></ellipse>
+                <line x1="98" y1="215" x2="112" y2="215" stroke="#4c1d95" stroke-width="6"></line>
+                <circle cx="105" cy="186" r="4" fill="#fb7185"></circle><circle cx="105" cy="242" r="4" fill="#fb7185"></circle>
+              </g>
+              <text x="105" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fda4af">Eosinophil (Parasites • Pink)</text>
+
+              <!-- 4. Platelet -->
+              <g filter="url(#ds8)">
+                <path d="M275,210 Q282,175 318,178 Q352,182 355,215 Q350,248 312,250 Q276,248 275,210 Z" fill="url(#cPlat)"></path>
+                <circle cx="300" cy="208" r="8" fill="#9f1239"></circle>
+                <circle cx="328" cy="220" r="7" fill="#9f1239"></circle>
+                <circle cx="322" cy="196" r="6" fill="#fff" opacity="0.85"></circle>
+                <line x1="292" y1="228" x2="318" y2="236" stroke="#334155" stroke-width="2.5"></line>
+              </g>
+              <text x="315" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fde047">Platelet (Hemostasis • GF)</text>
+            </svg>
+            <div class="svg-caption">الشكل 8: أطلس الخلايا الالتهابية الأربعة (3D Medical Atlas)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 9 -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 9</span>
+          <h3 class="card-title">مصير ونتائج الالتهاب الحاد <span class="en">Outcomes of Acute Inflammation</span></h3>
+          <span class="slide-tag">Slides 10–11</span>
+        </div>
+        <div class="card-grid">
+          <div class="card-content">
+            <ul>
+              <li><strong>ليش الالتهاب الحاد غالباً ينتهي من كيفه (<span class="en">self-limited</span>)؟</strong> بسبب عاملين: (1) المكونات التنظيمية <span class="en">regulatory components</span>، و (2) قصر عمر العدلات <span class="en">short life span of neutrophils</span>.</li>
+              <li><strong>1. الشفاء التام <span class="en">Resolution</span>:</strong> رجوع التركيب والوظيفة الطبيعية للنسيج، ويشمل 3 خطوات: إزالة الخلايا الميتة <span class="en">removal of dead cells</span>، تنظيف خلايا الاستجابة الحادة <span class="en">clearance of acute cells</span>، وإعادة بناء السدى <span class="en">re-establishment of stroma</span>.</li>
+              <li><strong>2. التندّب <span class="en">Scar / Fibrosis</span>:</strong> إذا كان تلف النسيج <strong>غير عكسي <span class="en">irreversibly injured</span></strong>، يتبدل النسيج الطبيعي بندبة حتى بعد القضاء على المسبب.</li>
+              <li><strong>3. الخرّاج <span class="en">Abscess</span>:</strong> إذا تحاصرت منطقة الالتهاب الحاد بخلايا التهابية وتليف <span class="en">walled off</span>، نواتج الـ <span class="en">PMNs</span> تدمر النسيج وتكوّن خراج. وحسب مخطط سلايد 11: <strong><span class="en">Abscess → Ulcer → Fistula OR Sinus</span></strong>.</li>
+              <li><strong>4. الالتهاب المستمر/المزمن <span class="en">Persistent / Chronic Inflammation</span>:</strong> يصير عند الفشل بإزالة المسبب أو العجز عن تفعيل الشفاء. أمثلته بسلايد 11: الفطريات <span class="en">Fungus</span>، الفيروسات <span class="en">Virus</span>، السرطانات <span class="en">Cancers</span>، والسل <span class="en">T.B.</span>.</li>
+            </ul>
+          </div>
+          <!-- 3D SVG #9 -->
+          <div class="svg-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outcomes of Acute Inflammation 3D Flowchart">
+              <defs>
+                <linearGradient id="gInj" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ef4444"></stop><stop offset="100%" stop-color="#991b1b"></stop></linearGradient>
+                <linearGradient id="gAcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316"></stop><stop offset="100%" stop-color="#c2410c"></stop></linearGradient>
+                <linearGradient id="gRes" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"></stop><stop offset="100%" stop-color="#047857"></stop></linearGradient>
+                <linearGradient id="gAbs" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"></stop><stop offset="100%" stop-color="#0369a1"></stop></linearGradient>
+                <linearGradient id="gChr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"></stop><stop offset="100%" stop-color="#6b21a8"></stop></linearGradient>
+                <filter id="ds9"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.4"></feDropShadow></filter>
+              </defs>
+              <!-- Connectors -->
+              <g stroke="#94a3b8" stroke-width="3" fill="none">
+                <line x1="78" y1="145" x2="105" y2="145"></line>
+                <line x1="170" y1="120" x2="170" y2="95"></line>
+                <line x1="170" y1="62" x2="170" y2="44"></line>
+                <line x1="235" y1="145" x2="270" y2="145"></line>
+                <line x1="170" y1="170" x2="170" y2="192"></line>
+                <line x1="170" y1="224" x2="170" y2="242"></line>
+              </g>
+              <!-- Injury -->
+              <g filter="url(#ds9)">
+                <rect x="12" y="122" width="66" height="46" rx="12" fill="url(#gInj)"></rect>
+                <text x="45" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#fff">INJURY</text>
+              </g>
+              <!-- Acute Inflammation -->
+              <g filter="url(#ds9)">
+                <rect x="105" y="120" width="130" height="50" rx="12" fill="url(#gAcu)"></rect>
+                <text x="170" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#fff">ACUTE</text>
+                <text x="170" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffedd5">INFLAMMATION</text>
+              </g>
+              <!-- Top: Resolution -> Fibrosis/Scar -->
+              <g filter="url(#ds9)">
+                <rect x="115" y="62" width="110" height="32" rx="9" fill="url(#gRes)"></rect>
+                <text x="170" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">Resolution</text>
+                <rect x="115" y="12" width="110" height="32" rx="9" fill="#ec4899"></rect>
+                <text x="170" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">Fibrosis / Scar</text>
+              </g>
+              <!-- Right: Chronic Inflammation -->
+              <g filter="url(#ds9)">
+                <rect x="270" y="110" width="138" height="100" rx="12" fill="url(#gChr)"></rect>
+                <text x="339" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#fff">CHRONIC</text>
+                <text x="339" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#f3e8ff">INFLAMMATION</text>
+                <text x="339" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#fde047">Fungus • Virus</text>
+                <text x="339" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#fde047">Cancers • T.B.</text>
+              </g>
+              <!-- Bottom: Abscess -> Ulcer -> Fistula / Sinus -->
+              <g filter="url(#ds9)">
+                <rect x="115" y="192" width="110" height="30" rx="8" fill="url(#gAbs)"></rect>
+                <text x="170" y="211" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">Abscess → Ulcer</text>
+                <rect x="82" y="244" width="80" height="28" rx="8" fill="#0284c7"></rect>
+                <text x="122" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">Fistula</text>
+                <rect x="178" y="244" width="80" height="28" rx="8" fill="#0284c7"></rect>
+                <text x="218" y="262" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fff">Sinus</text>
+              </g>
+            </svg>
+            <div class="svg-caption">الشكل 9: مخطط مصير الالتهاب الحاد (Slide 11 Flowchart)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 10: SLIDE 11 LECTURER REVIEW QUESTIONS -->
+      <article class="study-card">
+        <div class="card-header">
+          <span class="card-num-badge">بطاقة 10</span>
+          <h3 class="card-title">حل أسئلة المراجعة الواردة بنهاية الملزمة <span class="en">Slide 11 Review Questions</span></h3>
+          <span class="slide-tag">Slide 11</span>
+        </div>
+        <div class="card-grid single-col">
+          <div class="card-content">
+            <div class="sub-heading">✅ Q1: True or False (صح أم خطأ):</div>
+            <ul>
+              <li><span class="en">The cause is meaning an etiology.</span> ← <strong>True (صح)</strong>: المسبب يُسمى Etiology.</li>
+              <li><span class="en">Autolysis is a dissolution of dead cells by the cell's own digestive enzymes.</span> ← <strong>True (صح)</strong>: التحلل الذاتي يتم بأنزيمات الخلية نفسها.</li>
+              <li><span class="en">In the acute inflammation response: the initiation is an immediate response of injured tissue with chemokines.</span> ← <strong>True (صح)</strong>.</li>
+              <li><span class="en">The circulating monocytes can exit the circulation to migrate into tissue and become resident macrophages.</span> ← <strong>True (صح)</strong>.</li>
+            </ul>
+            <div class="sub-heading">✅ Q2: Choose the ONE correct answer (اختيارات مراجعة الباثولوجي):</div>
+            <ul>
+              <li>1. <span class="en">Irreversible response to tissue &amp; cell injury</span> ← <strong>B. A necrosis</strong> (النخر غير عكسي).</li>
+              <li>2. <span class="en">Liquefactive necrosis is characterised by</span> ← <strong>B. enzymatic digestion of tissue</strong> (الهضم الأنزيمي للنسيج).</li>
+              <li>3. <span class="en">Early manifestation of cell injury</span> ← <strong>D. cytoplasm changes</strong> (التغيرات السايتوبلازمية تسبق النووية).</li>
+            </ul>
+            <div class="callout callout-mnem">
+              <span class="callout-title">📝 ملاحظة Q3 (Short Essay):</span>
+              الدكتور ذكّر بسؤالين للمراجعة من المحاضرات السابقة: تعداد 5 أنواع من الإصابات العكسية (<span class="en">Reversible cell injury</span>) والمقارنة بـ 5 نقاط بين التنكس (<span class="en">Degeneration</span>) والنخر (<span class="en">Necrosis</span>).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: الزبدة والمقارنات (HIGH-YIELD TABLES & ALGORITHMS)
+         ========================================================= -->
+    <section id="sec-summary" class="section-panel">
+      <div class="section-intro">
+        <div>
+          <h2>📊 القسم الثاني: الزبدة، الجداول المقارنة، والأرقام الذهبية</h2>
+          <p>كل المقارنات والأرقام والتواريخ ومخطط القرار بصفحة واحدة للمراجعة السريعة قبل الامتحان.</p>
+        </div>
+      </div>
+
+      <!-- KEY NUMBERS STRIP -->
+      <div class="numbers-grid">
+        <div class="num-pill-card"><div class="num-val">&lt; 1000 BC</div><div class="num-desc">أول ذكر لعلامات الالتهاب (مصر القديمة)</div></div>
+        <div class="num-pill-card"><div class="num-val">2nd Century</div><div class="num-desc">Aulus Celsus وصف أول 4 علامات</div></div>
+        <div class="num-pill-card"><div class="num-val">19th Century</div><div class="num-desc">Rudolf Virchow أضاف Functio laesa</div></div>
+        <div class="num-pill-card"><div class="num-val">Sec – Min</div><div class="num-desc">مدة التضيّق المؤقت للشريّنات</div></div>
+        <div class="num-pill-card"><div class="num-val">30 min</div><div class="num-desc">الطور الأول للاستجابة ثنائية الطور</div></div>
+        <div class="num-pill-card"><div class="num-val">3 – 5 hrs</div><div class="num-desc">الطور الثاني للاستجابة ثنائية الطور</div></div>
+        <div class="num-pill-card"><div class="num-val">Min – Hrs</div><div class="num-desc">تصريف السوائل عبر اللمفاويات</div></div>
+        <div class="num-pill-card"><div class="num-val">&lt; 1.015</div><div class="num-desc">الكثافة النوعية للـ Transudate</div></div>
+        <div class="num-pill-card"><div class="num-val">&gt; 1.015</div><div class="num-desc">الكثافة النوعية للـ Exudate</div></div>
+        <div class="num-pill-card"><div class="num-val">&gt; 2 Lobes</div><div class="num-desc">فصوص نواة العدلات (PMNs)</div></div>
+      </div>
+
+      <!-- TABLE 1: CARDINAL SIGNS -->
+      <div class="table-card">
+        <div class="table-card-title">1. جدول العلامات الخمس الأساسية للالتهاب (Cardinal Signs)</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>المصطلح اللاتيني</th>
+                <th>المعنى بالإنكليزي والعربي</th>
+                <th>السبب الباثولوجي بالملزمة</th>
+                <th>العالم والقرن</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="en">Rubor</span></td><td>Redness (احمرار)</td><td><span class="en">Hyperaemia</span> (Vasodilation)</td><td>Aulus Celsus (2nd Century)</td></tr>
+              <tr><td><span class="en">Calor</span></td><td>Heat / Warmth (حرارة)</td><td><span class="en">Hyperaemia</span></td><td>Aulus Celsus (2nd Century)</td></tr>
+              <tr><td><span class="en">Tumor</span></td><td>Swelling (تورّم)</td><td><span class="en">Exudation</span> (Edema)</td><td>Aulus Celsus (2nd Century)</td></tr>
+              <tr><td><span class="en">Dolor</span></td><td>Pain (ألم)</td><td><span class="en">Nerve</span> + <span class="en">Chemical mediators</span></td><td>Aulus Celsus (2nd Century)</td></tr>
+              <tr><td><span class="en">Functio laesa</span></td><td>Loss of Function (فقدان الوظيفة)</td><td>ألم + تورّم + تلف النسيج</td><td>Rudolf Virchow (19th Century)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 2: TRANSUDATE VS EXUDATE -->
+      <div class="table-card">
+        <div class="table-card-title">2. مقارنة Transudate vs. Exudate وأنواع النضح (Fibrinous vs. Purulent)</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th><span class="en">Transudate</span></th>
+                <th><span class="en">Exudate</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الكثافة النوعية (SG)</strong></td><td><span class="en">&lt; 1.015</span></td><td><span class="en">&gt; 1.015</span></td></tr>
+              <tr><td><strong>محتوى البروتين</strong></td><td>قليل (<span class="en">Low protein</span>)</td><td>عالي (<span class="en">High protein</span>)</td></tr>
+              <tr><td><strong>الخلايا الالتهابية</strong></td><td>قليلة/معدومة</td><td>يحتوي غالباً خلايا التهابية</td></tr>
+              <tr><td><strong>أمثلة وأنواع</strong></td><td>وذمة غير التهابية</td><td>مبكراً في <span class="en">Sunburn</span> و <span class="en">Traumatic blisters</span>.<br>• <strong><span class="en">Fibrinous</span>:</strong> فايبرين عالي (تفعيل التخثر) ← <span class="en">Fibrinous pleuritis / pericarditis</span>.<br>• <strong><span class="en">Purulent</span>:</strong> خلايا بارزة + بكتيريا مقيّحة (<span class="en">pyogenic</span>) ← تسوده <span class="en">PMNs</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 3: VASCULAR HEMODYNAMICS -->
+      <div class="table-card">
+        <div class="table-card-title">3. جدول ديناميكية الأوعية والنفاذية (Vascular Hemodynamics)</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>الحدث الوعائي</th>
+                <th>التأثير الفسيولوجي</th>
+                <th>النتيجة السريرية / الملاحظة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="en">Transient arteriolar vasoconstriction</span></td><td>تضيّق مؤقت (عصبي + كيميائي)</td><td>أول استجابة وعائية؛ تزول خلال ثوانٍ لدقائق.</td></tr>
+              <tr><td><span class="en">Precapillary arteriolar vasodilation</span></td><td>زيادة تدفق الدم (<span class="en">Hyperemia</span>)</td><td>تسبب الاحمرار (<span class="en">Rubor</span>) والحرارة (<span class="en">Calor</span>).</td></tr>
+              <tr><td><span class="en">Post-capillary venule vasoconstriction</span></td><td><strong>يرفع</strong> الضغط الهيدروستاتيكي (<span class="en">↑ HP</span>)</td><td>يقوّي تكوين الوذمة (<span class="en">Potentiates edema</span>).</td></tr>
+              <tr><td><span class="en">Venule vasodilation</span></td><td><strong>يقلل</strong> الضغط الهيدروستاتيكي (<span class="en">↓ HP</span>)</td><td>يثبّط خروج السوائل (<span class="en">Inhibits fluid movement</span>).</td></tr>
+              <tr><td><span class="en">Mild direct endothelial injury</span></td><td>استجابة ثنائية الطور (<span class="en">Biphasic</span>)</td><td>نفاذية خلال <strong>30 دقيقة</strong> ثم زيادة ثانية بعد <strong>3–5 ساعات</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 4: 5 INFLAMMATORY CELLS -->
+      <div class="table-card">
+        <div class="table-card-title">4. المقارنة الشاملة للخلايا الالتهابية الخمس</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>الخلية</th>
+                <th>النواة والشكل</th>
+                <th>الدور الرئيسي</th>
+                <th>وسائط / مستقبلات</th>
+                <th>معلومة امتحان ذهبية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="en">Neutrophils (PMNs)</span></td><td>سايتوبلازم محبب + نواة <strong>&gt; 2 lobes</strong></td><td>اللاعب الرئيسي بالالتهاب الحاد + البلعمة</td><td>Respiratory Burst (<span class="en">HOCl, •OH</span>)</td><td><strong>لا تعود للدم أبداً</strong> بعد دخول النسيج!</td></tr>
+              <tr><td><span class="en">Monocytes / Macrophages</span></td><td>نواة مفردة أو <strong>تشبه الكلية</strong></td><td>مهمة بالالتهاب <strong>الحاد والمزمن</strong></td><td>معالجة وبلعمة الميكروبات</td><td>تتحول بالأنسجة إلى <span class="en">Resident macrophages</span>.</td></tr>
+              <tr><td><span class="en">Basophils / Mast Cells</span></td><td>محببة (Granulated)</td><td>تفاعلات الحساسية (<span class="en">Allergy</span>)</td><td>مستقبلات <strong><span class="en">IgE</span></strong></td><td>تنظم النفاذية و <span class="en">bronchial smooth muscle tone</span>.</td></tr>
+              <tr><td><span class="en">Eosinophils</span></td><td>نواة بنفسجية + حبيبات <strong>وردية</strong></td><td>الدفاع ضد <strong>الطفيليات</strong> والربو</td><td><span class="en">Leukotrienes</span> + <span class="en">Acid phosphatase</span></td><td>تُستدعى للأنسجة بطريقة تشبه الـ PMNs.</td></tr>
+              <tr><td><span class="en">Platelets</span></td><td><span class="en">Vacuoles, Granules, Microtubules</span></td><td>إرقاء الدم (<span class="en">Hemostasis</span>) + الالتهاب</td><td>وسائط وعائية + <span class="en">Growth factors</span></td><td>تنظم تكاثر <span class="en">Mesenchymal cells</span>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DECISION ALGORITHM -->
+      <div class="algo-wrap">
+        <div class="algo-root">🔥 Acute Inflammation (الالتهاب الحاد) — إلى أين يتجه؟</div>
+        <div class="algo-branches">
+          <div class="algo-node green">
+            <h4>✅ 1. Resolution (الشفاء التام)</h4>
+            <p>إزالة المسبب + إصابة عكسية ← إزالة الخلايا الميتة + تنظيف خلايا الالتهاب + إعادة بناء الـ <span class="en">Stroma</span>.</p>
+          </div>
+          <div class="algo-node amber">
+            <h4>🩹 2. Scar / Fibrosis (التندّب)</h4>
+            <p>إزالة المسبب لكن النسيج <strong>تضرر بشكل غير عكسي</strong> (<span class="en">irreversibly injured</span>) ← استبداله بندبة.</p>
+          </div>
+          <div class="algo-node rose">
+            <h4>🔴 3. Abscess (الخرّاج)</h4>
+            <p>تحاصر المنطقة بالتليف وتدمير النسيج بنواتج <span class="en">PMNs</span> ← <span class="en">Abscess → Ulcer → Fistula / Sinus</span>.</p>
+          </div>
+          <div class="algo-node purple">
+            <h4>🟣 4. Chronic Inflammation (مزمن)</h4>
+            <p>فشل إزالة المسبب أو فشل الشفاء. أمثلة: <span class="en">Fungus, Virus, Cancers, T.B.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: بطاقات الحفظ (20 INTERACTIVE FLASHCARDS)
+         ========================================================= -->
+    <section id="sec-flashcards" class="section-panel">
+      <div class="section-intro">
+        <div>
+          <h2>🃏 القسم الثالث: بطاقات الحفظ التفاعلية (20 بطاقة)</h2>
+          <p>اضغط على أي بطاقة حتى تنقلب وتشوف الجواب المختصر بالعراقي. تگدر تصفي البطاقات حسب الموضوع.</p>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <div class="fc-filters">
+          <button class="fc-filter-btn active" onclick="filterFlashcards('all', this)">الكل (20)</button>
+          <button class="fc-filter-btn" onclick="filterFlashcards('signs', this)">العلامات والأوعية</button>
+          <button class="fc-filter-btn" onclick="filterFlashcards('cells', this)">السوائل والخلايا</button>
+          <button class="fc-filter-btn" onclick="filterFlashcards('outcomes', this)">المصير واللوفات</button>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="flipAllCards(true)">🔄 اقلب الكل</button>
+          <button class="btn btn-outline" onclick="flipAllCards(false)">↩️ إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div id="fcGrid" class="fc-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: الاختبار الشامل (EXACTLY 40 ACADEMIC MCQs)
+         ========================================================= -->
+    <section id="sec-quiz" class="section-panel">
+      <div class="section-intro">
+        <div>
+          <h2>📝 القسم الرابع: الاختبار الشامل (40 سؤال MCQ أكاديمي)</h2>
+          <p>أسئلة بنمط امتحانات الكلية تغطي 100% من الملزمة، مع زر ترجمة لكل سؤال وتصحيح فوري وشرح بالعراقي.</p>
+        </div>
+      </div>
+
+      <!-- Sticky Quiz Dashboard -->
+      <div class="quiz-dashboard">
+        <div class="quiz-stats-row">
+          <div class="stat-pills">
+            <span class="stat-pill score">✅ الدرجة: <span id="qScore">0</span> / 40</span>
+            <span class="stat-pill wrong">❌ الأخطاء: <span id="qWrong">0</span></span>
+            <span class="stat-pill progress-txt">📊 المُجاب: <span id="qAnswered">0</span> / 40</span>
+          </div>
+          <div class="quiz-btn-group">
+            <button class="btn btn-danger-outline" id="btnFilterWrong" onclick="toggleWrongOnly()">🔍 مراجعة الأخطاء فقط</button>
+            <button class="btn btn-outline" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="qProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Final Score Summary Banner -->
+      <div id="quizSummary" class="quiz-summary-banner"></div>
+
+      <!-- 40 MCQs Container -->
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-inner">
+      <span class="repo-badge">📚 مستودع الملخصات</span>
+      <div class="footer-credit">علي السجاد</div>
+      <div class="footer-dua">والله ولي التوفيق .. نسألكم الدعاء</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ==================== THEME & TABS ==================== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'الوضع الليلي' : 'الوضع النهاري';
+    }
+
+    function switchTab(sectionId, btn) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ==================== DOWNLOAD STANDALONE HTML (p4.html) ==================== */
+    function downloadHTMLFile() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // Clean temporary runtime DOM states inside clone so exported file starts fresh
+        const qContainer = clone.querySelector('#quizContainer');
+        if (qContainer) qContainer.innerHTML = '';
+        const fcGrid = clone.querySelector('#fcGrid');
+        if (fcGrid) fcGrid.innerHTML = '';
+        const qScore = clone.querySelector('#qScore');
+        if (qScore) qScore.textContent = '0';
+        const qWrong = clone.querySelector('#qWrong');
+        if (qWrong) qWrong.textContent = '0';
+        const qAns = clone.querySelector('#qAnswered');
+        if (qAns) qAns.textContent = '0';
+        const bar = clone.querySelector('#qProgressBar');
+        if (bar) bar.style.width = '0%';
+        const sum = clone.querySelector('#quizSummary');
+        if (sum) { sum.innerHTML = ''; sum.classList.remove('show'); }
+        const toast = clone.querySelector('#toast');
+        if (toast) toast.classList.remove('show');
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'p4.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('✅ تم تحميل الملف بنجاح باسم p4.html');
+      } catch (e) {
+        showToast('⚠️ تعذّر التحميل المباشر، جرّب فتح الصفحة بمتصفح خارجي');
+      }
+    }
+
+    /* ==================== SECTION 3: 20 FLASHCARDS DATA ==================== */
+    const flashcardsData = [
+      { cat: 'signs', term: 'Etymology of "Inflame"', trans: 'أصل كلمة التهاب', ans: 'معناها "to set fire" (إشعال النار) بسبب الحرارة والاحمرار، والالتهاب هو خط الدفاع الثاني للجسم.' },
+      { cat: 'signs', term: 'Aulus Celsus (2nd Century)', trans: 'أولوس سيلسوس (القرن الثاني)', ans: 'العالم الروماني الذي جمع أول 4 علامات للالتهاب: Rubor, Calor, Tumor, Dolor.' },
+      { cat: 'signs', term: 'Rudolf Virchow (19th Century)', trans: 'رودولف فيرخو (القرن الـ 19)', ans: 'أضاف العلامة الخامسة Functio laesa (فقدان الوظيفة) وعرّف الالتهاب كاستجابة لتلف النسيج.' },
+      { cat: 'signs', term: 'Rubor & Calor Cause', trans: 'سبب الاحمرار والحرارة', ans: 'سببهما Hyperaemia (زيادة تدفق الدم نتيجة توسّع الشريّنات Vasodilation).' },
+      { cat: 'signs', term: 'Tumor & Dolor Cause', trans: 'سبب التورّم والألم', ans: 'Tumor سببه Exudation (الوذمة)، و Dolor سببه تحفيز الأعصاب (Nerve) والوسائط الكيميائية (Chemical mediators).' },
+      { cat: 'signs', term: 'Earliest Vascular Response', trans: 'أول استجابة وعائية للإصابة', ans: 'تضيّق مؤقت للشريّنات (Transient vasoconstriction of arterioles) يدوم ثوانٍ لدقائق (عصبي وكيميائي).' },
+      { cat: 'signs', term: 'Post-capillary Venule Constriction', trans: 'تضيّق الوريدات بعد الشعيرات', ans: 'يرفع الضغط الهيدروستاتيكي (↑ Hydrostatic pressure) داخل الشعيرات فيقوّي تكوين الوذمة (Edema).' },
+      { cat: 'signs', term: 'Venule Vasodilation', trans: 'توسّع الوريدات', ans: 'يقلل الضغط الهيدروستاتيكي (↓ Hydrostatic pressure) فيثبّط خروج السوائل للخارج.' },
+      { cat: 'signs', term: 'Biphasic Permeability Response', trans: 'الاستجابة ثنائية الطور للنفاذية', ans: 'بعد إصابة مباشرة خفيفة للبطانة: طور أول خلال 30 دقيقة، وطور ثاني بعد 3 إلى 5 ساعات.' },
+      { cat: 'cells', term: 'Transudate vs. Exudate (SG)', trans: 'الكثافة النوعية للوذمة', ans: 'Transudate: بروتين قليل و SG أقل من 1.015. Exudate: بروتين عالي وخلايا و SG أكثر من 1.015.' },
+      { cat: 'cells', term: 'Fibrinous Exudate', trans: 'النضح الفايبريني', ans: 'غني بالفايبرين نتيجة تفعيل نظام التخثر؛ على الأغشية المصلية يُسمى Fibrinous pleuritis أو pericarditis.' },
+      { cat: 'cells', term: 'Purulent Exudate', trans: 'النضح القيحي', ans: 'غني بالخلايا، يرتبط بالبكتيريا المقيّحة (Pyogenic bacteria)، وتسوده خلايا العدلات (PMNs).' },
+      { cat: 'cells', term: 'Neutrophils (PMNs) Fate', trans: 'مصير العدلات بعد دخول النسيج', ans: 'نواتها أكثر من فصّين (>2 lobes)، وهي اللاعب الرئيسي بالالتهاب الحاد، ولا تعود للدم أبداً بعد دخول النسيج!' },
+      { cat: 'cells', term: 'Respiratory Burst Products', trans: 'نواتج الانفجار التنفسي', ans: 'O₂ → O₂⁻ (NADPH oxidase) → H₂O₂ (SOD) → HOCl (Myeloperoxidase) و •OH (بوجود Fe²⁺) لقتل البكتيريا.' },
+      { cat: 'cells', term: 'Monocytes / Macrophages', trans: 'الوحيدات والبلعميات', ans: 'نواتها مفردة/كلوية (kidney-shaped)، مهمة بالالتهاب الحاد والمزمن، وتتحول بالأنسجة إلى Resident macrophages.' },
+      { cat: 'cells', term: 'Basophils & Mast Cells', trans: 'القعدات والخلايا الصارية', ans: 'تحمل مستقبلات IgE، مهمة بالحساسية (Allergy)، وتنظم النفاذية وشد العضلات الملساء للشعب الهوائية.' },
+      { cat: 'cells', term: 'Eosinophils', trans: 'الحمضات', ans: 'حبيباتها وردية، تحارب الطفيليات (Parasites) والربو والحساسية، وتحتوي Leukotrienes و Acid phosphatase.' },
+      { cat: 'cells', term: 'Platelets in Inflammation', trans: 'دور الصفيحات بالالتهاب', ans: 'مسؤولة عن Hemostasis، وتفرز وسائط وعائية وعوامل نمو تنظم تكاثر الخلايا اللحمة المتوسطة (Mesenchymal cells).' },
+      { cat: 'outcomes', term: 'Why is Acute Inflammation Self-Limited?', trans: 'ليش الالتهاب الحاد ينتهي ذاتياً؟', ans: 'بسبب المكونات التنظيمية (Regulatory components) وقصر عمر العدلات (Short life span of neutrophils).' },
+      { cat: 'outcomes', term: 'Abscess Progression & Chronic Examples', trans: 'تطور الخرّاج وأمثلة المزمن', ans: 'الخرّاج يتطور: Abscess → Ulcer → Fistula أو Sinus. أمثلة المزمن: Fungus, Virus, Cancers, T.B.' }
+    ];
+
+    function renderFlashcards(filter = 'all') {
+      const grid = document.getElementById('fcGrid');
+      const list = filter === 'all' ? flashcardsData : flashcardsData.filter(f => f.cat === filter);
+      grid.innerHTML = list.map((f, idx) => `
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+          <div class="flashcard-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-cat"><span>بطاقة ${idx + 1} من ${list.length}</span><span>🔄 اضغط للقلب</span></div>
+              <div>
+                <div class="fc-term">${f.term}</div>
+                <div class="fc-trans">${f.trans}</div>
+              </div>
+              <div class="fc-hint">مستودع الملخصات • د. كريم الجشعمي</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-cat"><span>💡 الجواب المختصر</span><span>↩️ ارجع</span></div>
+              <div class="fc-answer">${f.ans}</div>
+              <div class="fc-hint">احفظها زين للامتحان!</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterFlashcards(cat, btn) {
+      document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFlashcards(cat);
+    }
+
+    function flipAllCards(flipState) {
+      document.querySelectorAll('.flashcard').forEach(c => {
+        if (flipState) c.classList.add('flipped');
+        else c.classList.remove('flipped');
+      });
+    }
+
+    /* ==================== SECTION 4: EXACTLY 40 ACADEMIC MCQs ==================== */
+    const mcqsData = [
+      // Q1-Q4: Definition & Steps
+      {
+        q: "1. The word 'Inflame' literally means:",
+        tr: "كلمة 'Inflame' تعني حرفياً:",
+        opts: ["To cool down", "To set fire", "To dissolve cells", "To stop bleeding"],
+        ans: 1,
+        exp: "أصل الكلمة بالملزمة 'Inflame' = to set fire (إشعال النار) إشارة للحرارة والاحمرار."
+      },
+      {
+        q: "2. The inflammatory response is considered the body's:",
+        tr: "تُعد الاستجابة الالتهابية في الجسم:",
+        opts: ["First line of defense", "Second line of defense", "Third line of defense", "Passive barrier only"],
+        ans: 1,
+        exp: "بسلايد 1 مذكور نصاً إن الالتهاب هو خط الدفاع الثاني (second line of defense) ضد الميكروبات."
+      },
+      {
+        q: "3. In the initial steps of the inflammatory response to a skin wound, damaged tissues release which substance to increase blood flow and make capillaries leak?",
+        tr: "في الخطوات الأولى للاستجابة الالتهابية لجرح الجلد، أي مادة تفرزها الأنسجة التالفة لزيادة تدفق الدم وتسريب الشعيرات؟",
+        opts: ["Collagen", "Histamines", "Hemoglobin", "Insulin"],
+        ans: 1,
+        exp: "الأنسجة المتضررة تفرز Histamines حتى تزيد تدفق الدم وتخلي الشعيرات تتسرب وتطلع Phagocytes وعوامل التخثر."
+      },
+      {
+        q: "4. In the final step of the basic inflammatory response (Slide 1), which blood elements move out of the capillary to seal the wounded area?",
+        tr: "في الخطوة الرابعة من الاستجابة الالتهابية الأساسية، أي عناصر دموية تخرج لسد المنطقة المجروحة؟",
+        opts: ["Erythrocytes", "Eosinophils", "Platelets", "Lymphocytes"],
+        ans: 2,
+        exp: "الصفيحات الدموية (Platelets) تطلع من الشعيرات وتسد الجرح، وبمساعدة عوامل التخثر تمنع النزف وانتشار البكتيريا."
+      },
+      // Q5-Q9: History & 5 Cardinal Signs
+      {
+        q: "5. The clinical signs of inflammation were first recognized in Egyptian medical texts dating back to:",
+        tr: "تم التعرف على العلامات السريرية للالتهاب لأول مرة في النصوص الطبية المصرية قبل:",
+        opts: ["Before 1000 BC", "2nd century AD", "10th century AD", "19th century AD"],
+        ans: 0,
+        exp: "تاريخياً: النصوص المصرية القديمة قبل 1000 سنة قبل الميلاد (before 1000 BC) هي أول من ذكرتها."
+      },
+      {
+        q: "6. Who codified the first FOUR cardinal signs of inflammation in the 2nd century AD?",
+        tr: "من الذي صنّف أول أربع علامات أساسية للالتهاب في القرن الثاني الميلادي؟",
+        opts: ["Rudolf Virchow", "Aulus Celsus", "Louis Pasteur", "Robert Koch"],
+        ans: 1,
+        exp: "العالم الروماني Aulus Celsus بالقرن الثاني وصف أول 4 علامات (Rubor, Calor, Tumor, Dolor)."
+      },
+      {
+        q: "7. The fifth cardinal sign of inflammation, 'functio laesa' (loss of function), was added in the 19th century by:",
+        tr: "العلامة الخامسة للالتهاب (فقدان الوظيفة) أُضيفت في القرن التاسع عشر بواسطة:",
+        opts: ["Aulus Celsus", "Hippocrates", "Rudolf Virchow", "Galen"],
+        ans: 2,
+        exp: "لوفة امتحان كلاسيكية: العلامة الخامسة Functio laesa أضافها Rudolf Virchow بالقرن الـ 19."
+      },
+      {
+        q: "8. Which two cardinal signs of inflammation are directly caused by hyperaemia (vasodilation)?",
+        tr: "أي علامتين من علامات الالتهاب سببهما المباشر هو احتقان الدم (Hyperaemia) وتوسع الأوعية؟",
+        opts: ["Tumor and Dolor", "Rubor and Calor", "Calor and Functio laesa", "Rubor and Tumor"],
+        ans: 1,
+        exp: "الاحمرار (Rubor) والحرارة (Calor) اثنينهم سببهم زيادة تدفق الدم (Hyperaemia)."
+      },
+      {
+        q: "9. In the cardinal signs of inflammation, 'Tumor' (swelling) is primarily caused by:",
+        tr: "في العلامات الأساسية للالتهاب، التورّم (Tumor) سببه الرئيسي هو:",
+        opts: ["Vasoconstriction", "Exudation (Edema)", "Nerve stimulation", "Scar formation"],
+        ans: 1,
+        exp: "التورّم (Tumor) سببه نضح السوائل (Exudation) وتجمّعها بالأنسجة (Edema)."
+      },
+      // Q10-Q14: 4 Phases of Pathogenesis
+      {
+        q: "10. Which phase of inflammation pathogenesis is characterized by rapid flooding of injured tissue with fluid, coagulation factors, cytokines, chemokines, platelets, and neutrophils?",
+        tr: "أي مرحلة من تطور الالتهاب تتميز بغمر سريع للنسيج بالسوائل وعوامل التخثر والسايتوكينات والكيموكينات والصفيحات والعدلات؟",
+        opts: ["Initiation", "Amplification", "Destruction", "Termination"],
+        ans: 0,
+        exp: "مرحلة البداية (Initiation) هي الاستجابة الفورية الحادة اللي تغمر النسيج بكل هاي المكونات."
+      },
+      {
+        q: "11. Activation of mediators such as kinins and complement components, along with recruitment of additional leukocytes and macrophages, occurs during:",
+        tr: "تفعيل وسائط مثل الكاينينات والمتمّمة واستدعاء المزيد من الخلايا البيضاء والبلعميات يحدث في مرحلة:",
+        opts: ["Initiation", "Amplification", "Destruction", "Termination"],
+        ans: 1,
+        exp: "تضخيم الاستجابة (Amplification) يتميز بتفعيل Kinins و Complement واستدعاء Macrophages إضافية."
+      },
+      {
+        q: "12. Elimination of foreign material or infectious organisms via phagocytosis and enzymatic/nonenzymatic processes occurs in which phase?",
+        tr: "القضاء على الأجسام الغريبة والميكروبات بالبلعمة والعمليات الأنزيمية وغير الأنزيمية يحدث في مرحلة:",
+        opts: ["Initiation", "Amplification", "Destruction", "Termination"],
+        ans: 2,
+        exp: "مرحلة التدمير (Destruction) هي اللي تقضي على المسبب وتنظف النسيج التالف تمهيداً للترميم."
+      },
+      {
+        q: "13. The Termination phase of inflammation is mediated by:",
+        tr: "مرحلة إنهاء الالتهاب (Termination) تتم بوساطة:",
+        opts: ["Complement activation", "Intrinsic anti-inflammatory mechanisms", "Histamine surge", "Bacterial toxins"],
+        ans: 1,
+        exp: "الإنهاء يصير بآليات داخلية مضادة للالتهاب (intrinsic anti-inflammatory mechanisms) تحد من التلف."
+      },
+      {
+        q: "14. What are the two main components of acute inflammation?",
+        tr: "ما هما المكوّنان الرئيسيان للالتهاب الحاد؟",
+        opts: ["Vascular events and Cellular events", "Fibrosis and Necrosis", "Hemostasis and Thrombosis", "Hyperplasia and Atrophy"],
+        ans: 0,
+        exp: "الالتهاب الحاد يتكون من حدثين أساسيين: أحداث وعائية (Vascular) وأحداث خلوية (Cellular)."
+      },
+      // Q15-Q21: Vascular Events & Hemodynamics
+      {
+        q: "15. What is the EARLIEST vascular response to mild tissue injury?",
+        tr: "ما هي أول استجابة وعائية لإصابة النسيج الخفيفة؟",
+        opts: ["Vasodilation of precapillary arterioles", "Transient vasoconstriction of arterioles", "Endothelial necrosis", "Lymphatic obstruction"],
+        ans: 1,
+        exp: "لوفة امتحان! أول استجابة وعائية دائماً هي تضيّق مؤقت للشريّنات (Transient vasoconstriction of arterioles)."
+      },
+      {
+        q: "16. Transient vasoconstriction of arterioles is mediated by neurogenic and chemical systems and typically resolves within:",
+        tr: "التضيّق المؤقت للشريّنات يتم بوساطة عصبية وكيميائية ويزول عادةً خلال:",
+        opts: ["Seconds to minutes", "3 to 5 hours", "2 to 3 days", "1 to 2 weeks"],
+        ans: 0,
+        exp: "التضيّق المؤقت سريع جداً ويزول خلال ثوانٍ إلى دقائق (seconds to minutes)."
+      },
+      {
+        q: "17. Loss of intravascular fluid through capillary venules during acute inflammation leads to:",
+        tr: "فقدان السوائل من داخل الأوعية عبر الوريدات الشعرية يؤدي إلى:",
+        opts: ["Decreased blood viscosity", "Local stasis and plugging of dilated vessels with erythrocytes", "Immediate scar formation", "Arteriolar rupture"],
+        ans: 1,
+        exp: "خروج السائل يخلّي الدم يثخن ويصير ركود موضعي (local stasis) وانسداد الأوعية بكريات الدم الحمراء."
+      },
+      {
+        q: "18. Following mild injury, extravascular fluid is normally cleared within several minutes to hours through the:",
+        tr: "بعد الإصابة الخفيفة، يتم تصريف السوائل خارج الأوعية خلال دقائق إلى ساعات عبر:",
+        opts: ["Arterioles", "Lymphatics", "Nerve fibers", "Bone marrow"],
+        ans: 1,
+        exp: "التغيرات عكسية، والسوائل الزائدة تتصرف عبر الأوعية اللمفاوية (lymphatics) خلال دقائق لساعات."
+      },
+      {
+        q: "19. Distally, vasoconstriction of post-capillary venules affects capillary hydrostatic pressure and edema by:",
+        tr: "تضيّق الوريدات بعد الشعيرات يؤثر على الضغط الهيدروستاتيكي والوذمة عن طريق:",
+        opts: ["Increasing hydrostatic pressure and potentiating edema", "Decreasing hydrostatic pressure and inhibiting edema", "Having no effect on fluid movement", "Causing immediate thrombosis"],
+        ans: 0,
+        exp: "تضيّق الوريدات بعد الشعيرات يحبس الدم داخل الشعيرات فيرفع الضغط الهيدروستاتيكي ويقوّي الـ Edema."
+      },
+      {
+        q: "20. In contrast, vasodilation of venules causes:",
+        tr: "على العكس من ذلك، توسّع الوريدات يسبب:",
+        opts: ["Increased hydrostatic pressure and severe edema", "Decreased hydrostatic pressure and inhibits fluid movement into extravascular spaces", "Permanent endothelial destruction", "Immediate abscess formation"],
+        ans: 1,
+        exp: "توسّع الوريدات يسهّل خروج الدم فيقلل الضغط الهيدروستاتيكي ويثبط تسرب السوائل."
+      },
+      {
+        q: "21. Mild direct injury to the endothelium produces a biphasic permeability response characterized by an early peak within ____ and a second increase after ____:",
+        tr: "الإصابة المباشرة الخفيفة للبطانة تنتج استجابة ثنائية الطور للنفاذية: ذروة مبكرة خلال ____ وزيادة ثانية بعد ____:",
+        opts: ["5 minutes; 1 hour", "30 minutes; 3 to 5 hours", "2 hours; 24 hours", "10 seconds; 30 minutes"],
+        ans: 1,
+        exp: "أرقام ذهبية من سلايد 5: الطور الأول خلال 30 دقيقة، والطور الثاني بعد 3 إلى 5 ساعات."
+      },
+      // Q22-Q27: Mechanism, Edema, Transudate vs Exudate
+      {
+        q: "22. Which of the following correctly lists the 4 steps of the Inflammation Mechanism (Slide 6)?",
+        tr: "أي مما يلي يذكر بشكل صحيح الخطوات الأربعة لميكانيكية الالتهاب (سلايد 6)؟",
+        opts: ["Vasodilation, Exudation-Edema, Emigration of cells, Chemotaxis", "Necrosis, Fibrosis, Ulcer, Fistula", "Rubor, Calor, Tumor, Dolor", "Initiation, Amplification, Destruction, Termination"],
+        ans: 0,
+        exp: "سلايد 6: 1. Vasodilation، 2. Exudation-Edema، 3. Emigration of cells، 4. Chemotaxis."
+      },
+      {
+        q: "23. Edema is defined as the accumulation of fluid within the:",
+        tr: "تُعرّف الوذمة (Edema) بأنها تجمع السوائل داخل:",
+        opts: ["Intravascular lumen only", "Extravascular compartment and interstitial tissues", "Nucleus of endothelial cells", "Bone marrow cavities"],
+        ans: 1,
+        exp: "الوذمة هي تجمع السوائل بالحيز خارج الأوعية والأنسجة الخلالية (extravascular & interstitial tissues)."
+      },
+      {
+        q: "24. A fluid sample from a patient has a low protein content and a specific gravity of 1.010 (< 1.015). This fluid is classified as:",
+        tr: "عينة سائل من مريض تحتوي بروتين قليل وكثافتها النوعية 1.010 (أقل من 1.015). يُصنّف هذا السائل كـ:",
+        opts: ["Exudate", "Transudate", "Purulent effusion", "Fibrinous exudate"],
+        ans: 1,
+        exp: "ما دام البروتين قليل والكثافة النوعية أقل من 1.015، فهو Transudate."
+      },
+      {
+        q: "25. An exudate is characterized by high protein concentration, inflammatory cells, and a specific gravity of:",
+        tr: "يتميز الـ Exudate بتركيز بروتين عالٍ وخلايا التهابية وكثافة نوعية:",
+        opts: ["< 1.005", "< 1.015", "> 1.015", "Exactly 1.000"],
+        ans: 2,
+        exp: "الـ Exudate كثافته النوعية دائماً أكثر من 1.015 (> 1.015) بسبب البروتين العالي والخلايا."
+      },
+      {
+        q: "26. When a fibrinous exudate (rich in fibrin from coagulation activation) occurs on the pleura or pericardium, it is termed:",
+        tr: "عندما يحدث نضح فايبريني على غشاء الجنب أو التامور، يُسمى:",
+        opts: ["Purulent pleuritis", "Fibrinous pleuritis or fibrinous pericarditis", "Transudative effusion", "Chronic abscess"],
+        ans: 1,
+        exp: "سلايد 7 نصاً: على الأغشية المصلية يُسمى fibrinous pleuritis أو fibrinous pericarditis."
+      },
+      {
+        q: "27. A purulent exudate is typically associated with pyogenic bacterial infections, and its predominant cell type is:",
+        tr: "النضح القيحي يرتبط عادةً بالتهابات البكتيريا المقيّحة، والخلية السائدة فيه هي:",
+        opts: ["Eosinophils", "Polymorphonuclear neutrophils (PMNs)", "Basophils", "B lymphocytes"],
+        ans: 1,
+        exp: "القيح (Purulent exudate) بالبكتيريا المقيّحة تسوده خلايا العدلات (PMNs)."
+      },
+      // Q28-Q35: Cells & Mediators
+      {
+        q: "28. Which of the following is NOT listed as a cellular source of vasoactive mediators on Slide 7?",
+        tr: "أي مما يلي لم يُذكر كمصدر خلوي للوسائط الوعائية في سلايد 7؟",
+        opts: ["Platelets and basophils", "PMNs and endothelial cells", "Tissue mast cells and injured tissue itself", "Mature red blood cells (erythrocytes)"],
+        ans: 3,
+        exp: "المصادر السبعة بسلايد 7 لا تشمل كريات الدم الحمراء (RBCs)."
+      },
+      {
+        q: "29. Which leukocyte is the MAJOR cellular participant in acute inflammation and has a nucleus with more than two lobes?",
+        tr: "أي خلية بيضاء هي المشارك الخلوي الرئيسي بالالتهاب الحاد ونواتها تحتوي أكثر من فصّين؟",
+        opts: ["Monocyte", "Neutrophil (PMN)", "Lymphocyte", "Basophil"],
+        ans: 1,
+        exp: "العدلات (Neutrophils / PMNs) هي اللاعب الأساسي بالالتهاب الحاد ونواتها > 2 lobes."
+      },
+      {
+        q: "30. Which statement about neutrophils (PMNs) is TRUE according to the lecture?",
+        tr: "أي عبارة عن العدلات (PMNs) صحيحة حسب المحاضرة؟",
+        opts: ["They are stored in the spleen only", "Once recruited into tissue, they do NOT re-enter the circulation", "They have a single kidney-shaped nucleus", "They are the main cells in chronic tuberculosis"],
+        ans: 1,
+        exp: "قاعدة ذهبية بسلايد 8: بمجرد دخول الـ PMNs للنسيج، ما ترجع أبداً للدورة الدموية!"
+      },
+      {
+        q: "31. During the neutrophil respiratory burst (Figure 2-10), myeloperoxidase converts H₂O₂ into which potent antimicrobial agent?",
+        tr: "أثناء الانفجار التنفسي للعدلة، يحول أنزيم Myeloperoxidase مادة H₂O₂ إلى أي عامل قاتل للميكروبات؟",
+        opts: ["Superoxide (O₂⁻)", "Hypochlorous acid / Hypochlorite (HOCl / OCl⁻)", "Carbon dioxide", "Histamine"],
+        ans: 1,
+        exp: "حسب رسم سلايد 8: Myeloperoxidase يحول H₂O₂ إلى HOCl (OCl⁻)، بينما Fe²⁺ يحولها إلى •OH."
+      },
+      {
+        q: "32. Circulating monocytes have a single-lobed or kidney-shaped nucleus and migrate into tissues to become:",
+        tr: "الوحيدات الدائرة بالدم لها نواة مفردة أو كلوية الشكل وتهاجر للأنسجة لتصبح:",
+        opts: ["Resident macrophages", "Mast cells", "Platelets", "Eosinophils"],
+        ans: 0,
+        exp: "المونوسايت تطلع من الدم للأنسجة وتتحول إلى Resident macrophages، ومهمة بالالتهاب الحاد والمزمن."
+      },
+      {
+        q: "33. Granulated mast cells and basophils are important in allergic hypersensitivity reactions and possess cell surface receptors for:",
+        tr: "الخلايا الصارية والقعدات المحببة مهمة بتفاعلات الحساسية وتحمل على سطحها مستقبلات لـ:",
+        opts: ["IgG", "IgM", "IgE", "IgA"],
+        ans: 2,
+        exp: "الـ Mast cells و Basophils تحمل مستقبلات IgE وتنظم النفاذية وشد العضلات الملساء للشعب الهوائية."
+      },
+      {
+        q: "34. A patient presents with a parasitic infection and asthma. Which leukocyte with pink granules containing leukotrienes and acid phosphatase is characteristically elevated?",
+        tr: "مريض يعاني من إصابة طفيلية وربو. أي خلية بيضاء ذات حبيبات وردية تحتوي ليكوترينات وحامض الفوسفاتيز ترتفع بشكل مميز؟",
+        opts: ["Neutrophils", "Eosinophils", "Monocytes", "Platelets"],
+        ans: 1,
+        exp: "الـ Eosinophils حبيباتها وردية، تحارب الطفيليات والحساسية والربو، وتحتوي leukotrienes و acid phosphatase."
+      },
+      {
+        q: "35. Besides their primary role in normal hemostasis, platelets release inflammatory mediators including vasoactive substances and growth factors that modulate:",
+        tr: "إضافة لدورها الأساسي بالإرقاء، تفرز الصفيحات وسائط وعائية وعوامل نمو تنظم:",
+        opts: ["Mesenchymal cell proliferation", "RBC production", "Antibody secretion", "Parasite digestion"],
+        ans: 0,
+        exp: "سلايد 9: الصفيحات تفرز growth factors تنظم تكاثر الخلايا اللحمة المتوسطة (mesenchymal cell proliferation)."
+      },
+      // Q36-Q40: Outcomes of Acute Inflammation
+      {
+        q: "36. Acute inflammatory reactions are usually self-limited primarily due to regulatory components and the:",
+        tr: "التفاعلات الالتهابية الحادة غالباً ما تنتهي ذاتياً بسبب المكونات التنظيمية و:",
+        opts: ["Long life span of macrophages", "Short life span of neutrophils", "Absence of blood vessels", "Excessive fibrin deposition"],
+        ans: 1,
+        exp: "سلايد 10: سببان لكونه self-limited هما regulatory components وقصر عمر العدلات (short life span of neutrophils)."
+      },
+      {
+        q: "37. Complete restoration of normal tissue architecture and physiological function after acute inflammation is called:",
+        tr: "الاستعادة الكاملة للتركيب الطبيعي والوظيفة الفسيولوجية للنسيج بعد الالتهاب الحاد تُسمى:",
+        opts: ["Abscess", "Resolution", "Fibrosis", "Ulceration"],
+        ans: 1,
+        exp: "الشفاء التام (Resolution) يشمل إزالة الخلايا الميتة، تنظيف خلايا الالتهاب، وإعادة بناء الـ Stroma."
+      },
+      {
+        q: "38. If a tissue is irreversibly injured during acute inflammation, even after elimination of the initial insult, the normal architecture is replaced by:",
+        tr: "إذا تضرر النسيج بشكل غير عكسي أثناء الالتهاب الحاد، حتى بعد إزالة المسبب، يُستبدل النسيج الطبيعي بـ:",
+        opts: ["Normal stroma", "A scar (fibrosis)", "Transudate", "Fistula"],
+        ans: 1,
+        exp: "التلف غير العكسي (irreversibly injured) ينتهي بالتندّب (Scar / Fibrosis)."
+      },
+      {
+        q: "39. When acute inflammation is walled off by inflammatory cells and fibrosis, and PMN products destroy the tissue, what is formed (which may progress to ulcer, fistula, or sinus)?",
+        tr: "عندما تُحاصر منطقة الالتهاب الحاد بخلايا وتليف وتدمر نواتج العدلات النسيج، ماذا يتكون (وقد يتطور لقرحة أو ناسور أو جيب)؟",
+        opts: ["Resolution", "Abscess", "Transudate", "Hyperemia"],
+        ans: 1,
+        exp: "الخرّاج (Abscess) يتكون من تدمير النسيج بنواتج PMNs داخل جدار تليف، ويتطور: Abscess → Ulcer → Fistula/Sinus."
+      },
+      {
+        q: "40. According to the Inflammation Outcome flowchart (Slide 11), which of the following are classic causes of Chronic Inflammation?",
+        tr: "حسب مخطط مصير الالتهاب (سلايد 11)، أي مما يلي يُعد من الأسباب الكلاسيكية للالتهاب المزمن؟",
+        opts: ["Sunburn and minor blisters", "Fungus, Virus, Cancers, and T.B.", "Transient vasoconstriction", "Normal hemostasis"],
+        ans: 1,
+        exp: "مخطط سلايد 11 يذكر بالضبط أمثلة الالتهاب المزمن: Fungus, Virus, Cancers, T.B."
+      }
+    ];
+
+    /* Quiz State */
+    let userAnswers = new Array(mcqsData.length).fill(null);
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+      let visibleCount = 0;
+
+      const html = mcqsData.map((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isAnswered = chosen !== null;
+        const isWrong = isAnswered && chosen !== item.ans;
+
+        if (showWrongOnly && !isWrong) return '';
+        visibleCount++;
+
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'mcq-opt';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          return `
+            <button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectOption(${idx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="mcq-card" id="mcq-${idx}">
+            <div class="mcq-top">
+              <span class="mcq-num">سؤال ${idx + 1} من 40</span>
+              <button class="btn-translate" onclick="toggleTranslation(${idx})">🌐 ترجمة السؤال</button>
+            </div>
+            <div class="mcq-question">${item.q}</div>
+            <div class="mcq-translation" id="tr-${idx}">📖 <strong>الترجمة:</strong> ${item.tr}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-rationale ${isAnswered ? 'show' : ''}">
+              <strong>${isAnswered ? (chosen === item.ans ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة! ') : ''}التوضيح:</strong> ${item.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (showWrongOnly && visibleCount === 0) {
+        container.innerHTML = `<div class="mcq-card" style="text-align:center; padding:2rem;">🎉 لا توجد أخطاء حالياً! استمر بالإجابة أو اضغط لإظهار جميع الأسئلة.</div>`;
+      } else {
+        container.innerHTML = html;
+      }
+      updateQuizStats();
+    }
+
+    function selectOption(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function toggleTranslation(qIdx) {
+      const el = document.getElementById(`tr-${qIdx}`);
+      if (el) el.classList.toggle('show');
+    }
+
+    function updateQuizStats() {
+      let score = 0, wrong = 0, answered = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === mcqsData[idx].ans) score++;
+          else wrong++;
+        }
+      });
+
+      document.getElementById('qScore').textContent = score;
+      document.getElementById('qWrong').textContent = wrong;
+      document.getElementById('qAnswered').textContent = answered;
+      document.getElementById('qProgressBar').style.width = `${(answered / mcqsData.length) * 100}%`;
+
+      const summary = document.getElementById('quizSummary');
+      if (answered === mcqsData.length) {
+        const pct = Math.round((score / mcqsData.length) * 100);
+        const msg = pct >= 90 ? '🏆 بطل! مستواك امتياز بالمحاضرة.' :
+                    pct >= 75 ? '🌟 ممتاز جداً! راجع أخطاءك البسيطة.' :
+                    pct >= 50 ? '👍 جيد، راجع جدول الزبدة وعيد الاختبار.' :
+                    '💪 تحتاج مراجعة سريعة للشرح المصوّر وعيد الاختبار.';
+        summary.innerHTML = `<h3 style="color:var(--accent-emerald); margin-bottom:0.4rem;">اكتمل الاختبار! درجتك: ${score} / 40 (${pct}%)</h3><p>${msg}</p>`;
+        summary.classList.add('show');
+      } else {
+        summary.classList.remove('show');
+      }
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('btnFilterWrong');
+      btn.classList.toggle('active', showWrongOnly);
+      btn.textContent = showWrongOnly ? '📋 عرض جميع الأسئلة' : '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(mcqsData.length).fill(null);
+      showWrongOnly = false;
+      const btn = document.getElementById('btnFilterWrong');
+      btn.classList.remove('active');
+      btn.textContent = '🔍 مراجعة الأخطاء فقط';
+      renderQuiz();
+      showToast('🔄 تم إعادة ضبط الاختبار بنجاح');
+    }
+
+    /* ==================== INITIALIZATION ==================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFlashcards('all');
+      renderQuiz();
+    });
+  </script>
+
+</body></html>
